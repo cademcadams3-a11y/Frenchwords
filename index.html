@@ -15,12 +15,13 @@
   <header><h1>French <span>1000</span></h1><button class="ghost" id="btnList">Word list</button></header>
 
   <div class="panel">
-    <div class="stats">
+    <div class="stats four">
       <div class="stat"><b id="sNew">0</b><small>New</small></div>
       <div class="stat"><b id="sLearn">0</b><small>Learning</small></div>
       <div class="stat"><b id="sMaster">0</b><small>Mastered</small></div>
+      <div class="stat"><b id="sKnown">0</b><small>Known</small></div>
     </div>
-    <div class="bar"><i id="bMaster" style="background:var(--good)"></i><i id="bLearn" style="background:var(--warn)"></i></div>
+    <div class="bar"><i id="bMaster" style="background:var(--good)"></i><i id="bKnown" style="background:var(--muted)"></i><i id="bLearn" style="background:var(--warn)"></i></div>
     <p style="margin:14px 0 0;font-size:14px;color:var(--muted);text-align:center" id="dueLine"></p>
   </div>
 
@@ -42,6 +43,7 @@
   <div class="cats" id="cats"></div>
 
   <div style="margin-top:22px"><button class="btn" id="btnStart">Start studying</button></div>
+  <div class="links"><button class="ghost" id="btnSort">Sort words I already know</button></div>
   <div class="links"><button class="ghost" id="btnReset">Reset progress</button></div>
   <p class="note">Works fully offline. Progress is saved in this browser on this device.<br><span id="storeWarn"></span></p>
 </section>
@@ -66,6 +68,7 @@
       <button class="a2" data-r="2">Hard<small>got it, slowly</small></button>
       <button class="a3" data-r="3">Easy<small>knew it</small></button>
     </div>
+    <button class="textbtn" id="btnKnow">✓ I know this — don't show again</button>
   </div>
   <div class="done panel" id="doneBox" style="display:none">
     <b>🎉</b><h3 style="margin:8px 0">Session complete</h3>
@@ -79,10 +82,58 @@
 <section id="list">
   <header><h1>Word list</h1><button class="ghost" id="btnBack">Back</button></header>
   <input class="search" id="q" placeholder="Search French or English…" autocomplete="off">
+  <div class="seg" id="segFilter" style="margin-bottom:4px">
+    <button data-v="all" class="on">All</button><button data-v="new">New</button><button data-v="learning">Learning</button><button data-v="mastered">Mastered</button><button data-v="known">Known</button>
+  </div>
   <div id="items"></div>
 </section>
 
+<!-- QUICK SORT -->
+<section id="sort">
+  <header><h1>Sort words</h1><button class="ghost" id="btnSortBack">Back</button></header>
+  <div id="sortPick">
+    <p class="intro">Go through a topic and set aside the words you already know. They won't come up in your sessions.</p>
+    <h2>Pick a topic</h2>
+    <div class="cats" id="sortCats"></div>
+  </div>
+  <div id="sortDeck" style="display:none">
+    <div class="topbar">
+      <button class="ghost" id="btnSortQuit" style="padding:6px 12px" aria-label="Back to topics">✕</button>
+      <div class="prog"><i id="sortBar"></i></div><span id="sortTxt"></span>
+    </div>
+    <div class="scene"><div class="card sortcard" id="sortCard">
+      <div class="face"><div class="tag" id="sortTag"></div><div class="word" id="sortWord"></div>
+        <div class="hint">Swipe right if you know it, left to learn it</div></div>
+    </div></div>
+    <div class="legend"><b class="m">blue</b> = masculine · <b class="f">pink</b> = feminine</div>
+    <div class="sortbtns">
+      <button class="learn" id="btnLearnIt">← Learn it</button>
+      <button class="know" id="btnKnowIt">Know it →</button>
+    </div>
+    <button class="textbtn" id="btnSortUndo" disabled>↶ Undo</button>
+  </div>
+  <div class="done panel" id="sortDone" style="display:none">
+    <b>✅</b><h3 style="margin:8px 0">Topic sorted</h3>
+    <p id="sortDoneTxt" style="color:var(--muted)"></p>
+    <button class="btn" id="btnSortMore" style="margin-top:10px">Sort another topic</button>
+    <button class="ghost" id="btnSortHome" style="margin-top:10px;width:100%">Back to home</button>
+    <button class="textbtn" id="btnSortUndoDone">↶ Undo last</button>
+  </div>
+</section>
+
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastUndo">Undo</button></div>
+
+<dialog class="panel dlg" id="resetDlg">
+  <h3 style="margin:0 0 6px">Reset progress?</h3>
+  <p style="margin:0;color:var(--muted);font-size:14px">This can't be undone.</p>
+  <button class="btn danger" id="btnResetStudy">Reset study progress</button>
+  <small>Keeps the words you marked Known.</small>
+  <button class="ghost danger" id="btnResetAll">Reset everything</button>
+  <small>Also clears your Known words.</small>
+  <button class="ghost" id="btnResetCancel" autofocus>Cancel</button>
+</dialog>
 <script type="module" src="./src/main.ts"></script>
 </body>
 </html>

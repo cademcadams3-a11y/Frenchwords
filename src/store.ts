@@ -3,7 +3,7 @@
  * If IndexedDB is blocked, the app keeps working from memory and shows a warning.
  */
 import { createStore, get, set, type UseStore } from 'idb-keyval';
-import { TOPIC_IDS } from './data';
+import { TOPIC_IDS, WORD_BY_ID } from './data';
 import type { AppState, Direction, Options, Order, Progress, ProgressMap, SessionSize } from './types';
 import { MAX_BOX } from './srs';
 
@@ -18,7 +18,37 @@ export function defaultOptions(): Options {
 }
 
 /** The live app state. Screens read and mutate this, then call save(). */
-export const state: AppState = { p: {}, o: defaultOptions() };
+export const state: AppState = { p: {}, o: defaultOptions(), k: [] };
+
+// ---------- Known words ----------
+
+export function knownSet(): Set<number> {
+  return new Set(state.k);
+}
+
+export function isKnown(id: number): boolean {
+  return state.k.includes(id);
+}
+
+/** Mark or unmark a word as Known. Does not save; call save() after. */
+export function setKnown(id: number, on: boolean): void {
+  const i = state.k.indexOf(id);
+  if (on && i < 0) state.k.push(id);
+  if (!on && i >= 0) state.k.splice(i, 1);
+}
+
+/** "Reset study progress": clears scheduling, keeps Known words. */
+export function resetStudyProgress(): Promise<void> {
+  state.p = {};
+  return save();
+}
+
+/** "Reset everything": clears scheduling and Known words. Session options are kept. */
+export function resetEverything(): Promise<void> {
+  state.p = {};
+  state.k = [];
+  return save();
+}
 
 let db: UseStore | null = null;
 let storageOk = true;
@@ -55,6 +85,12 @@ export function sanitizeProgress(raw: unknown): ProgressMap {
   return out;
 }
 
+/** Keep only ids of real words, without duplicates. */
+export function sanitizeKnown(raw: unknown): number[] {
+  if (!Array.isArray(raw)) return [];
+  return [...new Set(raw)].filter((id): id is number => Number.isInteger(id) && WORD_BY_ID.has(id as number));
+}
+
 /** Merge stored options over defaults, dropping anything unrecognised. */
 export function sanitizeOptions(raw: unknown): Options {
   const o = defaultOptions();
@@ -74,6 +110,7 @@ export async function loadState(): Promise<void> {
     if (saved) {
       state.p = sanitizeProgress(saved.p);
       state.o = sanitizeOptions(saved.o);
+      state.k = sanitizeKnown(saved.k);
     }
   } catch {
     db = null;

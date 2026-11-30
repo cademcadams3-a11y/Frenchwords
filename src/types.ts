@@ -36,4 +36,6 @@ export interface Options {
 export interface AppState {
   p: ProgressMap;
   o: Options;
+  /** Ids of words marked "I already know this". Never shown in any session. Kept separate from `p`. */
+  k: number[];
 }

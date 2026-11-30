@@ -2,6 +2,11 @@
  * Acceptance check 6: side-by-side screenshots of the app against reference-design.html
  * at 390×844, light and dark. Writes screenshots/compare-*.png (reference left, app right)
  * and fails if the two differ by more than a small fraction of pixels.
+ *
+ * Phase 2 adds things the reference doesn't have (a 4th "Known" stat, the "Sort words" link,
+ * and the "I know this" button under the card). For the card front/back, the new button is
+ * hidden so the ported card must still match pixel for pixel. Home has changed on purpose, so
+ * its sheet is written for review but not asserted. Screenshots of the new screens are written too.
  */
 import { expect, test, type Page } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
@@ -25,9 +30,22 @@ const SEED_RANDOM = `(() => {
 
 type Shot = 'home' | 'front' | 'back';
 
-async function capture(page: Page, url: string, shot: Shot): Promise<Buffer> {
+/** Phase 2 additions to hide when comparing the card against the reference. */
+const HIDE_NEW_ON_CARD = '#btnKnow{display:none !important}';
+
+/**
+ * The reference has a WebKit bug: the card's back face can show through, mirrored (see styles.css).
+ * The app fixes it; apply the same fix to the reference so we compare the design, not the bug.
+ */
+const REFERENCE_WEBKIT_FIX = `.face{transition:visibility 0s}
+.card:not(.flip) .back{visibility:hidden}
+.card.flip .front{visibility:hidden;transition-delay:.1s}
+.card.flip .back{visibility:visible;transition-delay:.1s}`;
+
+async function capture(page: Page, url: string, shot: Shot, hideCss = ''): Promise<Buffer> {
   await page.addInitScript(SEED_RANDOM);
   await page.goto(url);
+  if (hideCss) await page.addStyleTag({ content: hideCss });
   await expect(page.locator('#sNew')).toHaveText('1000');
   if (shot !== 'home') {
     await page.locator('#btnStart').click();
@@ -81,8 +99,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
         const ctxOpts = { viewport: { width: 390, height: 844 }, colorScheme, deviceScaleFactor: 2 };
         const refCtx = await browser.newContext(ctxOpts);
         const appCtx = await browser.newContext(ctxOpts);
-        const ref = await capture(await refCtx.newPage(), REFERENCE, shot);
-        const app = await capture(await appCtx.newPage(), baseURL + '/', shot);
+        const ref = await capture(await refCtx.newPage(), REFERENCE, shot, REFERENCE_WEBKIT_FIX);
+        const app = await capture(await appCtx.newPage(), baseURL + '/', shot, shot === 'home' ? '' : HIDE_NEW_ON_CARD);
 
         mkdirSync(OUT, { recursive: true });
         const sheet = await refCtx.newPage();
@@ -94,11 +112,49 @@ for (const colorScheme of ['light', 'dark'] as const) {
 
         const ratio = await diffRatio(sheet, ref, app);
         console.log(`${colorScheme}/${shot}: ${(ratio * 100).toFixed(2)}% of pixels differ`);
-        expect(ratio).toBeLessThan(0.005);
+        if (shot !== 'home') expect(ratio).toBeLessThan(0.005);
 
         await refCtx.close();
         await appCtx.close();
       });
     }
+  });
+}
+
+/** The new Phase 2 screens, for review (no reference to compare with). */
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`new screens (${colorScheme})`, async ({ browser, baseURL }) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme, deviceScaleFactor: 2 });
+    const page = await ctx.newPage();
+    await page.addInitScript(SEED_RANDOM);
+    await page.goto(baseURL + '/');
+    mkdirSync(OUT, { recursive: true });
+    const shot = (name: string) => page.screenshot({ path: `${OUT}/new-${colorScheme}-${name}.png` });
+
+    await page.locator('#btnStart').click();
+    await shot('study-front');
+    await page.locator('#btnKnow').click();
+    await shot('study-toast');
+    await page.locator('#btnQuit').click();
+
+    await page.locator('#btnSort').click();
+    await shot('sort-picker');
+    await page.locator('#sortCats .chip').first().click();
+    await shot('sort-card');
+
+    await page.locator('#btnSortBack').click();
+    await page.locator('#btnList').click();
+    await page.locator('#segFilter button[data-v="known"]').click();
+    await shot('list-known');
+    await page.locator('#segFilter button[data-v="all"]').click();
+    await shot('list-all');
+
+    await page.locator('#btnBack').click();
+    await page.locator('#btnReset').click();
+    await shot('reset-dialog');
+    await page.locator('#btnResetCancel').click();
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await shot('home');
+    await ctx.close();
   });
 }

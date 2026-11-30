@@ -29,12 +29,16 @@ export function isDue(p: Progress, now: number): boolean {
   return p.b > 0 && p.d <= now;
 }
 
-export type Status = 'new' | 'learning' | 'mastered';
+export type Status = 'new' | 'learning' | 'mastered' | 'known';
 
-export function statusOf(p: Progress): Status {
+/** Known overrides everything else: a known word is neither new, learning nor mastered. */
+export function statusOf(p: Progress, known = false): Status {
+  if (known) return 'known';
   if (p.b === 0) return 'new';
   return isMastered(p) ? 'mastered' : 'learning';
 }
+
+const NONE: ReadonlySet<number> = new Set();
 
 /** Label shown top-right on the card front. */
 export function levelLabel(p: Progress): string {
@@ -67,21 +71,25 @@ export function shuffle<T>(a: T[], rng: Rng = Math.random): T[] {
 export interface SessionOptions {
   size: number;
   order: Order;
+  /** Words marked Known. They are excluded in every mode. */
+  known?: ReadonlySet<number>;
 }
 
 /**
  * Pick the cards for a session, before the final shuffle.
+ * Known words are removed first, whatever the mode.
  * Smart: due cards (lowest box first), then new cards in words.json order,
  * then the least-known remaining cards as filler.
  * Shuffle: a random sample of the pool.
  */
 export function selectSession(
-  pool: readonly Word[],
+  allWords: readonly Word[],
   progress: ProgressMap,
-  { size, order }: SessionOptions,
+  { size, order, known = NONE }: SessionOptions,
   now: number,
   rng: Rng = Math.random,
 ): Word[] {
+  const pool = known.size ? allWords.filter((w) => !known.has(w.id)) : allWords;
   if (order === 'shuffle') return shuffle(pool.slice(), rng).slice(0, size);
   const pr = (w: Word) => progressOf(progress, w.id);
   const due = shuffle(pool.filter((w) => isDue(pr(w), now)), rng).sort((a, b) => pr(a).b - pr(b).b);
@@ -120,18 +128,27 @@ export interface Counts {
   newCount: number;
   learning: number;
   mastered: number;
+  known: number;
+  /** Cards due for review, not counting Known words. */
   due: number;
 }
 
-export function countProgress(words: readonly Word[], progress: ProgressMap, now: number): Counts {
-  const c: Counts = { newCount: 0, learning: 0, mastered: 0, due: 0 };
+/** The four counts add up to words.length. */
+export function countProgress(
+  words: readonly Word[],
+  progress: ProgressMap,
+  now: number,
+  known: ReadonlySet<number> = NONE,
+): Counts {
+  const c: Counts = { newCount: 0, learning: 0, mastered: 0, known: 0, due: 0 };
   for (const w of words) {
     const p = progressOf(progress, w.id);
-    const s = statusOf(p);
+    const s = statusOf(p, known.has(w.id));
     if (s === 'new') c.newCount++;
     else if (s === 'mastered') c.mastered++;
+    else if (s === 'known') c.known++;
     else c.learning++;
-    if (isDue(p, now)) c.due++;
+    if (s !== 'known' && isDue(p, now)) c.due++;
   }
   return c;
 }

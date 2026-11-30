@@ -79,3 +79,52 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .item .en{color:var(--muted);text-align:right}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle}
 .note{font-size:12px;color:var(--muted);margin-top:16px;text-align:center}
+
+/* ---------- Phase 2 additions: Known, Quick Sort, toast, reset dialog. Same tokens and components. ---------- */
+.stats.four{grid-template-columns:repeat(4,1fr)}
+.textbtn{display:block;width:100%;margin-top:12px;min-height:44px;padding:10px;border-radius:12px;color:var(--muted);font-size:14px;font-weight:600}
+.textbtn:disabled{opacity:.4;cursor:default}
+.intro{color:var(--muted);font-size:14px;margin:0}
+
+/* list: Known toggle (outline chip) */
+.item{align-items:center}
+.item .right{display:flex;align-items:center;gap:10px}
+.kchip{flex:none;border:1.5px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.kchip.on{border-color:var(--muted);color:var(--ink)}
+
+/* quick sort */
+#sort{display:none}
+.sortcard{touch-action:pan-y;cursor:grab;transition:transform .25s ease;user-select:none;-webkit-user-select:none}
+.sortcard.dragging{transition:none;cursor:grabbing}
+.sortcard .face{transition:border-color .15s}
+.sortcard.to-know .face{border-color:var(--good)}
+.sortcard.to-learn .face{border-color:var(--accent)}
+.sortbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sortbtns button{border-radius:14px;padding:16px 6px;font-weight:700;font-size:16px;color:#fff}
+.sortbtns .learn{background:var(--accent);color:var(--bg)}
+.sortbtns .know{background:var(--good)}
+
+/* undo toast */
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:10;
+  width:min(528px,calc(100% - 32px));display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;box-shadow:var(--shadow);font-size:14px;
+  opacity:0;transform:translate(-50%,16px);pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{color:var(--bg);font-weight:700;padding:10px 14px;border-radius:10px;min-height:44px}
+
+/* reset dialog */
+.dlg{width:min(400px,calc(100% - 32px));color:var(--ink);padding:20px}
+.dlg::backdrop{background:rgba(0,0,0,.45)}
+.dlg .btn,.dlg .ghost{display:block;width:100%;margin-top:14px}
+.dlg small{display:block;color:var(--muted);font-size:12px;margin-top:4px;text-align:center}
+.btn.danger{background:var(--accent2)}
+.ghost.danger{color:var(--accent2)}
+
+/* WebKit fix (Safari): after one flip, WebKit stops culling the face that points away, so every later card
+   showed its back face mirrored. The reference has the same bug. Don't rely on backface-visibility alone:
+   also hide the turned-away face. Flipping over swaps them at about the 90° point of the animation;
+   snapping back for the next card swaps them instantly. */
+.face{transition:visibility 0s}
+.card:not(.flip) .back{visibility:hidden}
+.card.flip .front{visibility:hidden;transition-delay:.1s}
+.card.flip .back{visibility:visible;transition-delay:.1s}

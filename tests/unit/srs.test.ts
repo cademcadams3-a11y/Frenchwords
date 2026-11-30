@@ -123,7 +123,22 @@ describe('status helpers', () => {
   it('counts new / learning / mastered / due', () => {
     const ws = mkWords(6);
     const p: ProgressMap = { 1: { b: 1, d: NOW }, 2: { b: 4, d: NOW + DAY }, 3: { b: 5, d: NOW - 1 } };
-    expect(countProgress(ws, p, NOW)).toEqual({ newCount: 3, learning: 1, mastered: 2, due: 2 });
+    expect(countProgress(ws, p, NOW)).toEqual({ newCount: 3, learning: 1, mastered: 2, known: 0, due: 2 });
+  });
+
+  it('Known overrides every other status', () => {
+    expect(statusOf({ b: 0, d: 0 }, true)).toBe('known');
+    expect(statusOf({ b: 2, d: 0 }, true)).toBe('known');
+    expect(statusOf({ b: 6, d: 0 }, true)).toBe('known');
+  });
+
+  it('counts Known separately, never as due, and the four counts add up', () => {
+    const ws = mkWords(6);
+    const p: ProgressMap = { 1: { b: 1, d: NOW }, 2: { b: 4, d: NOW + DAY }, 3: { b: 5, d: NOW - 1 } };
+    const known = new Set([1, 3, 6]); // a learning card, a due mastered card, a new card
+    const c = countProgress(ws, p, NOW, known);
+    expect(c).toEqual({ newCount: 2, learning: 0, mastered: 1, known: 3, due: 0 });
+    expect(c.newCount + c.learning + c.mastered + c.known).toBe(6);
   });
 });
 
@@ -242,5 +257,43 @@ describe('shuffle', () => {
   it('is a permutation', () => {
     const a = [1, 2, 3, 4, 5, 6, 7];
     expect(shuffle(a.slice(), seeded(10)).sort()).toEqual(a);
+  });
+});
+
+describe('Known exclusion', () => {
+  const ws = mkWords(30);
+  const known = new Set([1, 2, 3, 5, 8]);
+
+  it('smart: known words never appear, even when due or new', () => {
+    const p: ProgressMap = { 5: { b: 1, d: NOW - 1 }, 8: { b: 2, d: NOW - 1 }, 9: { b: 2, d: NOW - 1 } };
+    const s = selectSession(ws, p, { size: 10, order: 'smart', known }, NOW, seeded(11));
+    expect(s.map((w) => w.id)).toEqual([9, 4, 6, 7, 10, 11, 12, 13, 14, 15]);
+  });
+
+  it('smart filler: known words are not used as filler', () => {
+    const small = mkWords(4);
+    const p: ProgressMap = {
+      1: { b: 2, d: NOW + DAY },
+      2: { b: 3, d: NOW + DAY },
+      3: { b: 4, d: NOW + DAY },
+      4: { b: 5, d: NOW + DAY },
+    };
+    const s = selectSession(small, p, { size: 4, order: 'smart', known: new Set([1, 2]) }, NOW, seeded(12));
+    expect(s.map((w) => w.id)).toEqual([3, 4]);
+  });
+
+  it('shuffle all: known words never appear, across many seeds', () => {
+    for (let seed = 0; seed < 200; seed++) {
+      const s = buildSession(ws, {}, { size: 20, order: 'shuffle', known }, NOW, seeded(seed));
+      expect(s).toHaveLength(20);
+      expect(s.some((w) => known.has(w.id))).toBe(false);
+    }
+  });
+
+  it('returns an empty session when every word is known', () => {
+    const small = mkWords(3);
+    const all = new Set([1, 2, 3]);
+    expect(buildSession(small, {}, { size: 10, order: 'smart', known: all }, NOW)).toEqual([]);
+    expect(buildSession(small, {}, { size: 10, order: 'shuffle', known: all }, NOW)).toEqual([]);
   });
 });

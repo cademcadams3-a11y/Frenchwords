@@ -6,8 +6,8 @@ export function $<T extends HTMLElement = HTMLElement>(id: string): T {
   return el as T;
 }
 
-export type ScreenId = 'home' | 'study' | 'list';
-const SCREENS: readonly ScreenId[] = ['home', 'study', 'list'];
+export type ScreenId = 'home' | 'study' | 'list' | 'sort';
+const SCREENS: readonly ScreenId[] = ['home', 'study', 'list', 'sort'];
 
 let current: ScreenId = 'home';
 const renderers = new Map<ScreenId, () => void>();
@@ -27,6 +27,40 @@ export function go(id: ScreenId): void {
   SCREENS.forEach((s) => ($(s).style.display = s === id ? 'block' : 'none'));
   window.scrollTo(0, 0);
   renderers.get(id)?.();
+}
+
+// ---------- Undo toast ----------
+
+export const TOAST_MS = 5000;
+let toastTimer: ReturnType<typeof setTimeout> | undefined;
+let toastAction: (() => void) | null = null;
+
+/** Show a toast with an Undo button for 5 seconds. A new toast replaces the old one. */
+export function showUndoToast(message: string, onUndo: () => void): void {
+  $('toastMsg').textContent = message;
+  toastAction = onUndo;
+  $('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, TOAST_MS);
+}
+
+export function hideToast(): void {
+  clearTimeout(toastTimer);
+  toastAction = null;
+  $('toast').classList.remove('show');
+}
+
+export function initToast(): void {
+  $('toastUndo').onclick = () => {
+    const fn = toastAction;
+    hideToast();
+    fn?.();
+  };
+}
+
+/** Re-render the current screen in place (no scroll), e.g. after an Undo. */
+export function refresh(): void {
+  renderers.get(current)?.();
 }
 
 export function esc(s: string): string {

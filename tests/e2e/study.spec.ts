@@ -92,12 +92,12 @@ test('reset progress asks first', async ({ page }) => {
   await page.locator('#btnQuit').click();
   await expect(page.locator('#sLearn')).toHaveText('1');
 
-  page.once('dialog', (d) => d.dismiss());
   await page.locator('#btnReset').click();
+  await page.locator('#btnResetCancel').click();
   await expect(page.locator('#sLearn')).toHaveText('1');
 
-  page.once('dialog', (d) => d.accept());
   await page.locator('#btnReset').click();
+  await page.locator('#btnResetStudy').click();
   await expect(page.locator('#sLearn')).toHaveText('0');
   await expect(page.locator('#sNew')).toHaveText('1000');
 });
@@ -119,4 +119,24 @@ test('word list: grouped, accent-insensitive search in both languages', async ({
 
   await page.locator('#btnBack').click();
   await expect(page.locator('#home')).toBeVisible();
+});
+
+test('after a flip, the next card shows its front, not the mirrored back (WebKit fix)', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#btnStart').click();
+  const visibility = (sel: string) => page.locator(sel).evaluate((el) => getComputedStyle(el).visibility);
+  await expect.poll(() => visibility('#card .back')).toBe('hidden');
+  await flipAndRate(page, 'Easy');
+  await expect(page.locator('#card')).not.toHaveClass(/flip/);
+  await expect.poll(() => visibility('#card .back')).toBe('hidden');
+  await expect.poll(() => visibility('#card .front')).toBe('visible');
+  await page.locator('#card').click();
+  await expect.poll(() => visibility('#card .back')).toBe('visible');
+  await expect.poll(() => visibility('#card .front')).toBe('hidden');
+});
+
+test('reset dialog opens with Cancel focused', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#btnReset').click();
+  await expect(page.locator('#btnResetCancel')).toBeFocused();
 });

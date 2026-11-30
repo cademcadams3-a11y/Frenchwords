@@ -1,9 +1,9 @@
 import { WORDS } from '../data';
 import { buildSession, levelLabel, progressOf, rate, requeueAgain } from '../srs';
 import { speak } from '../speech';
-import { save, state } from '../store';
+import { knownSet, save, setKnown, state } from '../store';
 import type { Rating, Word } from '../types';
-import { $, currentScreen, go } from '../ui';
+import { $, currentScreen, go, refresh, showUndoToast } from '../ui';
 
 let queue: Word[] = [];
 let total = 0;
@@ -12,6 +12,9 @@ let cur: Word | null = null;
 let flipped = false;
 let curDir: 'fr' | 'en' = 'fr';
 let stats: Record<Rating, number> = { 1: 0, 2: 0, 3: 0 };
+let knownCount = 0;
+/** Bumped on every new session, so an Undo from an old session doesn't touch the current one. */
+let sessionId = 0;
 
 export function startSession(): void {
   if (!state.o.cats.length) {
@@ -19,10 +22,16 @@ export function startSession(): void {
     return;
   }
   const pool = WORDS.filter((w) => state.o.cats.includes(w.topicId));
-  queue = buildSession(pool, state.p, { size: +state.o.size, order: state.o.order }, Date.now());
+  queue = buildSession(pool, state.p, { size: +state.o.size, order: state.o.order, known: knownSet() }, Date.now());
+  if (!queue.length) {
+    alert('You already know every word in these topics.');
+    return;
+  }
   total = queue.length;
   doneCount = 0;
   stats = { 1: 0, 2: 0, 3: 0 };
+  knownCount = 0;
+  sessionId++;
   $('doneBox').style.display = 'none';
   $('cardArea').style.display = 'block';
   go('study');
@@ -87,11 +96,46 @@ function answer(r: Rating): void {
   next();
 }
 
+/** "I know this — don't show again": works on either side of the card. */
+function markKnown(): void {
+  const w = cur;
+  if (!w || !isStudying()) return;
+  setKnown(w.id, true);
+  void save();
+  knownCount++;
+  doneCount++;
+  const sid = sessionId;
+  next();
+  showUndoToast(`“${w.fr}” won't come up again`, () => undoKnown(w, sid));
+}
+
+function undoKnown(w: Word, sid: number): void {
+  setKnown(w.id, false);
+  void save();
+  if (sid !== sessionId || currentScreen() !== 'study') {
+    refresh(); // the session is over: just redraw whatever screen is showing
+    return;
+  }
+  knownCount--;
+  doneCount--;
+  if ($('cardArea').style.display === 'none') {
+    // undone from the completion screen: reopen the session on that card
+    $('doneBox').style.display = 'none';
+    $('cardArea').style.display = 'block';
+  } else if (cur) {
+    queue.unshift(cur); // keep the card that was showing, right after the restored one
+  }
+  queue.unshift(w);
+  next();
+}
+
 function finish(): void {
+  cur = null;
   $('progBar').style.width = '100%';
   $('cardArea').style.display = 'none';
   $('doneBox').style.display = 'block';
-  $('doneTxt').textContent = `${total} words reviewed · ${stats[3]} easy · ${stats[2]} hard · ${stats[1]} repeated`;
+  const known = knownCount ? ` · ${knownCount} marked known` : '';
+  $('doneTxt').textContent = `${total} words reviewed · ${stats[3]} easy · ${stats[2]} hard · ${stats[1]} repeated${known}`;
 }
 
 function isStudying(): boolean {
@@ -104,6 +148,7 @@ export function initStudy(): void {
     const b = (e.target as HTMLElement).closest('button');
     if (b) answer(+b.dataset.r! as Rating);
   };
+  $('btnKnow').onclick = markKnown;
   $('btnStart').onclick = startSession;
   $('btnAgain').onclick = startSession;
   $('btnQuit').onclick = $('btnHome').onclick = () => go('home');
@@ -118,5 +163,6 @@ export function initStudy(): void {
       flip();
     }
     if (e.key === '1' || e.key === '2' || e.key === '3') answer(+e.key as Rating);
+    if (e.key === 'k' || e.key === 'K') markKnown();
   });
 }

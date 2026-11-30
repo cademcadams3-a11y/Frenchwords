@@ -1,6 +1,6 @@
 import { TOPICS, TOPIC_IDS, WORDS } from '../data';
 import { countProgress, isMastered, progressOf } from '../srs';
-import { isStorageOk, save, state } from '../store';
+import { isStorageOk, knownSet, resetEverything, resetStudyProgress, save, state } from '../store';
 import type { Options } from '../types';
 import { $, esc, go } from '../ui';
 
@@ -21,12 +21,15 @@ function setSeg(id: string, v: string): void {
 }
 
 export function renderHome(): void {
-  const c = countProgress(WORDS, state.p, Date.now());
+  const known = knownSet();
+  const c = countProgress(WORDS, state.p, Date.now(), known);
   const total = WORDS.length;
   $('sNew').textContent = String(c.newCount);
   $('sLearn').textContent = String(c.learning);
   $('sMaster').textContent = String(c.mastered);
+  $('sKnown').textContent = String(c.known);
   $('bMaster').style.width = (c.mastered / total) * 100 + '%';
+  $('bKnown').style.width = (c.known / total) * 100 + '%';
   $('bLearn').style.width = (c.learning / total) * 100 + '%';
   $('dueLine').textContent = dueLineText(c.due, c.newCount, total);
 
@@ -38,7 +41,8 @@ export function renderHome(): void {
   box.innerHTML = '';
   for (const t of TOPICS) {
     const ws = WORDS.filter((w) => w.topicId === t.id);
-    const mm = ws.filter((w) => isMastered(progressOf(state.p, w.id))).length;
+    // "done" = mastered or known
+    const mm = ws.filter((w) => known.has(w.id) || isMastered(progressOf(state.p, w.id))).length;
     const b = document.createElement('button');
     b.className = 'chip' + (state.o.cats.includes(t.id) ? ' on' : '');
     b.innerHTML = `${esc(t.name)} <em>${mm}/${ws.length}</em>`;
@@ -75,12 +79,18 @@ export function initHome(): void {
     void save();
     renderHome();
   };
-  $('btnReset').onclick = () => {
-    if (confirm('Reset all progress? This cannot be undone.')) {
-      state.p = {};
-      void save();
-      renderHome();
-    }
+  const dlg = $<HTMLDialogElement>('resetDlg');
+  $('btnReset').onclick = () => dlg.showModal();
+  $('btnResetCancel').onclick = () => dlg.close();
+  $('btnResetStudy').onclick = () => {
+    dlg.close();
+    void resetStudyProgress();
+    renderHome();
+  };
+  $('btnResetAll').onclick = () => {
+    dlg.close();
+    void resetEverything();
+    renderHome();
   };
   $('btnList').onclick = () => go('list');
 }
