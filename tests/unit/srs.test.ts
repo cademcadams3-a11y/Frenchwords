@@ -1,0 +1,246 @@
+import { describe, expect, it } from 'vitest';
+import {
+  AGAIN_OFFSET,
+  DAY,
+  HOUR,
+  INTERVALS,
+  MAX_BOX,
+  buildSession,
+  countProgress,
+  isDue,
+  levelLabel,
+  rate,
+  requeueAgain,
+  selectSession,
+  shuffle,
+  statusOf,
+} from '../../src/srs';
+import type { Progress, ProgressMap, Rating, Word } from '../../src/types';
+import words from '../../src/data/words.json';
+
+const NOW = Date.UTC(2026, 0, 15, 12);
+
+/** Deterministic RNG (mulberry32) so shuffles are repeatable. */
+function seeded(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function mkWords(n: number): Word[] {
+  return Array.from({ length: n }, (_, i) => ({
+    id: i + 1,
+    fr: `fr${i + 1}`,
+    en: `en${i + 1}`,
+    topic: 'T',
+    topicId: 't',
+    gender: null,
+  }));
+}
+
+const due = (days: number) => NOW + days * DAY - HOUR;
+
+describe('constants', () => {
+  it('matches the reference intervals', () => {
+    expect([...INTERVALS]).toEqual([0, 0, 1, 3, 7, 16, 35]);
+    expect(MAX_BOX).toBe(6);
+  });
+});
+
+describe('rate: every transition', () => {
+  // [from box, rating, expected box]
+  const table: [number, Rating, number][] = [
+    // Again → box 1 from anywhere
+    ...[0, 1, 2, 3, 4, 5, 6].map((b) => [b, 1, 1] as [number, Rating, number]),
+    // Hard → stays (min 1); box 1 → 2
+    [0, 2, 2],
+    [1, 2, 2],
+    [2, 2, 2],
+    [3, 2, 3],
+    [4, 2, 4],
+    [5, 2, 5],
+    [6, 2, 6],
+    // Easy → +1; new jumps to 3; capped at 6
+    [0, 3, 3],
+    [1, 3, 2],
+    [2, 3, 3],
+    [3, 3, 4],
+    [4, 3, 5],
+    [5, 3, 6],
+    [6, 3, 6],
+  ];
+
+  it.each(table)('box %i rated %i → box %i', (from, r, to) => {
+    const p: Progress = { b: from, d: from === 0 ? 0 : NOW - DAY };
+    const out = rate(p, r, NOW);
+    expect(out.b).toBe(to);
+    if (r === 1) expect(out.d).toBe(NOW); // due now
+    else expect(out.d).toBe(due(INTERVALS[to]));
+  });
+
+  it('does not mutate its input', () => {
+    const p = { b: 2, d: 5 };
+    rate(p, 3, NOW);
+    expect(p).toEqual({ b: 2, d: 5 });
+  });
+
+  it('a box-1 card rated Hard moves to box 2 and is due tomorrow', () => {
+    // box 2 interval is 1 day, minus an hour so it is due at the same time tomorrow
+    expect(rate({ b: 1, d: NOW }, 2, NOW)).toEqual({ b: 2, d: NOW + DAY - HOUR });
+  });
+
+  it('only Again lands in box 1, and it is due immediately', () => {
+    expect(rate({ b: 3, d: NOW }, 1, NOW)).toEqual({ b: 1, d: NOW });
+  });
+});
+
+describe('status helpers', () => {
+  it('classifies boxes', () => {
+    expect(statusOf({ b: 0, d: 0 })).toBe('new');
+    expect(statusOf({ b: 1, d: 0 })).toBe('learning');
+    expect(statusOf({ b: 3, d: 0 })).toBe('learning');
+    expect(statusOf({ b: 4, d: 0 })).toBe('mastered');
+    expect(statusOf({ b: 6, d: 0 })).toBe('mastered');
+  });
+
+  it('labels levels like the reference', () => {
+    expect(levelLabel({ b: 0, d: 0 })).toBe('new');
+    expect(levelLabel({ b: 2, d: 0 })).toBe('level 2');
+    expect(levelLabel({ b: 5, d: 0 })).toBe('★ mastered');
+  });
+
+  it('new cards are never due', () => {
+    expect(isDue({ b: 0, d: 0 }, NOW)).toBe(false);
+    expect(isDue({ b: 2, d: NOW }, NOW)).toBe(true);
+    expect(isDue({ b: 2, d: NOW + 1 }, NOW)).toBe(false);
+  });
+
+  it('counts new / learning / mastered / due', () => {
+    const ws = mkWords(6);
+    const p: ProgressMap = { 1: { b: 1, d: NOW }, 2: { b: 4, d: NOW + DAY }, 3: { b: 5, d: NOW - 1 } };
+    expect(countProgress(ws, p, NOW)).toEqual({ newCount: 3, learning: 1, mastered: 2, due: 2 });
+  });
+});
+
+describe('selectSession: smart', () => {
+  const ws = mkWords(30);
+
+  it('puts due cards first, lowest box first', () => {
+    const p: ProgressMap = {
+      5: { b: 3, d: NOW - 10 },
+      9: { b: 1, d: NOW },
+      12: { b: 5, d: NOW - 1 },
+      20: { b: 2, d: NOW - 5 },
+      25: { b: 4, d: NOW + DAY }, // not due
+    };
+    const s = selectSession(ws, p, { size: 10, order: 'smart' }, NOW, seeded(1));
+    expect(s).toHaveLength(10);
+    expect(s.slice(0, 4).map((w) => w.id)).toEqual([9, 20, 5, 12]);
+    // then new cards in words.json order, skipping anything already studied
+    expect(s.slice(4).map((w) => w.id)).toEqual([1, 2, 3, 4, 6, 7]);
+  });
+
+  it('caps due cards at the session size', () => {
+    const p: ProgressMap = {};
+    for (let i = 1; i <= 15; i++) p[i] = { b: (i % 3) + 1, d: NOW - i };
+    const s = selectSession(ws, p, { size: 10, order: 'smart' }, NOW, seeded(2));
+    expect(s).toHaveLength(10);
+    expect(s.every((w) => isDue(p[w.id], NOW))).toBe(true);
+    const boxes = s.map((w) => p[w.id].b);
+    expect(boxes).toEqual([...boxes].sort((a, b) => a - b));
+  });
+
+  it('fills with least-known cards when nothing is due and nothing is new', () => {
+    const small = mkWords(6);
+    const p: ProgressMap = {
+      1: { b: 6, d: NOW + 30 * DAY },
+      2: { b: 2, d: NOW + 3 * DAY },
+      3: { b: 4, d: NOW + 7 * DAY },
+      4: { b: 2, d: NOW + 1 * DAY },
+      5: { b: 5, d: NOW + 16 * DAY },
+      6: { b: 3, d: NOW + 2 * DAY },
+    };
+    const s = selectSession(small, p, { size: 4, order: 'smart' }, NOW, seeded(3));
+    // box ascending, then soonest due
+    expect(s.map((w) => w.id)).toEqual([4, 2, 6, 3]);
+  });
+
+  it('mixes due, new and filler when each runs short', () => {
+    const small = mkWords(5);
+    const p: ProgressMap = {
+      1: { b: 2, d: NOW - 1 }, // due
+      2: { b: 5, d: NOW + DAY }, // filler candidate
+      3: { b: 3, d: NOW + DAY }, // filler candidate, less known
+    };
+    const s = selectSession(small, p, { size: 5, order: 'smart' }, NOW, seeded(4));
+    expect(s.map((w) => w.id)).toEqual([1, 4, 5, 3, 2]);
+  });
+
+  it('never repeats a card and returns everything when the pool is small', () => {
+    const small = mkWords(3);
+    const s = selectSession(small, {}, { size: 10, order: 'smart' }, NOW, seeded(5));
+    expect(s.map((w) => w.id)).toEqual([1, 2, 3]);
+  });
+});
+
+describe('selectSession: shuffle all', () => {
+  it('returns a random sample of the pool, without duplicates', () => {
+    const ws = mkWords(50);
+    const s = selectSession(ws, {}, { size: 10, order: 'shuffle' }, NOW, seeded(6));
+    expect(s).toHaveLength(10);
+    expect(new Set(s).size).toBe(10);
+    expect(s.map((w) => w.id)).not.toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  });
+
+  it('ignores progress', () => {
+    const ws = mkWords(5);
+    const p: ProgressMap = { 1: { b: 6, d: NOW + 99 * DAY } };
+    const s = selectSession(ws, p, { size: 5, order: 'shuffle' }, NOW, seeded(7));
+    expect(s.map((w) => w.id).sort()).toEqual([1, 2, 3, 4, 5]);
+  });
+});
+
+describe('buildSession', () => {
+  it('shuffles the smart selection but keeps the same cards', () => {
+    const ws = mkWords(40);
+    const sel = selectSession(ws, {}, { size: 20, order: 'smart' }, NOW, seeded(8));
+    const built = buildSession(ws, {}, { size: 20, order: 'smart' }, NOW, seeded(8));
+    expect(built.map((w) => w.id).sort((a, b) => a - b)).toEqual(sel.map((w) => w.id).sort((a, b) => a - b));
+    expect(built.map((w) => w.id)).not.toEqual(sel.map((w) => w.id));
+  });
+
+  it('works on the real word list: a fresh 20-card session is the first 20 words', () => {
+    const real = words as Word[];
+    const s = buildSession(real, {}, { size: 20, order: 'smart' }, NOW, seeded(9));
+    expect(s.map((w) => w.id).sort((a, b) => a - b)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
+  });
+});
+
+describe('requeueAgain', () => {
+  it(`re-inserts ${AGAIN_OFFSET} positions later`, () => {
+    const q = ['b', 'c', 'd', 'e', 'f'];
+    requeueAgain(q, 'a');
+    expect(q).toEqual(['b', 'c', 'd', 'a', 'e', 'f']);
+  });
+
+  it('appends when fewer cards remain', () => {
+    const q = ['b'];
+    requeueAgain(q, 'a');
+    expect(q).toEqual(['b', 'a']);
+    const empty: string[] = [];
+    requeueAgain(empty, 'a');
+    expect(empty).toEqual(['a']);
+  });
+});
+
+describe('shuffle', () => {
+  it('is a permutation', () => {
+    const a = [1, 2, 3, 4, 5, 6, 7];
+    expect(shuffle(a.slice(), seeded(10)).sort()).toEqual(a);
+  });
+});

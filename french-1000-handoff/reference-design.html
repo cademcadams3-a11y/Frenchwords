@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d3557">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>French 1000 · Flashcards</title>
+<style>
+:root{
+  --bg:#f6f3ee;--card:#fffdf9;--ink:#1f2430;--muted:#6b7280;--line:#e5ded3;
+  --accent:#1d3557;--accent2:#e63946;--good:#2a9d8f;--warn:#e9a23b;
+  --m:#2f6fb3;--f:#c2416b;--shadow:0 6px 24px rgba(31,36,48,.10);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#14161c;--card:#1e2129;--ink:#eef0f4;--muted:#9aa1ad;--line:#2c303a;
+  --accent:#8fb3e0;--accent2:#ff6b78;--good:#4cc3b3;--warn:#f0b65a;
+  --m:#7fb2ec;--f:#f08aab;--shadow:0 6px 24px rgba(0,0,0,.4);
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;margin:4px 0 16px}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}
+h1 span{color:var(--accent2)}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:24px 0 10px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.btn{background:var(--accent);color:var(--bg);border-radius:14px;padding:14px 18px;font-weight:600;width:100%;font-size:17px}
+.btn:active{transform:scale(.98)}
+.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--line);border-radius:12px;padding:9px 14px;font-weight:600;font-size:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat b{display:block;font-size:26px;line-height:1.1}
+.stat small{color:var(--muted);font-size:12px}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;display:flex;margin-top:14px}
+.bar i{display:block;height:100%}
+.seg{display:flex;background:var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;padding:9px 4px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.row{margin:10px 0}
+.row label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px;background:var(--card);display:flex;gap:6px;align-items:center}
+.chip.on{border-color:var(--accent);background:var(--accent);color:var(--bg)}
+.chip em{font-style:normal;opacity:.7;font-size:12px}
+.links{display:flex;gap:8px;margin-top:12px}
+.links .ghost{flex:1}
+
+/* study */
+#study{display:none}
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.topbar .prog{flex:1;height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.topbar .prog i{display:block;height:100%;background:var(--good);transition:width .25s}
+.topbar span{font-size:13px;color:var(--muted);min-width:56px;text-align:right}
+.scene{perspective:1200px;height:min(58vh,400px);margin-bottom:16px}
+.card{position:relative;width:100%;height:100%;transition:transform .45s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d;cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);
+  border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:24px;text-align:center}
+.back{transform:rotateY(180deg)}
+.face .tag{position:absolute;top:14px;left:16px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.face .lvl{position:absolute;top:14px;right:16px;font-size:12px;color:var(--muted)}
+.word{font-size:clamp(26px,7vw,40px);font-weight:700;letter-spacing:-.01em;word-break:break-word}
+.word.m{color:var(--m)} .word.f{color:var(--f)}
+.sub{margin-top:14px;color:var(--muted);font-size:17px}
+.hint{position:absolute;bottom:14px;font-size:13px;color:var(--muted)}
+.say{margin-top:18px;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--accent);font-weight:600}
+.legend{font-size:12px;color:var(--muted);text-align:center;margin-top:-6px;margin-bottom:12px}
+.legend b.m{color:var(--m)} .legend b.f{color:var(--f)}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;visibility:hidden}
+.answers.show{visibility:visible}
+.answers button{border-radius:14px;padding:14px 6px;font-weight:700;color:#fff;font-size:16px}
+.answers small{display:block;font-weight:500;font-size:11px;opacity:.85}
+.a1{background:var(--accent2)} .a2{background:var(--warn)} .a3{background:var(--good)}
+.done{text-align:center;padding:30px 10px}
+.done b{font-size:44px;display:block}
+
+/* list */
+#list{display:none}
+.search{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin-bottom:12px}
+.item{display:flex;justify-content:space-between;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line)}
+.item .fr{font-weight:600}
+.item .fr.m{color:var(--m)} .item .fr.f{color:var(--f)}
+.item .en{color:var(--muted);text-align:right}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.note{font-size:12px;color:var(--muted);margin-top:16px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <header><h1>French <span>1000</span></h1><button class="ghost" id="btnList">Word list</button></header>
+
+  <div class="panel">
+    <div class="stats">
+      <div class="stat"><b id="sNew">0</b><small>New</small></div>
+      <div class="stat"><b id="sLearn">0</b><small>Learning</small></div>
+      <div class="stat"><b id="sMaster">0</b><small>Mastered</small></div>
+    </div>
+    <div class="bar"><i id="bMaster" style="background:var(--good)"></i><i id="bLearn" style="background:var(--warn)"></i></div>
+    <p style="margin:14px 0 0;font-size:14px;color:var(--muted);text-align:center" id="dueLine"></p>
+  </div>
+
+  <h2>Session</h2>
+  <div class="row"><label>Direction</label>
+    <div class="seg" id="segDir">
+      <button data-v="fr">French → English</button><button data-v="en">English → French</button><button data-v="mix">Mixed</button>
+    </div></div>
+  <div class="row"><label>Cards per session</label>
+    <div class="seg" id="segSize">
+      <button data-v="10">10</button><button data-v="20">20</button><button data-v="50">50</button><button data-v="100">100</button>
+    </div></div>
+  <div class="row"><label>Card order</label>
+    <div class="seg" id="segOrder">
+      <button data-v="smart">Smart review</button><button data-v="shuffle">Shuffle all</button>
+    </div></div>
+
+  <h2>Topics <button class="ghost" id="btnAll" style="float:right;padding:4px 10px;font-size:12px;text-transform:none;letter-spacing:0">Select all</button></h2>
+  <div class="cats" id="cats"></div>
+
+  <div style="margin-top:22px"><button class="btn" id="btnStart">Start studying</button></div>
+  <div class="links"><button class="ghost" id="btnReset">Reset progress</button></div>
+  <p class="note">Works fully offline. Progress is saved in this browser on this device.<br><span id="storeWarn"></span></p>
+</section>
+
+<!-- STUDY -->
+<section id="study">
+  <div class="topbar">
+    <button class="ghost" id="btnQuit" style="padding:6px 12px">✕</button>
+    <div class="prog"><i id="progBar"></i></div><span id="progTxt"></span>
+  </div>
+  <div id="cardArea">
+    <div class="scene"><div class="card" id="card">
+      <div class="face front"><div class="tag" id="fTag"></div><div class="lvl" id="fLvl"></div>
+        <div class="word" id="fWord"></div><div class="hint">Tap to reveal</div></div>
+      <div class="face back"><div class="tag" id="bTag"></div>
+        <div class="word" id="bWord"></div><div class="sub" id="bSub"></div>
+        <button class="say" id="btnSay">🔊 Listen</button></div>
+    </div></div>
+    <div class="legend"><b class="m">blue</b> = masculine · <b class="f">pink</b> = feminine</div>
+    <div class="answers" id="answers">
+      <button class="a1" data-r="1">Again<small>didn't know</small></button>
+      <button class="a2" data-r="2">Hard<small>got it, slowly</small></button>
+      <button class="a3" data-r="3">Easy<small>knew it</small></button>
+    </div>
+  </div>
+  <div class="done panel" id="doneBox" style="display:none">
+    <b>🎉</b><h3 style="margin:8px 0">Session complete</h3>
+    <p id="doneTxt" style="color:var(--muted)"></p>
+    <button class="btn" id="btnAgain" style="margin-top:10px">Another session</button>
+    <button class="ghost" id="btnHome" style="margin-top:10px;width:100%">Back to home</button>
+  </div>
+</section>
+
+<!-- LIST -->
+<section id="list">
+  <header><h1>Word list</h1><button class="ghost" id="btnBack">Back</button></header>
+  <input class="search" id="q" placeholder="Search French or English…" autocomplete="off">
+  <div id="items"></div>
+</section>
+
+</div>
+<script>
+const WORDS = [["bonjour", "hello / good morning", "Essentials & Phrases"], ["bonsoir", "good evening", "Essentials & Phrases"], ["salut", "hi / bye (informal)", "Essentials & Phrases"], ["au revoir", "goodbye", "Essentials & Phrases"], ["à bientôt", "see you soon", "Essentials & Phrases"], ["à demain", "see you tomorrow", "Essentials & Phrases"], ["à tout à l'heure", "see you later", "Essentials & Phrases"], ["bonne nuit", "good night", "Essentials & Phrases"], ["merci", "thank you", "Essentials & Phrases"], ["merci beaucoup", "thank you very much", "Essentials & Phrases"], ["s'il vous plaît", "please (formal)", "Essentials & Phrases"], ["s'il te plaît", "please (informal)", "Essentials & Phrases"], ["de rien", "you're welcome", "Essentials & Phrases"], ["pardon", "sorry / excuse me", "Essentials & Phrases"], ["excusez-moi", "excuse me", "Essentials & Phrases"], ["désolé / désolée", "sorry", "Essentials & Phrases"], ["bienvenue", "welcome", "Essentials & Phrases"], ["ça va ?", "how are you? / it's OK", "Essentials & Phrases"], ["comment allez-vous ?", "how are you? (formal)", "Essentials & Phrases"], ["enchanté / enchantée", "pleased to meet you", "Essentials & Phrases"], ["bon appétit", "enjoy your meal", "Essentials & Phrases"], ["bonne chance", "good luck", "Essentials & Phrases"], ["oui", "yes", "Essentials & Phrases"], ["non", "no", "Essentials & Phrases"], ["si", "yes (contradicting a negative)", "Essentials & Phrases"], ["d'accord", "OK / agreed", "Essentials & Phrases"], ["voilà", "there it is / here you are", "Essentials & Phrases"], ["voici", "here is / here are", "Essentials & Phrases"], ["il y a", "there is / there are / ago", "Essentials & Phrases"], ["c'est", "it is / this is", "Essentials & Phrases"], ["n'est-ce pas ?", "isn't it? / right?", "Essentials & Phrases"], ["bien sûr", "of course", "Essentials & Phrases"], ["pas mal", "not bad", "Essentials & Phrases"], ["tant pis", "too bad / never mind", "Essentials & Phrases"], ["je ne sais pas", "I don't know", "Essentials & Phrases"], ["je voudrais", "I would like", "Essentials & Phrases"], ["qu'est-ce que c'est ?", "what is it?", "Essentials & Phrases"], ["tout le monde", "everybody", "Essentials & Phrases"], ["par exemple", "for example", "Essentials & Phrases"], ["c'est-à-dire", "that is to say", "Essentials & Phrases"], ["au contraire", "on the contrary", "Essentials & Phrases"], ["en retard", "late", "Essentials & Phrases"], ["à l'heure", "on time", "Essentials & Phrases"], ["en avance", "early", "Essentials & Phrases"], ["avoir besoin de", "to need", "Essentials & Phrases"], ["avoir envie de", "to feel like / to want", "Essentials & Phrases"], ["avoir faim", "to be hungry", "Essentials & Phrases"], ["avoir soif", "to be thirsty", "Essentials & Phrases"], ["avoir peur", "to be afraid", "Essentials & Phrases"], ["avoir raison", "to be right", "Essentials & Phrases"], ["avoir tort", "to be wrong", "Essentials & Phrases"], ["avoir chaud", "to be hot", "Essentials & Phrases"], ["avoir froid", "to be cold", "Essentials & Phrases"], ["avoir l'air", "to seem / to look", "Essentials & Phrases"], ["faire attention", "to be careful / pay attention", "Essentials & Phrases"], ["il fait beau", "the weather is nice", "Essentials & Phrases"], ["je", "I", "Pronouns & Little Words"], ["tu", "you (informal)", "Pronouns & Little Words"], ["il", "he / it", "Pronouns & Little Words"], ["elle", "she / it", "Pronouns & Little Words"], ["nous", "we", "Pronouns & Little Words"], ["vous", "you (formal / plural)", "Pronouns & Little Words"], ["ils", "they (masc. or mixed)", "Pronouns & Little Words"], ["elles", "they (fem.)", "Pronouns & Little Words"], ["on", "one / we (informal)", "Pronouns & Little Words"], ["me", "me / myself", "Pronouns & Little Words"], ["te", "you / yourself (informal)", "Pronouns & Little Words"], ["se", "himself / herself / themselves", "Pronouns & Little Words"], ["moi", "me", "Pronouns & Little Words"], ["toi", "you (informal)", "Pronouns & Little Words"], ["lui", "him / to him / to her", "Pronouns & Little Words"], ["eux", "them (masc.)", "Pronouns & Little Words"], ["y", "there", "Pronouns & Little Words"], ["en", "some / of it / in", "Pronouns & Little Words"], ["le", "the (masc.) / him / it", "Pronouns & Little Words"], ["la", "the (fem.) / her / it", "Pronouns & Little Words"], ["les", "the (plural) / them", "Pronouns & Little Words"], ["un", "a / one (masc.)", "Pronouns & Little Words"], ["une", "a / one (fem.)", "Pronouns & Little Words"], ["des", "some (plural)", "Pronouns & Little Words"], ["du", "some (masc.) / of the", "Pronouns & Little Words"], ["qui", "who / which", "Pronouns & Little Words"], ["que", "that / than / what", "Pronouns & Little Words"], ["quoi", "what", "Pronouns & Little Words"], ["où", "where", "Pronouns & Little Words"], ["comment", "how", "Pronouns & Little Words"], ["pourquoi", "why", "Pronouns & Little Words"], ["combien", "how much / how many", "Pronouns & Little Words"], ["quand", "when", "Pronouns & Little Words"], ["quel / quelle", "which / what", "Pronouns & Little Words"], ["lequel / laquelle", "which one", "Pronouns & Little Words"], ["ce / cet / cette", "this / that", "Pronouns & Little Words"], ["ces", "these / those", "Pronouns & Little Words"], ["ceci", "this", "Pronouns & Little Words"], ["cela / ça", "that", "Pronouns & Little Words"], ["mon / ma / mes", "my", "Pronouns & Little Words"], ["ton / ta / tes", "your (informal)", "Pronouns & Little Words"], ["son / sa / ses", "his / her / its", "Pronouns & Little Words"], ["notre / nos", "our", "Pronouns & Little Words"], ["votre / vos", "your (formal / plural)", "Pronouns & Little Words"], ["leur / leurs", "their", "Pronouns & Little Words"], ["tout / toute / tous", "all / every / everything", "Pronouns & Little Words"], ["rien", "nothing", "Pronouns & Little Words"], ["personne", "nobody", "Pronouns & Little Words"], ["quelque chose", "something", "Pronouns & Little Words"], ["quelqu'un", "someone", "Pronouns & Little Words"], ["chaque", "each", "Pronouns & Little Words"], ["chacun / chacune", "each one", "Pronouns & Little Words"], ["plusieurs", "several", "Pronouns & Little Words"], ["autre", "other", "Pronouns & Little Words"], ["même", "same / even", "Pronouns & Little Words"], ["aucun / aucune", "none / not any", "Pronouns & Little Words"], ["la plupart", "most", "Pronouns & Little Words"], ["ne ... pas", "not", "Pronouns & Little Words"], ["ne ... jamais", "never", "Pronouns & Little Words"], ["ne ... plus", "no longer / no more", "Pronouns & Little Words"], ["de", "of / from", "Connectors & Prepositions"], ["à", "to / at / in", "Connectors & Prepositions"], ["dans", "in / inside", "Connectors & Prepositions"], ["sur", "on / about", "Connectors & Prepositions"], ["sous", "under", "Connectors & Prepositions"], ["avec", "with", "Connectors & Prepositions"], ["sans", "without", "Connectors & Prepositions"], ["pour", "for / in order to", "Connectors & Prepositions"], ["par", "by / through", "Connectors & Prepositions"], ["chez", "at the home of / at", "Connectors & Prepositions"], ["entre", "between", "Connectors & Prepositions"], ["vers", "towards / around (time)", "Connectors & Prepositions"], ["devant", "in front of", "Connectors & Prepositions"], ["derrière", "behind", "Connectors & Prepositions"], ["avant", "before", "Connectors & Prepositions"], ["après", "after", "Connectors & Prepositions"], ["pendant", "during / for", "Connectors & Prepositions"], ["depuis", "since / for", "Connectors & Prepositions"], ["contre", "against", "Connectors & Prepositions"], ["sauf", "except", "Connectors & Prepositions"], ["près de", "near", "Connectors & Prepositions"], ["loin de", "far from", "Connectors & Prepositions"], ["à côté de", "next to", "Connectors & Prepositions"], ["en face de", "opposite", "Connectors & Prepositions"], ["au-dessus de", "above", "Connectors & Prepositions"], ["autour de", "around", "Connectors & Prepositions"], ["jusqu'à", "until / up to", "Connectors & Prepositions"], ["à cause de", "because of", "Connectors & Prepositions"], ["grâce à", "thanks to", "Connectors & Prepositions"], ["au lieu de", "instead of", "Connectors & Prepositions"], ["et", "and", "Connectors & Prepositions"], ["ou", "or", "Connectors & Prepositions"], ["mais", "but", "Connectors & Prepositions"], ["donc", "so / therefore", "Connectors & Prepositions"], ["car", "because / for", "Connectors & Prepositions"], ["parce que", "because", "Connectors & Prepositions"], ["comme", "like / as", "Connectors & Prepositions"], ["pendant que", "while", "Connectors & Prepositions"], ["bien que", "although", "Connectors & Prepositions"], ["même si", "even if", "Connectors & Prepositions"], ["sinon", "otherwise", "Connectors & Prepositions"], ["très", "very", "Adverbs"], ["trop", "too / too much", "Adverbs"], ["beaucoup", "a lot / much / many", "Adverbs"], ["peu", "little / not much", "Adverbs"], ["un peu", "a little", "Adverbs"], ["assez", "enough / quite", "Adverbs"], ["plus", "more", "Adverbs"], ["moins", "less", "Adverbs"], ["bien", "well", "Adverbs"], ["mal", "badly", "Adverbs"], ["mieux", "better", "Adverbs"], ["aussi", "also / too", "Adverbs"], ["encore", "again / still / more", "Adverbs"], ["déjà", "already", "Adverbs"], ["toujours", "always / still", "Adverbs"], ["jamais", "never / ever", "Adverbs"], ["souvent", "often", "Adverbs"], ["parfois", "sometimes", "Adverbs"], ["d'habitude", "usually", "Adverbs"], ["maintenant", "now", "Adverbs"], ["aujourd'hui", "today", "Adverbs"], ["hier", "yesterday", "Adverbs"], ["demain", "tomorrow", "Adverbs"], ["tôt", "early", "Adverbs"], ["tard", "late", "Adverbs"], ["bientôt", "soon", "Adverbs"], ["longtemps", "a long time", "Adverbs"], ["tout de suite", "right away", "Adverbs"], ["ici", "here", "Adverbs"], ["là", "there", "Adverbs"], ["là-bas", "over there", "Adverbs"], ["partout", "everywhere", "Adverbs"], ["dehors", "outside", "Adverbs"], ["loin", "far", "Adverbs"], ["près", "near", "Adverbs"], ["ensemble", "together", "Adverbs"], ["seulement", "only", "Adverbs"], ["vraiment", "really", "Adverbs"], ["peut-être", "maybe / perhaps", "Adverbs"], ["surtout", "especially / above all", "Adverbs"], ["presque", "almost", "Adverbs"], ["environ", "about / approximately", "Adverbs"], ["vite", "quickly / fast", "Adverbs"], ["lentement", "slowly", "Adverbs"], ["d'abord", "first (of all)", "Adverbs"], ["ensuite", "then / next", "Adverbs"], ["puis", "then", "Adverbs"], ["enfin", "finally / at last", "Adverbs"], ["alors", "so / then", "Adverbs"], ["pourtant", "yet / however", "Adverbs"], ["quand même", "all the same / still", "Adverbs"], ["plutôt", "rather", "Adverbs"], ["tellement", "so / so much", "Adverbs"], ["certainement", "certainly", "Adverbs"], ["heureusement", "fortunately", "Adverbs"], ["malheureusement", "unfortunately", "Adverbs"], ["en fait", "in fact / actually", "Adverbs"], ["tout à fait", "absolutely / quite", "Adverbs"], ["au moins", "at least", "Adverbs"], ["être", "to be", "Verbs"], ["avoir", "to have", "Verbs"], ["faire", "to do / to make", "Verbs"], ["dire", "to say / to tell", "Verbs"], ["aller", "to go", "Verbs"], ["voir", "to see", "Verbs"], ["savoir", "to know (a fact / how to)", "Verbs"], ["pouvoir", "can / to be able to", "Verbs"], ["vouloir", "to want", "Verbs"], ["venir", "to come", "Verbs"], ["devoir", "must / to have to / to owe", "Verbs"], ["prendre", "to take", "Verbs"], ["trouver", "to find", "Verbs"], ["donner", "to give", "Verbs"], ["parler", "to speak / to talk", "Verbs"], ["mettre", "to put / to put on", "Verbs"], ["passer", "to pass / to spend (time)", "Verbs"], ["croire", "to believe", "Verbs"], ["aimer", "to love / to like", "Verbs"], ["penser", "to think", "Verbs"], ["demander", "to ask", "Verbs"], ["rester", "to stay / to remain", "Verbs"], ["connaître", "to know (a person / place)", "Verbs"], ["sembler", "to seem", "Verbs"], ["tenir", "to hold", "Verbs"], ["comprendre", "to understand", "Verbs"], ["rendre", "to give back", "Verbs"], ["attendre", "to wait (for)", "Verbs"], ["sortir", "to go out", "Verbs"], ["vivre", "to live", "Verbs"], ["entendre", "to hear", "Verbs"], ["partir", "to leave / to depart", "Verbs"], ["arriver", "to arrive / to happen", "Verbs"], ["porter", "to carry / to wear", "Verbs"], ["chercher", "to look for", "Verbs"], ["revenir", "to come back", "Verbs"], ["appeler", "to call", "Verbs"], ["mourir", "to die", "Verbs"], ["regarder", "to watch / to look at", "Verbs"], ["entrer", "to enter / to come in", "Verbs"], ["devenir", "to become", "Verbs"], ["laisser", "to leave / to let", "Verbs"], ["écrire", "to write", "Verbs"], ["lire", "to read", "Verbs"], ["répondre", "to answer", "Verbs"], ["suivre", "to follow", "Verbs"], ["commencer", "to begin / to start", "Verbs"], ["finir", "to finish", "Verbs"], ["perdre", "to lose", "Verbs"], ["jouer", "to play", "Verbs"], ["manger", "to eat", "Verbs"], ["boire", "to drink", "Verbs"], ["dormir", "to sleep", "Verbs"], ["travailler", "to work", "Verbs"], ["habiter", "to live (reside)", "Verbs"], ["acheter", "to buy", "Verbs"], ["vendre", "to sell", "Verbs"], ["payer", "to pay", "Verbs"], ["ouvrir", "to open", "Verbs"], ["fermer", "to close", "Verbs"], ["monter", "to go up / to get in", "Verbs"], ["descendre", "to go down / to get off", "Verbs"], ["tomber", "to fall", "Verbs"], ["courir", "to run", "Verbs"], ["marcher", "to walk / to work (function)", "Verbs"], ["s'asseoir", "to sit down", "Verbs"], ["se lever", "to get up", "Verbs"], ["se coucher", "to go to bed", "Verbs"], ["se réveiller", "to wake up", "Verbs"], ["s'appeler", "to be called (named)", "Verbs"], ["sentir", "to feel / to smell", "Verbs"], ["se sentir", "to feel (well / ill)", "Verbs"], ["apprendre", "to learn", "Verbs"], ["étudier", "to study", "Verbs"], ["oublier", "to forget", "Verbs"], ["se souvenir de", "to remember", "Verbs"], ["essayer", "to try", "Verbs"], ["aider", "to help", "Verbs"], ["utiliser", "to use", "Verbs"], ["changer", "to change", "Verbs"], ["choisir", "to choose", "Verbs"], ["décider", "to decide", "Verbs"], ["montrer", "to show", "Verbs"], ["expliquer", "to explain", "Verbs"], ["raconter", "to tell (a story)", "Verbs"], ["écouter", "to listen (to)", "Verbs"], ["chanter", "to sing", "Verbs"], ["danser", "to dance", "Verbs"], ["rire", "to laugh", "Verbs"], ["pleurer", "to cry", "Verbs"], ["sourire", "to smile", "Verbs"], ["gagner", "to win / to earn", "Verbs"], ["recevoir", "to receive", "Verbs"], ["envoyer", "to send", "Verbs"], ["apporter", "to bring (a thing)", "Verbs"], ["conduire", "to drive", "Verbs"], ["voyager", "to travel", "Verbs"], ["visiter", "to visit (a place)", "Verbs"], ["rencontrer", "to meet", "Verbs"], ["retrouver", "to find again / to meet up", "Verbs"], ["quitter", "to leave (a place / person)", "Verbs"], ["tourner", "to turn", "Verbs"], ["arrêter", "to stop", "Verbs"], ["continuer", "to continue", "Verbs"], ["préparer", "to prepare", "Verbs"], ["cuisiner", "to cook", "Verbs"], ["laver", "to wash", "Verbs"], ["nettoyer", "to clean", "Verbs"], ["ranger", "to tidy up", "Verbs"], ["construire", "to build", "Verbs"], ["casser", "to break", "Verbs"], ["réparer", "to repair", "Verbs"], ["couper", "to cut", "Verbs"], ["remplir", "to fill", "Verbs"], ["vider", "to empty", "Verbs"], ["préférer", "to prefer", "Verbs"], ["détester", "to hate", "Verbs"], ["espérer", "to hope", "Verbs"], ["plaire", "to please", "Verbs"], ["permettre", "to allow", "Verbs"], ["promettre", "to promise", "Verbs"], ["offrir", "to offer / to give (a gift)", "Verbs"], ["partager", "to share", "Verbs"], ["garder", "to keep", "Verbs"], ["compter", "to count", "Verbs"], ["coûter", "to cost", "Verbs"], ["falloir (il faut)", "to be necessary (it is necessary)", "Verbs"], ["pleuvoir", "to rain", "Verbs"], ["neiger", "to snow", "Verbs"], ["naître", "to be born", "Verbs"], ["grandir", "to grow up", "Verbs"], ["vieillir", "to grow old", "Verbs"], ["tuer", "to kill", "Verbs"], ["jeter", "to throw (away)", "Verbs"], ["pousser", "to push / to grow", "Verbs"], ["toucher", "to touch", "Verbs"], ["lever", "to raise / to lift", "Verbs"], ["poser", "to put down / to ask (a question)", "Verbs"], ["servir", "to serve", "Verbs"], ["réussir", "to succeed", "Verbs"], ["accepter", "to accept", "Verbs"], ["refuser", "to refuse", "Verbs"], ["exister", "to exist", "Verbs"], ["disparaître", "to disappear", "Verbs"], ["reconnaître", "to recognize", "Verbs"], ["remarquer", "to notice", "Verbs"], ["imaginer", "to imagine", "Verbs"], ["rêver", "to dream", "Verbs"], ["souhaiter", "to wish", "Verbs"], ["proposer", "to suggest / to offer", "Verbs"], ["créer", "to create", "Verbs"], ["présenter", "to present / to introduce", "Verbs"], ["améliorer", "to improve", "Verbs"], ["ajouter", "to add", "Verbs"], ["enlever", "to remove / to take off", "Verbs"], ["cacher", "to hide", "Verbs"], ["découvrir", "to discover", "Verbs"], ["mentir", "to lie (tell lies)", "Verbs"], ["s'entraîner", "to train / to practise", "Verbs"], ["nager", "to swim", "Verbs"], ["voler", "to fly / to steal", "Verbs"], ["sauter", "to jump", "Verbs"], ["dépenser", "to spend (money)", "Verbs"], ["louer", "to rent", "Verbs"], ["réserver", "to book / to reserve", "Verbs"], ["commander", "to order", "Verbs"], ["inviter", "to invite", "Verbs"], ["remercier", "to thank", "Verbs"], ["s'excuser", "to apologize", "Verbs"], ["s'inquiéter", "to worry", "Verbs"], ["s'occuper de", "to take care of", "Verbs"], ["s'intéresser à", "to be interested in", "Verbs"], ["se marier", "to get married", "Verbs"], ["s'habiller", "to get dressed", "Verbs"], ["se reposer", "to rest", "Verbs"], ["se promener", "to go for a walk", "Verbs"], ["se dépêcher", "to hurry", "Verbs"], ["s'amuser", "to have fun", "Verbs"], ["s'ennuyer", "to be bored", "Verbs"], ["se passer", "to happen", "Verbs"], ["se trouver", "to be located", "Verbs"], ["fumer", "to smoke", "Verbs"], ["téléphoner", "to phone", "Verbs"], ["signer", "to sign", "Verbs"], ["vérifier", "to check", "Verbs"], ["traduire", "to translate", "Verbs"], ["répéter", "to repeat", "Verbs"], ["discuter", "to discuss / to chat", "Verbs"], ["sauver", "to save / to rescue", "Verbs"], ["protéger", "to protect", "Verbs"], ["défendre", "to defend", "Verbs"], ["interdire", "to forbid", "Verbs"], ["souffrir", "to suffer", "Verbs"], ["soigner", "to treat / to look after", "Verbs"], ["respirer", "to breathe", "Verbs"], ["goûter", "to taste", "Verbs"], ["manquer", "to miss / to lack", "Verbs"], ["suffire", "to be enough", "Verbs"], ["réfléchir", "to think / to reflect", "Verbs"], ["retourner", "to return / to turn over", "Verbs"], ["rentrer", "to go home / to return", "Verbs"], ["traverser", "to cross", "Verbs"], ["organiser", "to organize", "Verbs"], ["installer", "to install / to set up", "Verbs"], ["reprendre", "to take back / to resume", "Verbs"], ["obtenir", "to obtain / to get", "Verbs"], ["éviter", "to avoid", "Verbs"], ["empêcher", "to prevent", "Verbs"], ["crier", "to shout", "Verbs"], ["embrasser", "to kiss / to hug", "Verbs"], ["remplacer", "to replace", "Verbs"], ["dessiner", "to draw", "Verbs"], ["télécharger", "to download", "Verbs"], ["allumer", "to switch on / to light", "Verbs"], ["éteindre", "to switch off / to put out", "Verbs"], ["l'homme (m)", "man", "People & Family"], ["la femme", "woman / wife", "People & Family"], ["l'enfant (m/f)", "child", "People & Family"], ["le garçon", "boy", "People & Family"], ["la fille", "girl / daughter", "People & Family"], ["le bébé", "baby", "People & Family"], ["la personne", "person", "People & Family"], ["les gens (m)", "people", "People & Family"], ["l'ami (m) / l'amie (f)", "friend", "People & Family"], ["le copain / la copine", "friend / boyfriend / girlfriend", "People & Family"], ["la famille", "family", "People & Family"], ["le père", "father", "People & Family"], ["la mère", "mother", "People & Family"], ["les parents (m)", "parents / relatives", "People & Family"], ["le fils", "son", "People & Family"], ["le frère", "brother", "People & Family"], ["la sœur", "sister", "People & Family"], ["le mari", "husband", "People & Family"], ["le grand-père", "grandfather", "People & Family"], ["la grand-mère", "grandmother", "People & Family"], ["l'oncle (m)", "uncle", "People & Family"], ["la tante", "aunt", "People & Family"], ["le cousin / la cousine", "cousin", "People & Family"], ["le voisin / la voisine", "neighbour", "People & Family"], ["monsieur", "Mr / sir", "People & Family"], ["madame", "Mrs / madam", "People & Family"], ["le chef", "boss / chef / leader", "People & Family"], ["l'employé (m)", "employee", "People & Family"], ["le / la collègue", "colleague", "People & Family"], ["le médecin", "doctor", "People & Family"], ["l'infirmier (m) / l'infirmière (f)", "nurse", "People & Family"], ["le professeur", "teacher / professor", "People & Family"], ["l'élève (m/f)", "pupil", "People & Family"], ["l'étudiant (m) / l'étudiante (f)", "student", "People & Family"], ["l'avocat (m)", "lawyer / avocado", "People & Family"], ["le policier", "police officer", "People & Family"], ["l'artiste (m/f)", "artist", "People & Family"], ["le / la journaliste", "journalist", "People & Family"], ["le vendeur / la vendeuse", "salesperson", "People & Family"], ["le serveur / la serveuse", "waiter / waitress", "People & Family"], ["le client / la cliente", "customer / client", "People & Family"], ["le directeur / la directrice", "director / manager", "People & Family"], ["le président", "president", "People & Family"], ["le joueur / la joueuse", "player", "People & Family"], ["l'étranger (m)", "foreigner / abroad", "People & Family"], ["l'invité (m)", "guest", "People & Family"], ["le corps", "body", "Body & Health"], ["la tête", "head", "Body & Health"], ["le visage", "face", "Body & Health"], ["l'œil (m) / les yeux", "eye / eyes", "Body & Health"], ["l'oreille (f)", "ear", "Body & Health"], ["le nez", "nose", "Body & Health"], ["la bouche", "mouth", "Body & Health"], ["la dent", "tooth", "Body & Health"], ["les cheveux (m)", "hair", "Body & Health"], ["l'épaule (f)", "shoulder", "Body & Health"], ["le bras", "arm", "Body & Health"], ["la main", "hand", "Body & Health"], ["le doigt", "finger", "Body & Health"], ["la jambe", "leg", "Body & Health"], ["le pied", "foot", "Body & Health"], ["le genou", "knee", "Body & Health"], ["le dos", "back", "Body & Health"], ["le ventre", "belly / stomach", "Body & Health"], ["le cœur", "heart", "Body & Health"], ["le sang", "blood", "Body & Health"], ["la peau", "skin", "Body & Health"], ["la voix", "voice", "Body & Health"], ["la santé", "health", "Body & Health"], ["la maladie", "illness / disease", "Body & Health"], ["la douleur", "pain", "Body & Health"], ["la fièvre", "fever", "Body & Health"], ["le médicament", "medicine", "Body & Health"], ["l'hôpital (m)", "hospital", "Body & Health"], ["la pharmacie", "pharmacy", "Body & Health"], ["la vie", "life", "Body & Health"], ["la mort", "death", "Body & Health"], ["le temps", "time / weather", "Time"], ["l'heure (f)", "hour / time (o'clock)", "Time"], ["la minute", "minute", "Time"], ["la seconde", "second", "Time"], ["le moment", "moment", "Time"], ["le jour", "day", "Time"], ["la journée", "day (duration)", "Time"], ["la nuit", "night", "Time"], ["le matin", "morning", "Time"], ["le midi", "noon / midday", "Time"], ["l'après-midi (m)", "afternoon", "Time"], ["le soir", "evening", "Time"], ["la soirée", "evening / party", "Time"], ["la semaine", "week", "Time"], ["le week-end", "weekend", "Time"], ["le mois", "month", "Time"], ["l'an (m)", "year", "Time"], ["l'année (f)", "year (duration)", "Time"], ["le siècle", "century", "Time"], ["la saison", "season", "Time"], ["le printemps", "spring", "Time"], ["l'été (m)", "summer", "Time"], ["l'automne (m)", "autumn", "Time"], ["l'hiver (m)", "winter", "Time"], ["lundi", "Monday", "Time"], ["mardi", "Tuesday", "Time"], ["mercredi", "Wednesday", "Time"], ["jeudi", "Thursday", "Time"], ["vendredi", "Friday", "Time"], ["samedi", "Saturday", "Time"], ["dimanche", "Sunday", "Time"], ["janvier", "January", "Time"], ["février", "February", "Time"], ["mars", "March", "Time"], ["avril", "April", "Time"], ["mai", "May", "Time"], ["juin", "June", "Time"], ["juillet", "July", "Time"], ["août", "August", "Time"], ["septembre", "September", "Time"], ["octobre", "October", "Time"], ["novembre", "November", "Time"], ["décembre", "December", "Time"], ["la date", "date", "Time"], ["l'anniversaire (m)", "birthday / anniversary", "Time"], ["la fête", "party / celebration", "Time"], ["les vacances (f)", "holidays / vacation", "Time"], ["le rendez-vous", "appointment / date", "Time"], ["le passé", "past", "Time"], ["le présent", "present", "Time"], ["l'avenir (m)", "future", "Time"], ["la fois", "time (occurrence)", "Time"], ["le début", "beginning", "Time"], ["la fin", "end", "Time"], ["le retard", "delay / lateness", "Time"], ["la montre", "watch", "Time"], ["zéro", "zero", "Numbers"], ["un / une", "one", "Numbers"], ["deux", "two", "Numbers"], ["trois", "three", "Numbers"], ["quatre", "four", "Numbers"], ["cinq", "five", "Numbers"], ["six", "six", "Numbers"], ["sept", "seven", "Numbers"], ["huit", "eight", "Numbers"], ["neuf", "nine", "Numbers"], ["dix", "ten", "Numbers"], ["onze", "eleven", "Numbers"], ["douze", "twelve", "Numbers"], ["treize", "thirteen", "Numbers"], ["quatorze", "fourteen", "Numbers"], ["quinze", "fifteen", "Numbers"], ["seize", "sixteen", "Numbers"], ["dix-sept", "seventeen", "Numbers"], ["dix-huit", "eighteen", "Numbers"], ["dix-neuf", "nineteen", "Numbers"], ["vingt", "twenty", "Numbers"], ["trente", "thirty", "Numbers"], ["quarante", "forty", "Numbers"], ["cinquante", "fifty", "Numbers"], ["soixante", "sixty", "Numbers"], ["soixante-dix", "seventy", "Numbers"], ["quatre-vingts", "eighty", "Numbers"], ["quatre-vingt-dix", "ninety", "Numbers"], ["cent", "hundred", "Numbers"], ["mille", "thousand", "Numbers"], ["le million", "million", "Numbers"], ["la moitié", "half", "Numbers"], ["le quart", "quarter", "Numbers"], ["la maison", "house / home", "Home & Objects"], ["l'appartement (m)", "flat / apartment", "Home & Objects"], ["la chambre", "bedroom / room", "Home & Objects"], ["la pièce", "room / coin / play", "Home & Objects"], ["la cuisine", "kitchen / cooking", "Home & Objects"], ["la salle de bains", "bathroom", "Home & Objects"], ["le salon", "living room", "Home & Objects"], ["les toilettes (f)", "toilet", "Home & Objects"], ["le jardin", "garden", "Home & Objects"], ["la porte", "door", "Home & Objects"], ["la fenêtre", "window", "Home & Objects"], ["le mur", "wall", "Home & Objects"], ["l'escalier (m)", "stairs", "Home & Objects"], ["l'étage (m)", "floor / storey", "Home & Objects"], ["le lit", "bed", "Home & Objects"], ["la table", "table", "Home & Objects"], ["la chaise", "chair", "Home & Objects"], ["le canapé", "sofa", "Home & Objects"], ["la lampe", "lamp", "Home & Objects"], ["la clé", "key", "Home & Objects"], ["la douche", "shower", "Home & Objects"], ["le frigo", "fridge", "Home & Objects"], ["l'assiette (f)", "plate", "Home & Objects"], ["le verre", "glass", "Home & Objects"], ["la tasse", "cup", "Home & Objects"], ["la fourchette", "fork", "Home & Objects"], ["le couteau", "knife", "Home & Objects"], ["la cuillère", "spoon", "Home & Objects"], ["la bouteille", "bottle", "Home & Objects"], ["la boîte", "box / can", "Home & Objects"], ["le sac", "bag", "Home & Objects"], ["la lettre", "letter", "Home & Objects"], ["le papier", "paper", "Home & Objects"], ["le livre", "book", "Home & Objects"], ["le stylo", "pen", "Home & Objects"], ["la photo", "photo", "Home & Objects"], ["l'ordinateur (m)", "computer", "Home & Objects"], ["le téléphone", "phone", "Home & Objects"], ["le portable", "mobile phone", "Home & Objects"], ["la télé", "TV", "Home & Objects"], ["l'écran (m)", "screen", "Home & Objects"], ["la machine", "machine", "Home & Objects"], ["l'objet (m)", "object", "Home & Objects"], ["la chose", "thing", "Home & Objects"], ["le truc", "thing / thingy (informal)", "Home & Objects"], ["les vêtements (m)", "clothes", "Clothing"], ["la chemise", "shirt", "Clothing"], ["le pantalon", "trousers", "Clothing"], ["la robe", "dress", "Clothing"], ["la jupe", "skirt", "Clothing"], ["la veste", "jacket", "Clothing"], ["le manteau", "coat", "Clothing"], ["le pull", "jumper / sweater", "Clothing"], ["le t-shirt", "T-shirt", "Clothing"], ["la chaussure", "shoe", "Clothing"], ["la chaussette", "sock", "Clothing"], ["le chapeau", "hat", "Clothing"], ["les lunettes (f)", "glasses", "Clothing"], ["la poche", "pocket", "Clothing"], ["le parapluie", "umbrella", "Clothing"], ["la nourriture", "food", "Food & Drink"], ["le repas", "meal", "Food & Drink"], ["le petit-déjeuner", "breakfast", "Food & Drink"], ["le déjeuner", "lunch", "Food & Drink"], ["le dîner", "dinner", "Food & Drink"], ["le pain", "bread", "Food & Drink"], ["le beurre", "butter", "Food & Drink"], ["le fromage", "cheese", "Food & Drink"], ["le lait", "milk", "Food & Drink"], ["l'œuf (m)", "egg", "Food & Drink"], ["la viande", "meat", "Food & Drink"], ["le poulet", "chicken", "Food & Drink"], ["le bœuf", "beef", "Food & Drink"], ["le porc", "pork", "Food & Drink"], ["le poisson", "fish", "Food & Drink"], ["le jambon", "ham", "Food & Drink"], ["les légumes (m)", "vegetables", "Food & Drink"], ["le fruit", "fruit", "Food & Drink"], ["la pomme", "apple", "Food & Drink"], ["la pomme de terre", "potato", "Food & Drink"], ["les frites (f)", "chips / fries", "Food & Drink"], ["la banane", "banana", "Food & Drink"], ["l'orange (f)", "orange (fruit)", "Food & Drink"], ["la fraise", "strawberry", "Food & Drink"], ["la tomate", "tomato", "Food & Drink"], ["la salade", "salad / lettuce", "Food & Drink"], ["la carotte", "carrot", "Food & Drink"], ["l'oignon (m)", "onion", "Food & Drink"], ["le riz", "rice", "Food & Drink"], ["les pâtes (f)", "pasta", "Food & Drink"], ["la soupe", "soup", "Food & Drink"], ["le sucre", "sugar", "Food & Drink"], ["le sel", "salt", "Food & Drink"], ["le poivre", "pepper", "Food & Drink"], ["l'huile (f)", "oil", "Food & Drink"], ["le gâteau", "cake", "Food & Drink"], ["le chocolat", "chocolate", "Food & Drink"], ["la glace", "ice cream / ice", "Food & Drink"], ["le dessert", "dessert", "Food & Drink"], ["l'eau (f)", "water", "Food & Drink"], ["le café", "coffee / café", "Food & Drink"], ["le thé", "tea", "Food & Drink"], ["le vin", "wine", "Food & Drink"], ["la bière", "beer", "Food & Drink"], ["le jus", "juice", "Food & Drink"], ["la boisson", "drink", "Food & Drink"], ["le restaurant", "restaurant", "Food & Drink"], ["le menu", "menu / set meal", "Food & Drink"], ["l'addition (f)", "bill (restaurant)", "Food & Drink"], ["la faim", "hunger", "Food & Drink"], ["la soif", "thirst", "Food & Drink"], ["la ville", "town / city", "Places & Travel"], ["le village", "village", "Places & Travel"], ["le pays", "country", "Places & Travel"], ["la campagne", "countryside / campaign", "Places & Travel"], ["la rue", "street", "Places & Travel"], ["la route", "road", "Places & Travel"], ["le chemin", "path / way", "Places & Travel"], ["la place", "square / seat / space", "Places & Travel"], ["le quartier", "neighbourhood", "Places & Travel"], ["le pont", "bridge", "Places & Travel"], ["le magasin", "shop", "Places & Travel"], ["le marché", "market", "Places & Travel"], ["le supermarché", "supermarket", "Places & Travel"], ["la boulangerie", "bakery", "Places & Travel"], ["la banque", "bank", "Places & Travel"], ["la poste", "post office", "Places & Travel"], ["l'église (f)", "church", "Places & Travel"], ["le musée", "museum", "Places & Travel"], ["le cinéma", "cinema", "Places & Travel"], ["le parc", "park", "Places & Travel"], ["l'école (f)", "school", "Places & Travel"], ["l'université (f)", "university", "Places & Travel"], ["le bureau", "office / desk", "Places & Travel"], ["l'hôtel (m)", "hotel", "Places & Travel"], ["la gare", "train station", "Places & Travel"], ["l'aéroport (m)", "airport", "Places & Travel"], ["le train", "train", "Places & Travel"], ["la voiture", "car", "Places & Travel"], ["le bus", "bus", "Places & Travel"], ["le métro", "underground / subway", "Places & Travel"], ["l'avion (m)", "plane", "Places & Travel"], ["le bateau", "boat", "Places & Travel"], ["le vélo", "bike", "Places & Travel"], ["le billet", "ticket / banknote", "Places & Travel"], ["le voyage", "journey / trip", "Places & Travel"], ["la valise", "suitcase", "Places & Travel"], ["la carte", "map / card", "Places & Travel"], ["l'adresse (f)", "address", "Places & Travel"], ["le centre", "centre", "Places & Travel"], ["le côté", "side", "Places & Travel"], ["le coin", "corner", "Places & Travel"], ["le bout", "end / bit", "Places & Travel"], ["le nord", "north", "Places & Travel"], ["le sud", "south", "Places & Travel"], ["l'est (m)", "east", "Places & Travel"], ["l'ouest (m)", "west", "Places & Travel"], ["la gauche", "left", "Places & Travel"], ["la droite", "right", "Places & Travel"], ["le feu", "fire / traffic light", "Places & Travel"], ["l'endroit (m)", "place / spot", "Places & Travel"], ["le monde", "world / people (crowd)", "Places & Travel"], ["la nature", "nature", "Nature & Animals"], ["le soleil", "sun", "Nature & Animals"], ["la lune", "moon", "Nature & Animals"], ["l'étoile (f)", "star", "Nature & Animals"], ["le ciel", "sky", "Nature & Animals"], ["la terre", "earth / ground / land", "Nature & Animals"], ["la mer", "sea", "Nature & Animals"], ["l'océan (m)", "ocean", "Nature & Animals"], ["la plage", "beach", "Nature & Animals"], ["la montagne", "mountain", "Nature & Animals"], ["la rivière", "river", "Nature & Animals"], ["le lac", "lake", "Nature & Animals"], ["la forêt", "forest", "Nature & Animals"], ["le bois", "wood / woods", "Nature & Animals"], ["l'arbre (m)", "tree", "Nature & Animals"], ["la fleur", "flower", "Nature & Animals"], ["l'herbe (f)", "grass", "Nature & Animals"], ["la feuille", "leaf / sheet (of paper)", "Nature & Animals"], ["la pierre", "stone", "Nature & Animals"], ["l'île (f)", "island", "Nature & Animals"], ["l'air (m)", "air", "Nature & Animals"], ["le vent", "wind", "Nature & Animals"], ["la pluie", "rain", "Nature & Animals"], ["la neige", "snow", "Nature & Animals"], ["le nuage", "cloud", "Nature & Animals"], ["le froid", "cold", "Nature & Animals"], ["la chaleur", "heat", "Nature & Animals"], ["la lumière", "light", "Nature & Animals"], ["l'animal (m)", "animal", "Nature & Animals"], ["le chien", "dog", "Nature & Animals"], ["le chat", "cat", "Nature & Animals"], ["le cheval", "horse", "Nature & Animals"], ["l'oiseau (m)", "bird", "Nature & Animals"], ["la vache", "cow", "Nature & Animals"], ["le cochon", "pig", "Nature & Animals"], ["le mouton", "sheep", "Nature & Animals"], ["la souris", "mouse", "Nature & Animals"], ["l'insecte (m)", "insect", "Nature & Animals"], ["le travail", "work / job", "Work, School & Society"], ["l'entreprise (f)", "company / business", "Work, School & Society"], ["le projet", "project", "Work, School & Society"], ["la réunion", "meeting", "Work, School & Society"], ["l'argent (m)", "money / silver", "Work, School & Society"], ["le prix", "price / prize", "Work, School & Society"], ["le cours", "class / lesson / course", "Work, School & Society"], ["l'examen (m)", "exam", "Work, School & Society"], ["le devoir", "duty / homework", "Work, School & Society"], ["la question", "question", "Work, School & Society"], ["la réponse", "answer", "Work, School & Society"], ["l'exemple (m)", "example", "Work, School & Society"], ["la langue", "language / tongue", "Work, School & Society"], ["le mot", "word", "Work, School & Society"], ["la phrase", "sentence", "Work, School & Society"], ["la page", "page", "Work, School & Society"], ["l'histoire (f)", "story / history", "Work, School & Society"], ["le nom", "name / noun", "Work, School & Society"], ["le prénom", "first name", "Work, School & Society"], ["le numéro", "number (phone, room...)", "Work, School & Society"], ["le nombre", "number (quantity)", "Work, School & Society"], ["la guerre", "war", "Work, School & Society"], ["la paix", "peace", "Work, School & Society"], ["la police", "police", "Work, School & Society"], ["l'accident (m)", "accident", "Work, School & Society"], ["le problème", "problem", "Work, School & Society"], ["la solution", "solution", "Work, School & Society"], ["le groupe", "group", "Work, School & Society"], ["l'équipe (f)", "team", "Work, School & Society"], ["le jeu", "game", "Work, School & Society"], ["le sport", "sport", "Work, School & Society"], ["le foot", "football", "Work, School & Society"], ["la musique", "music", "Work, School & Society"], ["la chanson", "song", "Work, School & Society"], ["le film", "film / movie", "Work, School & Society"], ["le journal", "newspaper / diary", "Work, School & Society"], ["les infos (f)", "the news", "Work, School & Society"], ["la nouvelle", "piece of news / short story", "Work, School & Society"], ["le message", "message", "Work, School & Society"], ["le mail", "email", "Work, School & Society"], ["internet (m)", "internet", "Work, School & Society"], ["le site", "website / site", "Work, School & Society"], ["l'application (f)", "app / application", "Work, School & Society"], ["le service", "service / favour", "Work, School & Society"], ["les courses (f)", "shopping (groceries)", "Work, School & Society"], ["le cadeau", "gift / present", "Work, School & Society"], ["l'idée (f)", "idea", "Ideas & Feelings"], ["le souvenir", "memory / souvenir", "Ideas & Feelings"], ["le rêve", "dream", "Ideas & Feelings"], ["l'amour (m)", "love", "Ideas & Feelings"], ["l'amitié (f)", "friendship", "Ideas & Feelings"], ["la joie", "joy", "Ideas & Feelings"], ["le bonheur", "happiness", "Ideas & Feelings"], ["la peur", "fear", "Ideas & Feelings"], ["le plaisir", "pleasure", "Ideas & Feelings"], ["la chance", "luck / chance", "Ideas & Feelings"], ["l'espoir (m)", "hope", "Ideas & Feelings"], ["la vérité", "truth", "Ideas & Feelings"], ["le mensonge", "lie", "Ideas & Feelings"], ["la liberté", "freedom", "Ideas & Feelings"], ["le besoin", "need", "Ideas & Feelings"], ["l'envie (f)", "desire / urge", "Ideas & Feelings"], ["le choix", "choice", "Ideas & Feelings"], ["la décision", "decision", "Ideas & Feelings"], ["l'avis (m)", "opinion", "Ideas & Feelings"], ["le conseil", "advice / council", "Ideas & Feelings"], ["l'erreur (f)", "mistake", "Ideas & Feelings"], ["la raison", "reason", "Ideas & Feelings"], ["le résultat", "result", "Ideas & Feelings"], ["le but", "goal / aim", "Ideas & Feelings"], ["la façon", "way / manner", "Ideas & Feelings"], ["la partie", "part / game (round)", "Ideas & Feelings"], ["le sens", "sense / meaning / direction", "Ideas & Feelings"], ["le bruit", "noise", "Ideas & Feelings"], ["le silence", "silence", "Ideas & Feelings"], ["la couleur", "colour", "Ideas & Feelings"], ["la taille", "size / height / waist", "Ideas & Feelings"], ["le poids", "weight", "Ideas & Feelings"], ["la différence", "difference", "Ideas & Feelings"], ["le changement", "change", "Ideas & Feelings"], ["l'aide (f)", "help", "Ideas & Feelings"], ["l'occasion (f)", "opportunity / occasion", "Ideas & Feelings"], ["la surprise", "surprise", "Ideas & Feelings"], ["bon / bonne", "good", "Adjectives"], ["mauvais / mauvaise", "bad", "Adjectives"], ["grand / grande", "big / tall / great", "Adjectives"], ["petit / petite", "small / little", "Adjectives"], ["beau / belle", "beautiful / handsome", "Adjectives"], ["joli / jolie", "pretty", "Adjectives"], ["laid / laide", "ugly", "Adjectives"], ["nouveau / nouvelle", "new", "Adjectives"], ["neuf / neuve", "brand new", "Adjectives"], ["vieux / vieille", "old", "Adjectives"], ["jeune", "young", "Adjectives"], ["ancien / ancienne", "old / former", "Adjectives"], ["long / longue", "long", "Adjectives"], ["court / courte", "short", "Adjectives"], ["haut / haute", "high / tall", "Adjectives"], ["bas / basse", "low", "Adjectives"], ["gros / grosse", "big / fat", "Adjectives"], ["mince", "thin / slim", "Adjectives"], ["large", "wide", "Adjectives"], ["lourd / lourde", "heavy", "Adjectives"], ["léger / légère", "light (weight)", "Adjectives"], ["fort / forte", "strong / loud", "Adjectives"], ["faible", "weak", "Adjectives"], ["rapide", "fast", "Adjectives"], ["lent / lente", "slow", "Adjectives"], ["chaud / chaude", "hot / warm", "Adjectives"], ["froid / froide", "cold", "Adjectives"], ["frais / fraîche", "fresh / cool", "Adjectives"], ["doux / douce", "soft / sweet / mild", "Adjectives"], ["dur / dure", "hard", "Adjectives"], ["facile", "easy", "Adjectives"], ["difficile", "difficult", "Adjectives"], ["simple", "simple", "Adjectives"], ["compliqué / compliquée", "complicated", "Adjectives"], ["possible", "possible", "Adjectives"], ["impossible", "impossible", "Adjectives"], ["important / importante", "important", "Adjectives"], ["nécessaire", "necessary", "Adjectives"], ["utile", "useful", "Adjectives"], ["inutile", "useless", "Adjectives"], ["vrai / vraie", "true / real", "Adjectives"], ["faux / fausse", "false / wrong", "Adjectives"], ["juste", "fair / right / just", "Adjectives"], ["clair / claire", "clear / light (colour)", "Adjectives"], ["propre", "clean / own", "Adjectives"], ["sale", "dirty", "Adjectives"], ["plein / pleine", "full", "Adjectives"], ["vide", "empty", "Adjectives"], ["riche", "rich", "Adjectives"], ["pauvre", "poor", "Adjectives"], ["cher / chère", "expensive / dear", "Adjectives"], ["gratuit / gratuite", "free (of charge)", "Adjectives"], ["libre", "free / available", "Adjectives"], ["occupé / occupée", "busy / occupied", "Adjectives"], ["prêt / prête", "ready", "Adjectives"], ["fatigué / fatiguée", "tired", "Adjectives"], ["malade", "ill / sick", "Adjectives"], ["content / contente", "happy / pleased", "Adjectives"], ["heureux / heureuse", "happy", "Adjectives"], ["triste", "sad", "Adjectives"], ["fâché / fâchée", "angry", "Adjectives"], ["calme", "calm / quiet", "Adjectives"], ["tranquille", "quiet / peaceful", "Adjectives"], ["gentil / gentille", "kind / nice", "Adjectives"], ["méchant / méchante", "nasty / mean", "Adjectives"], ["sympa", "nice / friendly (informal)", "Adjectives"], ["drôle", "funny", "Adjectives"], ["sérieux / sérieuse", "serious", "Adjectives"], ["intelligent / intelligente", "intelligent", "Adjectives"], ["bête", "stupid", "Adjectives"], ["fou / folle", "mad / crazy", "Adjectives"], ["poli / polie", "polite", "Adjectives"], ["seul / seule", "alone / only", "Adjectives"], ["premier / première", "first", "Adjectives"], ["dernier / dernière", "last", "Adjectives"], ["prochain / prochaine", "next", "Adjectives"], ["suivant / suivante", "following", "Adjectives"], ["sûr / sûre", "sure / safe", "Adjectives"], ["normal / normale", "normal", "Adjectives"], ["bizarre", "weird / odd", "Adjectives"], ["différent / différente", "different", "Adjectives"], ["pareil / pareille", "the same / similar", "Adjectives"], ["moderne", "modern", "Adjectives"], ["célèbre", "famous", "Adjectives"], ["connu / connue", "known / well-known", "Adjectives"], ["français / française", "French", "Adjectives"], ["anglais / anglaise", "English", "Adjectives"], ["étranger / étrangère", "foreign", "Adjectives"], ["blanc / blanche", "white", "Adjectives"], ["noir / noire", "black", "Adjectives"], ["rouge", "red", "Adjectives"], ["bleu / bleue", "blue", "Adjectives"], ["vert / verte", "green", "Adjectives"], ["jaune", "yellow", "Adjectives"], ["orange", "orange (colour)", "Adjectives"], ["rose", "pink", "Adjectives"], ["violet / violette", "purple", "Adjectives"], ["gris / grise", "grey", "Adjectives"], ["marron", "brown", "Adjectives"], ["meilleur / meilleure", "better / best", "Adjectives"], ["excellent / excellente", "excellent", "Adjectives"], ["parfait / parfaite", "perfect", "Adjectives"], ["magnifique", "magnificent / wonderful", "Adjectives"], ["terrible", "terrible", "Adjectives"], ["agréable", "pleasant", "Adjectives"], ["intéressant / intéressante", "interesting", "Adjectives"], ["ennuyeux / ennuyeuse", "boring", "Adjectives"], ["amusant / amusante", "fun / amusing", "Adjectives"], ["dangereux / dangereuse", "dangerous", "Adjectives"], ["proche", "near / close", "Adjectives"], ["mort / morte", "dead", "Adjectives"], ["marié / mariée", "married", "Adjectives"], ["ouvert / ouverte", "open", "Adjectives"], ["fermé / fermée", "closed", "Adjectives"], ["sec / sèche", "dry", "Adjectives"], ["capable", "capable / able", "Adjectives"], ["surpris / surprise", "surprised", "Adjectives"], ["inquiet / inquiète", "worried", "Adjectives"], ["amoureux / amoureuse", "in love", "Adjectives"], ["déçu / déçue", "disappointed", "Adjectives"]];
+const KEY = 'fr1000.v1';
+const DAY = 864e5;
+const INTERVALS = [0, 0, 1, 3, 7, 16, 35]; // days per box (box 1 = learning, re-see next session)
+const MASTER_BOX = 4;
+
+// ---------- storage (falls back to memory if blocked) ----------
+let canStore = true;
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ canStore=false; return {}; } }
+let S = load();
+S.p = S.p || {};                 // progress: id -> {b: box, d: due timestamp}
+S.o = Object.assign({dir:'fr', size:'20', order:'smart', cats:null}, S.o||{});
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ canStore=false; showWarn(); } }
+function showWarn(){ if(!canStore) document.getElementById('storeWarn').textContent = '⚠️ This browser is blocking storage, so progress will reset when you close the page. Try opening the file in Chrome or Safari directly.'; }
+
+// ---------- data ----------
+const CATS = [...new Set(WORDS.map(w=>w[2]))];
+WORDS.forEach((w,i)=>{ w.id=i; w.g = gender(w[0]); });
+function gender(fr){
+  if(fr.includes('/')) {
+    const parts = fr.split('/').map(s=>s.trim());
+    const gs = parts.map(gender1);
+    return gs.every(g=>g===gs[0]) ? gs[0] : '';
+  }
+  return gender1(fr);
+}
+function gender1(s){
+  if(/\(m\/f\)/.test(s)) return '';
+  if(/\(m\)/.test(s)) return 'm';
+  if(/\(f\)/.test(s)) return 'f';
+  if(/^le /.test(s)) return 'm';
+  if(/^la /.test(s)) return 'f';
+  return '';
+}
+const isNoun = w => /^(le |la |l'|les )/.test(w[0]);
+if(!S.o.cats) S.o.cats = CATS.slice();
+
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+const prog = id => S.p[id] || {b:0,d:0};
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function show(sec){ ['home','study','list'].forEach(s=>$(s).style.display = s===sec?'block':'none'); window.scrollTo(0,0); }
+
+// ---------- home ----------
+function renderHome(){
+  let n=0,l=0,m=0,due=0; const now=Date.now();
+  WORDS.forEach(w=>{ const p=prog(w.id); if(p.b===0) n++; else if(p.b>=MASTER_BOX) m++; else l++; if(p.b>0 && p.d<=now) due++; });
+  $('sNew').textContent=n; $('sLearn').textContent=l; $('sMaster').textContent=m;
+  $('bMaster').style.width=(m/WORDS.length*100)+'%'; $('bLearn').style.width=(l/WORDS.length*100)+'%';
+  $('dueLine').textContent = due ? `${due} card${due>1?'s':''} due for review today` : (n===WORDS.length ? 'Start with a small session — 20 cards is a good daily habit.' : 'Nothing due — learn some new words!');
+  setSeg('segDir',S.o.dir); setSeg('segSize',S.o.size); setSeg('segOrder',S.o.order);
+  const box=$('cats'); box.innerHTML='';
+  CATS.forEach(c=>{
+    const ws=WORDS.filter(w=>w[2]===c), mm=ws.filter(w=>prog(w.id).b>=MASTER_BOX).length;
+    const b=document.createElement('button'); b.className='chip'+(S.o.cats.includes(c)?' on':'');
+    b.innerHTML=`${c} <em>${mm}/${ws.length}</em>`;
+    b.onclick=()=>{ const i=S.o.cats.indexOf(c); i>=0?S.o.cats.splice(i,1):S.o.cats.push(c); save(); renderHome(); };
+    box.appendChild(b);
+  });
+  $('btnAll').textContent = S.o.cats.length===CATS.length ? 'Clear all' : 'Select all';
+  showWarn();
+}
+function setSeg(id,v){ [...$(id).children].forEach(b=>b.classList.toggle('on',b.dataset.v===v)); }
+[['segDir','dir'],['segSize','size'],['segOrder','order']].forEach(([id,k])=>{
+  $(id).onclick=e=>{ const v=e.target.closest('button')?.dataset.v; if(!v) return; S.o[k]=v; save(); setSeg(id,v); };
+});
+$('btnAll').onclick=()=>{ S.o.cats = S.o.cats.length===CATS.length ? [] : CATS.slice(); save(); renderHome(); };
+$('btnReset').onclick=()=>{ if(confirm('Reset all progress? This cannot be undone.')){ S.p={}; save(); renderHome(); } };
+$('btnList').onclick=()=>{ show('list'); renderList(); };
+$('btnBack').onclick=()=>{ show('home'); renderHome(); };
+
+// ---------- study ----------
+let queue=[], total=0, doneCount=0, cur=null, flipped=false, curDir='fr', stats={1:0,2:0,3:0};
+function buildSession(){
+  const size=+S.o.size, now=Date.now();
+  const pool=WORDS.filter(w=>S.o.cats.includes(w[2]));
+  if(S.o.order==='shuffle') return shuffle(pool.slice()).slice(0,size);
+  const due=shuffle(pool.filter(w=>{const p=prog(w.id);return p.b>0&&p.d<=now;})).sort((a,b)=>prog(a.id).b-prog(b.id).b);
+  const fresh=pool.filter(w=>prog(w.id).b===0); // keep list order: useful words first
+  let s=due.slice(0,size);
+  if(s.length<size) s=s.concat(fresh.slice(0,size-s.length));
+  if(s.length<size){ // everything learned & not due: practise least-known
+    const rest=pool.filter(w=>!s.includes(w)).sort((a,b)=>prog(a.id).b-prog(b.id).b||prog(a.id).d-prog(b.id).d);
+    s=s.concat(rest.slice(0,size-s.length));
+  }
+  return shuffle(s);
+}
+function start(){
+  if(!S.o.cats.length){ alert('Pick at least one topic.'); return; }
+  queue=buildSession(); total=queue.length; doneCount=0; stats={1:0,2:0,3:0};
+  $('doneBox').style.display='none'; $('cardArea').style.display='block';
+  show('study'); next();
+}
+function next(){
+  $('progBar').style.width=(doneCount/total*100)+'%'; $('progTxt').textContent=`${doneCount}/${total}`;
+  if(!queue.length){ finish(); return; }
+  cur=queue.shift(); flipped=false;
+  const card=$('card'); card.style.transition='none'; card.classList.remove('flip'); void card.offsetWidth; card.style.transition='';
+  $('answers').classList.remove('show');
+  curDir = S.o.dir==='mix' ? (Math.random()<.5?'fr':'en') : S.o.dir;
+  const [fr,en,cat]=cur, p=prog(cur.id);
+  const lvl = p.b===0?'new':p.b>=MASTER_BOX?'★ mastered':'level '+p.b;
+  $('fTag').textContent=$('bTag').textContent=cat; $('fLvl').textContent=lvl;
+  const fw=$('fWord'), bw=$('bWord');
+  fw.className='word'; bw.className='word';
+  if(curDir==='fr'){ fw.textContent=fr; if(cur.g) fw.classList.add(cur.g); bw.textContent=en; $('bSub').textContent=fr; }
+  else { fw.textContent=en; bw.textContent=fr; if(cur.g) bw.classList.add(cur.g); $('bSub').textContent=en; }
+  if(curDir==='fr') speak(fr, true);
+}
+function flip(){
+  if(flipped) return; flipped=true; $('card').classList.add('flip'); $('answers').classList.add('show');
+  if(curDir==='en') speak(cur[0], true);
+}
+function rate(r){
+  if(!flipped) return;
+  stats[r]++;
+  const p=Object.assign({}, prog(cur.id)); const now=Date.now();
+  if(r===1){ p.b=1; p.d=now; queue.splice(Math.min(3,queue.length),0,cur); }       // see again soon this session
+  else {
+    if(r===2) p.b=Math.max(1, p.b===0?1:p.b);           // hard: stay at level (min 1)
+    if(r===3) p.b=Math.min(INTERVALS.length-1, p.b===0?3:p.b+1); // easy: move up
+    if(r===2 && p.b===1) p.b=2;
+    p.d=now+INTERVALS[p.b]*DAY - 36e5;                   // minus 1h so "tomorrow" means tomorrow
+    doneCount++;
+  }
+  S.p[cur.id]=p; save(); next();
+}
+function finish(){
+  $('progBar').style.width='100%';
+  $('cardArea').style.display='none'; $('doneBox').style.display='block';
+  $('doneTxt').textContent=`${total} words reviewed · ${stats[3]} easy · ${stats[2]} hard · ${stats[1]} repeated`;
+}
+$('card').onclick=flip;
+$('answers').onclick=e=>{ const b=e.target.closest('button'); if(b) rate(+b.dataset.r); };
+$('btnStart').onclick=start; $('btnAgain').onclick=start;
+$('btnQuit').onclick=$('btnHome').onclick=()=>{ show('home'); renderHome(); };
+$('btnSay').onclick=e=>{ e.stopPropagation(); speak(cur[0]); };
+document.addEventListener('keydown',e=>{
+  if($('study').style.display!=='block' || $('cardArea').style.display==='none') return;
+  if(e.key===' '||e.key==='Enter'){ e.preventDefault(); flip(); }
+  if(['1','2','3'].includes(e.key)) rate(+e.key);
+});
+
+// ---------- speech (uses the phone's built-in French voice; works offline if installed) ----------
+let frVoice=null, autoSpeak=false;
+function pickVoice(){ try{ const v=speechSynthesis.getVoices(); frVoice=v.find(x=>/^fr[-_]FR/i.test(x.lang))||v.find(x=>/^fr/i.test(x.lang))||null; }catch(e){} }
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function speak(text, auto){
+  if(auto && !autoSpeak) return;
+  if(!('speechSynthesis' in window)) return;
+  const t=text.replace(/\((m|f|m\/f)\)/g,'').replace(/\.\.\./g,'').replace(/ \/ /g,', ');
+  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='fr-FR'; if(frVoice) u.voice=frVoice; u.rate=.9; speechSynthesis.speak(u); }catch(e){}
+}
+
+// ---------- list ----------
+function renderList(){
+  const q=$('q').value.trim().toLowerCase(), box=$('items');
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const nq=norm(q);
+  let html='', last='';
+  WORDS.forEach(w=>{
+    if(nq && !norm(w[0]).includes(nq) && !norm(w[1]).includes(nq)) return;
+    if(w[2]!==last){ html+=`<h2>${w[2]}</h2>`; last=w[2]; }
+    const p=prog(w.id), c=p.b===0?'var(--line)':p.b>=MASTER_BOX?'var(--good)':'var(--warn)';
+    html+=`<div class="item" data-id="${w.id}"><div class="fr ${w.g}"><span class="dot" style="background:${c}"></span>${esc(w[0])}</div><div class="en">${esc(w[1])}</div></div>`;
+  });
+  box.innerHTML = html || '<p style="color:var(--muted)">No matches.</p>';
+}
+function esc(s){ return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+$('q').oninput=renderList;
+$('items').onclick=e=>{ const it=e.target.closest('.item'); if(it) speak(WORDS[+it.dataset.id][0]); };
+
+renderHome();
+</script>
+</body>
+</html>

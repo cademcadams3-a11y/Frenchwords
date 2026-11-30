@@ -1,0 +1,137 @@
+/**
+ * Scheduling logic, ported exactly from reference-design.html.
+ * Pure functions only: no DOM, no storage, no Date.now(). Callers pass `now` and `rng`.
+ */
+import type { Progress, ProgressMap, Rating, Word, Order } from './types';
+
+export const DAY = 864e5;
+export const HOUR = 36e5;
+/** Days until the next review, indexed by box. Box 1 = learning, re-see next session. */
+export const INTERVALS = [0, 0, 1, 3, 7, 16, 35] as const;
+export const MAX_BOX = INTERVALS.length - 1;
+export const MASTER_BOX = 4;
+/** "Again" puts the card back this many positions later in the same session. */
+export const AGAIN_OFFSET = 3;
+
+export const NEW_PROGRESS: Readonly<Progress> = Object.freeze({ b: 0, d: 0 });
+
+export type Rng = () => number;
+
+export function progressOf(map: ProgressMap, id: number): Progress {
+  return map[id] ?? NEW_PROGRESS;
+}
+
+export function isMastered(p: Progress): boolean {
+  return p.b >= MASTER_BOX;
+}
+
+export function isDue(p: Progress, now: number): boolean {
+  return p.b > 0 && p.d <= now;
+}
+
+export type Status = 'new' | 'learning' | 'mastered';
+
+export function statusOf(p: Progress): Status {
+  if (p.b === 0) return 'new';
+  return isMastered(p) ? 'mastered' : 'learning';
+}
+
+/** Label shown top-right on the card front. */
+export function levelLabel(p: Progress): string {
+  if (p.b === 0) return 'new';
+  return isMastered(p) ? '★ mastered' : 'level ' + p.b;
+}
+
+/** Apply a rating and return the new progress (input is not mutated). */
+export function rate(p: Progress, r: Rating, now: number): Progress {
+  if (r === 1) return { b: 1, d: now }; // Again: back to learning, due now
+  let b: number;
+  if (r === 2) {
+    b = Math.max(1, p.b); // Hard: stay at level (min 1)…
+    if (b === 1) b = 2; //   …but a box-1 card moves up to 2
+  } else {
+    b = Math.min(MAX_BOX, p.b === 0 ? 3 : p.b + 1); // Easy: up one; new cards jump to 3
+  }
+  return { b, d: now + INTERVALS[b] * DAY - HOUR }; // minus 1h so "tomorrow" means tomorrow
+}
+
+/** Fisher–Yates, in place. Returns the same array. */
+export function shuffle<T>(a: T[], rng: Rng = Math.random): T[] {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+export interface SessionOptions {
+  size: number;
+  order: Order;
+}
+
+/**
+ * Pick the cards for a session, before the final shuffle.
+ * Smart: due cards (lowest box first), then new cards in words.json order,
+ * then the least-known remaining cards as filler.
+ * Shuffle: a random sample of the pool.
+ */
+export function selectSession(
+  pool: readonly Word[],
+  progress: ProgressMap,
+  { size, order }: SessionOptions,
+  now: number,
+  rng: Rng = Math.random,
+): Word[] {
+  if (order === 'shuffle') return shuffle(pool.slice(), rng).slice(0, size);
+  const pr = (w: Word) => progressOf(progress, w.id);
+  const due = shuffle(pool.filter((w) => isDue(pr(w), now)), rng).sort((a, b) => pr(a).b - pr(b).b);
+  const fresh = pool.filter((w) => pr(w).b === 0); // keep list order: useful words first
+  let s = due.slice(0, size);
+  if (s.length < size) s = s.concat(fresh.slice(0, size - s.length));
+  if (s.length < size) {
+    // everything learned & not due: practise least-known
+    const chosen = new Set(s);
+    const rest = pool
+      .filter((w) => !chosen.has(w))
+      .sort((a, b) => pr(a).b - pr(b).b || pr(a).d - pr(b).d);
+    s = s.concat(rest.slice(0, size - s.length));
+  }
+  return s;
+}
+
+/** The full session: selection, then shuffled (smart mode), exactly as the reference does it. */
+export function buildSession(
+  pool: readonly Word[],
+  progress: ProgressMap,
+  opts: SessionOptions,
+  now: number,
+  rng: Rng = Math.random,
+): Word[] {
+  const s = selectSession(pool, progress, opts, now, rng);
+  return opts.order === 'shuffle' ? s : shuffle(s, rng);
+}
+
+/** Put a card rated "Again" back into the queue a few positions later. Mutates `queue`. */
+export function requeueAgain<T>(queue: T[], card: T): void {
+  queue.splice(Math.min(AGAIN_OFFSET, queue.length), 0, card);
+}
+
+export interface Counts {
+  newCount: number;
+  learning: number;
+  mastered: number;
+  due: number;
+}
+
+export function countProgress(words: readonly Word[], progress: ProgressMap, now: number): Counts {
+  const c: Counts = { newCount: 0, learning: 0, mastered: 0, due: 0 };
+  for (const w of words) {
+    const p = progressOf(progress, w.id);
+    const s = statusOf(p);
+    if (s === 'new') c.newCount++;
+    else if (s === 'mastered') c.mastered++;
+    else c.learning++;
+    if (isDue(p, now)) c.due++;
+  }
+  return c;
+}

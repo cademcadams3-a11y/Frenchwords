@@ -1,0 +1,104 @@
+/**
+ * Acceptance check 6: side-by-side screenshots of the app against reference-design.html
+ * at 390×844, light and dark. Writes screenshots/compare-*.png (reference left, app right)
+ * and fails if the two differ by more than a small fraction of pixels.
+ */
+import { expect, test, type Page } from '@playwright/test';
+import { mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const REFERENCE = pathToFileURL(resolve('french-1000-handoff/reference-design.html')).href;
+const OUT = resolve('screenshots');
+
+// Same seeded Math.random in both pages, so both pick the same first card.
+const SEED_RANDOM = `(() => {
+  let a = 42;
+  Math.random = () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+})();`;
+
+type Shot = 'home' | 'front' | 'back';
+
+async function capture(page: Page, url: string, shot: Shot): Promise<Buffer> {
+  await page.addInitScript(SEED_RANDOM);
+  await page.goto(url);
+  await expect(page.locator('#sNew')).toHaveText('1000');
+  if (shot !== 'home') {
+    await page.locator('#btnStart').click();
+    await expect(page.locator('#fWord')).not.toBeEmpty();
+    if (shot === 'back') {
+      await page.locator('#card').click();
+      await page.waitForTimeout(600); // let the flip finish
+    }
+  }
+  return page.screenshot();
+}
+
+/** Fraction of pixels that differ, computed in the browser with a canvas. */
+async function diffRatio(page: Page, a: Buffer, b: Buffer): Promise<number> {
+  return page.evaluate(
+    async ([a64, b64]) => {
+      const load = (src: string) =>
+        new Promise<HTMLImageElement>((ok) => {
+          const i = new Image();
+          i.onload = () => ok(i);
+          i.src = 'data:image/png;base64,' + src;
+        });
+      const [ia, ib] = await Promise.all([load(a64), load(b64)]);
+      const px = (img: HTMLImageElement) => {
+        const c = document.createElement('canvas');
+        c.width = img.width;
+        c.height = img.height;
+        const ctx = c.getContext('2d')!;
+        ctx.drawImage(img, 0, 0);
+        return ctx.getImageData(0, 0, c.width, c.height).data;
+      };
+      const da = px(ia);
+      const db = px(ib);
+      if (da.length !== db.length) return 1;
+      let diff = 0;
+      for (let i = 0; i < da.length; i += 4) {
+        if (Math.abs(da[i] - db[i]) + Math.abs(da[i + 1] - db[i + 1]) + Math.abs(da[i + 2] - db[i + 2]) > 30) diff++;
+      }
+      return diff / (da.length / 4);
+    },
+    [a.toString('base64'), b.toString('base64')],
+  );
+}
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test.describe(`${colorScheme} mode`, () => {
+    test.use({ viewport: { width: 390, height: 844 }, colorScheme, deviceScaleFactor: 2 });
+
+    for (const shot of ['home', 'front', 'back'] as const) {
+      test(`${shot} matches the reference`, async ({ browser, baseURL }) => {
+        const ctxOpts = { viewport: { width: 390, height: 844 }, colorScheme, deviceScaleFactor: 2 };
+        const refCtx = await browser.newContext(ctxOpts);
+        const appCtx = await browser.newContext(ctxOpts);
+        const ref = await capture(await refCtx.newPage(), REFERENCE, shot);
+        const app = await capture(await appCtx.newPage(), baseURL + '/', shot);
+
+        mkdirSync(OUT, { recursive: true });
+        const sheet = await refCtx.newPage();
+        await sheet.setViewportSize({ width: 800, height: 880 });
+        await sheet.setContent(`<body style="margin:0;display:flex;gap:20px;background:#888;padding:10px">
+          <img style="width:390px" src="data:image/png;base64,${ref.toString('base64')}">
+          <img style="width:390px" src="data:image/png;base64,${app.toString('base64')}"></body>`);
+        await sheet.screenshot({ path: `${OUT}/compare-${colorScheme}-${shot}.png`, fullPage: true });
+
+        const ratio = await diffRatio(sheet, ref, app);
+        console.log(`${colorScheme}/${shot}: ${(ratio * 100).toFixed(2)}% of pixels differ`);
+        expect(ratio).toBeLessThan(0.005);
+
+        await refCtx.close();
+        await appCtx.close();
+      });
+    }
+  });
+}
