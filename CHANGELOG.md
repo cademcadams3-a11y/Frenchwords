@@ -2,6 +2,7 @@
 
 ## Phase 3: offline and installable
 
+- **Hosting:** GitHub Pages from the public repo `cademcadams3-a11y/Frenchwords`, at https://cademcadams3-a11y.github.io/Frenchwords/. `npm run deploy` runs the unit tests, builds, and pushes `dist/` to the `gh-pages` branch.
 - **PWA** via `vite-plugin-pwa` (Workbox, `generateSW`). Manifest: "French 1000", standalone, portrait, theme `#1d3557`, background `#f6f3ee`, icons at 192, 512 and 512 maskable, plus a 180px Apple touch icon.
 - **Icons:** a navy rounded square with "FR" and a red "1000". `scripts/make-icons.mjs` writes the SVGs and rasterises them with Playwright's WebKit, so no image library was added. The PNGs are committed.
 - **Precache everything:** HTML, JS, CSS, `words.json`, icons and the manifest. There is no runtime caching and no network fallback. The service worker takes control on the first visit (`clientsClaim`), so the app is offline-ready straight away. New versions install in the background and take over on the next launch.
