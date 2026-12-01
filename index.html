@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d3557">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="French 1000">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>French 1000 · Flashcards</title>
+<script>/* theme override, applied before first paint (mirrored from Settings) */try{var t=localStorage.getItem('fr1000.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script type="module" crossorigin src="./assets/index-c0bngkz5.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BEk2ZoDj.css">
+<link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
+<body>
+<div class="wrap">
+
+<!-- HOME -->
+<section id="home">
+  <header><h1>French <span>1000</span></h1><button class="ghost" id="btnList">Word list</button></header>
+
+  <div class="panel">
+    <div class="stats four">
+      <div class="stat"><b id="sNew">0</b><small>New</small></div>
+      <div class="stat"><b id="sLearn">0</b><small>Learning</small></div>
+      <div class="stat"><b id="sMaster">0</b><small>Mastered</small></div>
+      <div class="stat"><b id="sKnown">0</b><small>Known</small></div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="bMaster" style="background:var(--good)"></i><i id="bKnown" style="background:var(--muted)"></i><i id="bLearn" style="background:var(--warn)"></i></div>
+    <p style="margin:14px 0 0;font-size:14px;color:var(--muted);text-align:center" id="dueLine"></p>
+  </div>
+
+  <h2>Session</h2>
+  <div class="row"><label>Direction</label>
+    <div class="seg" id="segDir" role="group" aria-label="Direction">
+      <button data-v="fr">French → English</button><button data-v="en">English → French</button><button data-v="mix">Mixed</button>
+    </div></div>
+  <div class="row"><label>Cards per session</label>
+    <div class="seg" id="segSize" role="group" aria-label="Cards per session">
+      <button data-v="10">10</button><button data-v="20">20</button><button data-v="50">50</button><button data-v="100">100</button>
+    </div></div>
+  <div class="row"><label>Card order</label>
+    <div class="seg" id="segOrder" role="group" aria-label="Card order">
+      <button data-v="smart">Smart review</button><button data-v="shuffle">Shuffle all</button>
+    </div></div>
+
+  <h2>Topics <button class="ghost" id="btnAll" style="float:right;padding:4px 10px;font-size:12px;text-transform:none;letter-spacing:0">Select all</button></h2>
+  <div class="cats" id="cats"></div>
+
+  <div style="margin-top:22px"><button class="btn" id="btnStart">Start studying</button></div>
+  <div class="links"><button class="ghost" id="btnSort">Sort words I already know</button></div>
+  <div class="links"><button class="ghost" id="btnSettings">Settings &amp; backup</button><button class="ghost" id="btnInstall">Install app</button></div>
+  <div class="links"><button class="ghost" id="btnReset">Reset progress</button></div>
+  <p class="note">Works fully offline. Progress is saved in this browser on this device.<br><span id="storeWarn"></span></p>
+</section>
+
+<!-- STUDY -->
+<section id="study">
+  <div class="topbar">
+    <button class="ghost" id="btnQuit" style="padding:6px 12px" aria-label="End session">✕</button>
+    <div class="prog" aria-hidden="true"><i id="progBar"></i></div><span id="progTxt"></span>
+  </div>
+  <div id="cardArea">
+    <div class="scene"><div class="card" id="card" role="button" tabindex="0" aria-live="polite">
+      <div class="face front"><div class="tag" id="fTag"></div><div class="lvl" id="fLvl"></div>
+        <div class="word" id="fWord"></div><div class="hint">Tap to reveal</div></div>
+      <div class="face back"><div class="tag" id="bTag"></div>
+        <div class="word" id="bWord"></div><div class="sub" id="bSub"></div>
+        <button class="say" id="btnSay" aria-label="Listen"><span aria-hidden="true">🔊</span> Listen</button></div>
+    </div></div>
+    <div class="legend"><b class="m">blue</b> = masculine · <b class="f">pink</b> = feminine</div>
+    <div class="answers" id="answers">
+      <button class="a1" data-r="1">Again<small>didn't know</small></button>
+      <button class="a2" data-r="2">Hard<small>got it, slowly</small></button>
+      <button class="a3" data-r="3">Easy<small>knew it</small></button>
+    </div>
+    <button class="textbtn" id="btnKnow" aria-keyshortcuts="K">✓ I know this — don't show again</button>
+  </div>
+  <div class="done panel" id="doneBox" style="display:none">
+    <b aria-hidden="true">🎉</b><h3 style="margin:8px 0">Session complete</h3>
+    <p id="doneTxt" style="color:var(--muted)"></p>
+    <button class="btn" id="btnAgain" style="margin-top:10px">Another session</button>
+    <button class="ghost" id="btnHome" style="margin-top:10px;width:100%">Back to home</button>
+  </div>
+</section>
+
+<!-- LIST -->
+<section id="list">
+  <header><h1>Word list</h1><button class="ghost" id="btnBack">Back</button></header>
+  <input class="search" id="q" placeholder="Search French or English…" autocomplete="off">
+  <div class="seg" id="segFilter" role="group" aria-label="Show" style="margin-bottom:4px">
+    <button data-v="all" class="on" aria-pressed="true">All</button><button data-v="new" aria-pressed="false">New</button><button data-v="learning" aria-pressed="false">Learning</button><button data-v="mastered" aria-pressed="false">Mastered</button><button data-v="known" aria-pressed="false">Known</button>
+  </div>
+  <div id="items"></div>
+</section>
+
+<!-- QUICK SORT -->
+<section id="sort">
+  <header><h1>Sort words</h1><button class="ghost" id="btnSortBack">Back</button></header>
+  <div id="sortPick">
+    <p class="intro">Go through a topic and set aside the words you already know. They won't come up in your sessions.</p>
+    <h2>Pick a topic</h2>
+    <div class="cats" id="sortCats"></div>
+  </div>
+  <div id="sortDeck" style="display:none">
+    <div class="topbar">
+      <button class="ghost" id="btnSortQuit" style="padding:6px 12px" aria-label="Back to topics">✕</button>
+      <div class="prog" aria-hidden="true"><i id="sortBar"></i></div><span id="sortTxt"></span>
+    </div>
+    <div class="scene"><div class="card sortcard" id="sortCard" aria-live="polite">
+      <div class="face"><div class="tag" id="sortTag"></div><div class="word" id="sortWord"></div>
+        <div class="hint">Swipe right if you know it, left to learn it</div></div>
+    </div></div>
+    <div class="legend"><b class="m">blue</b> = masculine · <b class="f">pink</b> = feminine</div>
+    <div class="sortbtns">
+      <button class="learn" id="btnLearnIt">← Learn it</button>
+      <button class="know" id="btnKnowIt">Know it →</button>
+    </div>
+    <button class="textbtn" id="btnSortUndo" disabled>↶ Undo</button>
+  </div>
+  <div class="done panel" id="sortDone" style="display:none">
+    <b aria-hidden="true">✅</b><h3 style="margin:8px 0">Topic sorted</h3>
+    <p id="sortDoneTxt" style="color:var(--muted)"></p>
+    <button class="btn" id="btnSortMore" style="margin-top:10px">Sort another topic</button>
+    <button class="ghost" id="btnSortHome" style="margin-top:10px;width:100%">Back to home</button>
+    <button class="textbtn" id="btnSortUndoDone">↶ Undo last</button>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings">
+  <header><h1>Settings</h1><button class="ghost" id="btnSetBack">Back</button></header>
+  <h2>Study</h2>
+  <div class="row"><label id="lblAuto">Play the French word aloud automatically</label>
+    <div class="seg" id="segAuto" role="group" aria-labelledby="lblAuto">
+      <button data-v="off">Off</button><button data-v="on">On</button>
+    </div></div>
+  <div class="row"><label id="lblLimit">New words per day</label>
+    <div class="seg" id="segLimit" role="group" aria-labelledby="lblLimit">
+      <button data-v="10">10</button><button data-v="20">20</button><button data-v="30">30</button><button data-v="50">50</button><button data-v="none">No limit</button>
+    </div>
+    <p class="hint2" id="limitHint"></p></div>
+  <div class="row"><label id="lblTheme">Appearance</label>
+    <div class="seg" id="segTheme" role="group" aria-labelledby="lblTheme">
+      <button data-v="system">System</button><button data-v="light">Light</button><button data-v="dark">Dark</button>
+    </div></div>
+  <h2>Backup</h2>
+  <div class="panel">
+    <p class="intro" style="margin-top:0">Your progress is saved only on this device. Export a backup now and then, so you can restore it on a new phone or after clearing your browser.</p>
+    <button class="btn" id="btnExport">Export progress</button>
+    <button class="ghost" id="btnImport" style="margin-top:10px;width:100%">Import progress</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+    <p class="note" id="backupMsg" role="status" aria-live="polite"></p>
+  </div>
+  <div class="links" id="setInstallRow"><button class="ghost" id="btnSetInstall">Install app</button></div>
+</section>
+
+<!-- INSTALL HELP -->
+<section id="install">
+  <header><h1>Install</h1><button class="ghost" id="btnInstBack">Back</button></header>
+  <div class="panel">
+    <p class="intro" style="margin-top:0">Add French 1000 to your Home Screen. It opens like an app and works with no internet connection.</p>
+    <div id="instIos" style="display:none">
+      <ol class="steps">
+        <li>In Safari, tap the <b>Share</b> button <span class="shareico" aria-hidden="true">⬆︎</span> in the toolbar.</li>
+        <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+        <li>Tap <b>Add</b>.</li>
+      </ol>
+      <p class="intro">Then open French 1000 from your Home Screen.</p>
+    </div>
+    <div id="instPrompt" style="display:none">
+      <button class="btn" id="btnInstallNow">Install French 1000</button>
+    </div>
+    <div id="instOther" style="display:none">
+      <p class="intro">Open your browser's menu and look for <b>Install app</b> or <b>Add to Home Screen</b>.</p>
+    </div>
+    <div id="instDone" style="display:none">
+      <p class="intro">✓ Installed. Open French 1000 from your Home Screen.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastUndo">Undo</button></div>
+
+<dialog class="panel dlg" id="resetDlg">
+  <h3 style="margin:0 0 6px">Reset progress?</h3>
+  <p style="margin:0;color:var(--muted);font-size:14px">This can't be undone.</p>
+  <button class="btn danger" id="btnResetStudy">Reset study progress</button>
+  <small>Keeps the words you marked Known.</small>
+  <button class="ghost danger" id="btnResetAll">Reset everything</button>
+  <small>Also clears your Known words.</small>
+  <button class="ghost" id="btnResetCancel" autofocus>Cancel</button>
+</dialog>
+<dialog class="panel dlg" id="importDlg">
+  <h3 style="margin:0 0 6px">Replace your progress?</h3>
+  <p style="margin:0;color:var(--muted);font-size:14px" id="importSummary"></p>
+  <button class="btn danger" id="btnImportOk">Replace my progress</button>
+  <small>What's on this device now will be lost.</small>
+  <button class="ghost" id="btnImportCancel" autofocus>Cancel</button>
+</dialog>
+</body>
+</html>
