@@ -1,3 +1,4 @@
+import { setSeg } from './home';
 import { WORDS, WORD_BY_ID } from '../data';
 import { progressOf, statusOf, type Status } from '../srs';
 import { speak } from '../speech';
@@ -29,7 +30,7 @@ export function renderList(): void {
       last = w.topic;
     }
     const toggle = `<button class="kchip${isK ? ' on' : ''}" data-k="${w.id}" aria-pressed="${isK}" aria-label="${isK ? 'Unmark' : 'Mark'} ${esc(w.fr)} as known">${isK ? '✓ Known' : 'Mark known'}</button>`;
-    html += `<div class="item" data-id="${w.id}"><div class="fr ${w.gender ?? ''}"><span class="dot" style="background:${DOT_COLOR[st]}"></span>${esc(w.fr)}</div><div class="right"><div class="en">${esc(w.en)}</div>${toggle}</div></div>`;
+    html += `<div class="item" data-id="${w.id}"><div class="fr ${w.gender ?? ''}" lang="fr"><span class="dot" style="background:${DOT_COLOR[st]}" aria-hidden="true"></span>${esc(w.fr)}</div><span class="sr">${st}</span><div class="right"><div class="en">${esc(w.en)}</div>${toggle}</div></div>`;
   }
   $('items').innerHTML = html || '<p style="color:var(--muted)">No matches.</p>';
 }
@@ -40,7 +41,7 @@ export function initList(): void {
     const v = (e.target as HTMLElement).closest('button')?.dataset.v as Filter | undefined;
     if (!v) return;
     filter = v;
-    [...$('segFilter').children].forEach((b) => b.classList.toggle('on', (b as HTMLElement).dataset.v === v));
+    setSeg('segFilter', v);
     renderList();
   };
   $('items').onclick = (e) => {

@@ -1,6 +1,6 @@
 import { TOPICS, TOPIC_IDS, WORDS } from '../data';
 import { countProgress, isMastered, progressOf } from '../srs';
-import { isStorageOk, knownSet, resetEverything, resetStudyProgress, save, state } from '../store';
+import { isStorageOk, knownSet, newLeftToday, resetEverything, resetStudyProgress, save, state } from '../store';
 import type { Options } from '../types';
 import { isInstalled } from '../install';
 import { $, esc, go } from '../ui';
@@ -12,14 +12,19 @@ export function showStorageWarning(): void {
   if (!isStorageOk()) $('storeWarn').textContent = WARN_TEXT;
 }
 
-export function dueLineText(due: number, newCount: number, total: number): string {
+export function dueLineText(due: number, newCount: number, total: number, newLeft = Infinity): string {
   if (due) return `${due} card${due > 1 ? 's' : ''} due for review today`;
   if (newCount === total) return 'Start with a small session — 20 cards is a good daily habit.';
+  if (newCount > 0 && newLeft === 0) return "Today's new words are done — nice work! Extra practice is still open.";
   return 'Nothing due — learn some new words!';
 }
 
-function setSeg(id: string, v: string): void {
-  [...$(id).children].forEach((b) => b.classList.toggle('on', (b as HTMLElement).dataset.v === v));
+export function setSeg(id: string, v: string): void {
+  [...$(id).children].forEach((b) => {
+    const on = (b as HTMLElement).dataset.v === v;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
 }
 
 export function renderHome(): void {
@@ -33,7 +38,7 @@ export function renderHome(): void {
   $('bMaster').style.width = (c.mastered / total) * 100 + '%';
   $('bKnown').style.width = (c.known / total) * 100 + '%';
   $('bLearn').style.width = (c.learning / total) * 100 + '%';
-  $('dueLine').textContent = dueLineText(c.due, c.newCount, total);
+  $('dueLine').textContent = dueLineText(c.due, c.newCount, total, newLeftToday(Date.now()));
   $('btnInstall').hidden = isInstalled();
 
   setSeg('segDir', state.o.dir);
@@ -48,6 +53,7 @@ export function renderHome(): void {
     const mm = ws.filter((w) => known.has(w.id) || isMastered(progressOf(state.p, w.id))).length;
     const b = document.createElement('button');
     b.className = 'chip' + (state.o.cats.includes(t.id) ? ' on' : '');
+    b.setAttribute('aria-pressed', String(state.o.cats.includes(t.id)));
     b.innerHTML = `${esc(t.name)} <em>${mm}/${ws.length}</em>`;
     b.onclick = () => {
       const i = state.o.cats.indexOf(t.id);

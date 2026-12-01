@@ -4,7 +4,7 @@
  */
 let frVoice: SpeechSynthesisVoice | null = null;
 
-/** Auto-play on reveal. Off for now, as in the reference; becomes a setting in Phase 4. */
+/** Auto-play when the French word appears. A setting (off by default, as in the reference). */
 let autoSpeak = false;
 
 export function setAutoSpeak(on: boolean): void {

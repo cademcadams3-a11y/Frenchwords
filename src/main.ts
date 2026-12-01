@@ -4,7 +4,7 @@ import { initInstall, onInstallChange } from './install';
 import { initHome, renderHome, showStorageWarning } from './screens/home';
 import { initInstallScreen, renderInstall } from './screens/install';
 import { initList, renderList } from './screens/list';
-import { initSettings, renderSettings } from './screens/settings';
+import { applySettings, initSettings, renderSettings } from './screens/settings';
 import { initSort, renderSort } from './screens/sort';
 import { initStudy } from './screens/study';
 import { initSpeech } from './speech';
@@ -17,6 +17,7 @@ async function boot(): Promise<void> {
   await loadState();
   void requestPersistence();
   initSpeech();
+  applySettings();
   initHome();
   initStudy();
   initList();

@@ -112,7 +112,11 @@ test('Quick Sort: mark 5 known, undo works, and they never appear in any session
   await expect(page.locator('#items .item .fr')).toHaveText(known);
   await page.locator('#btnBack').click();
 
-  // Sessions in every order × direction, Essentials only: none of the 5 ever shows
+  // Sessions in every order × direction, Essentials only: none of the 5 ever shows.
+  // No daily new-word limit here, so Smart review can include every remaining word.
+  await page.locator('#btnSettings').click();
+  await page.locator('#segLimit button[data-v="none"]').click();
+  await page.locator('#btnSetBack').click();
   await onlyTopic(page, ESSENTIALS);
   await page.locator('#segSize button[data-v="100"]').click();
   for (const order of ['smart', 'shuffle']) {

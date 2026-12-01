@@ -6,6 +6,8 @@ import {
   INTERVALS,
   MAX_BOX,
   buildSession,
+  canRequeue,
+  MAX_REQUEUES,
   countProgress,
   isDue,
   levelLabel,
@@ -295,5 +297,65 @@ describe('Known exclusion', () => {
     const all = new Set([1, 2, 3]);
     expect(buildSession(small, {}, { size: 10, order: 'smart', known: all }, NOW)).toEqual([]);
     expect(buildSession(small, {}, { size: 10, order: 'shuffle', known: all }, NOW)).toEqual([]);
+  });
+});
+
+describe('selectSession: daily new-word limit (Smart review)', () => {
+  const ws = mkWords(30);
+  const p: ProgressMap = {
+    1: { b: 2, d: NOW - 1 }, // due
+    2: { b: 3, d: NOW + DAY }, // learned, not due: filler
+    3: { b: 5, d: NOW + DAY }, // learned, not due: filler
+  };
+
+  it('adds at most newLimit new words, after the due cards', () => {
+    const s = selectSession(ws, p, { size: 10, order: 'smart', newLimit: 4 }, NOW, seeded(11));
+    expect(s.map((w) => w.id)).toEqual([1, 4, 5, 6, 7, 2, 3]);
+  });
+
+  it('with the limit used up, only due and learned cards come up, never new ones', () => {
+    const s = selectSession(ws, p, { size: 10, order: 'smart', newLimit: 0 }, NOW, seeded(12));
+    expect(s.map((w) => w.id)).toEqual([1, 2, 3]);
+  });
+
+  it('a fresh learner with the limit used up gets an empty session', () => {
+    expect(selectSession(ws, {}, { size: 10, order: 'smart', newLimit: 0 }, NOW, seeded(13))).toEqual([]);
+  });
+
+  it('no limit behaves exactly as before', () => {
+    const a = selectSession(ws, p, { size: 10, order: 'smart' }, NOW, seeded(14));
+    const b = selectSession(ws, p, { size: 10, order: 'smart', newLimit: Infinity }, NOW, seeded(14));
+    expect(b).toEqual(a);
+    expect(a).toHaveLength(10);
+  });
+
+  it('Shuffle all ignores the limit', () => {
+    const s = selectSession(ws, {}, { size: 10, order: 'shuffle', newLimit: 0 }, NOW, seeded(15));
+    expect(s).toHaveLength(10);
+  });
+});
+
+describe('"Again" re-queue cap', () => {
+  it('lets a card come back MAX_REQUEUES times, then stops', () => {
+    expect(MAX_REQUEUES).toBe(3);
+    expect([0, 1, 2, 3, 4].map(canRequeue)).toEqual([true, true, true, false, false]);
+  });
+
+  it('a session where every answer is "Again" still finishes', () => {
+    // Simulate the study loop: rate Again forever and count turns until the queue is empty.
+    const queue = mkWords(10);
+    const times = new Map<number, number>();
+    let turns = 0;
+    while (queue.length && turns < 1000) {
+      const w = queue.shift()!;
+      const t = times.get(w.id) ?? 0;
+      if (canRequeue(t)) {
+        times.set(w.id, t + 1);
+        requeueAgain(queue, w);
+      }
+      turns++;
+    }
+    expect(queue).toHaveLength(0);
+    expect(turns).toBe(10 * (MAX_REQUEUES + 1));
   });
 });

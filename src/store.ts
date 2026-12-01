@@ -4,7 +4,7 @@
  */
 import { createStore, get, set, type UseStore } from 'idb-keyval';
 import { TOPICS, TOPIC_IDS, WORD_BY_ID } from './data';
-import type { AppState, Direction, Options, Order, Progress, ProgressMap, SessionSize } from './types';
+import type { AppState, DailyNew, Direction, NewLimit, Options, Order, Progress, ProgressMap, SessionSize, Settings, Theme } from './types';
 import { MAX_BOX } from './srs';
 
 const STATE_KEY = 'state.v1';
@@ -12,13 +12,58 @@ const STATE_KEY = 'state.v1';
 const DIRS: readonly Direction[] = ['fr', 'en', 'mix'];
 const SIZES: readonly SessionSize[] = ['10', '20', '50', '100'];
 const ORDERS: readonly Order[] = ['smart', 'shuffle'];
+export const NEW_LIMITS: readonly NewLimit[] = ['10', '20', '30', '50', 'none'];
+const THEMES: readonly Theme[] = ['system', 'light', 'dark'];
+
+export function defaultSettings(): Settings {
+  return { autoplay: false, newLimit: '20', theme: 'system' };
+}
+
+/** Local calendar date as YYYY-MM-DD (the daily limit resets at local midnight). */
+export function localDay(now: number): string {
+  const d = new Date(now);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+export function sanitizeSettings(raw: unknown): Settings {
+  const s = defaultSettings();
+  if (!raw || typeof raw !== 'object') return s;
+  const r = raw as Record<string, unknown>;
+  if (typeof r.autoplay === 'boolean') s.autoplay = r.autoplay;
+  if (NEW_LIMITS.includes(r.newLimit as NewLimit)) s.newLimit = r.newLimit as NewLimit;
+  if (THEMES.includes(r.theme as Theme)) s.theme = r.theme as Theme;
+  return s;
+}
+
+export function sanitizeDaily(raw: unknown): DailyNew {
+  const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
+  const ok = typeof r.day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.day) && Number.isInteger(r.count) && (r.count as number) >= 0;
+  return ok ? { day: r.day as string, count: r.count as number } : { day: '', count: 0 };
+}
+
+/** How many new words were started today. */
+export function newToday(now: number): number {
+  return state.n.day === localDay(now) ? state.n.count : 0;
+}
+
+/** Count one more new word started today. Does not save. */
+export function countNewWord(now: number): void {
+  const day = localDay(now);
+  state.n = { day, count: (state.n.day === day ? state.n.count : 0) + 1 };
+}
+
+/** New words Smart review may still add today (Infinity with no limit). */
+export function newLeftToday(now: number): number {
+  const lim = state.s.newLimit;
+  return lim === 'none' ? Infinity : Math.max(0, +lim - newToday(now));
+}
 
 export function defaultOptions(): Options {
   return { dir: 'fr', size: '20', order: 'smart', cats: TOPIC_IDS.slice() };
 }
 
 /** The live app state. Screens read and mutate this, then call save(). */
-export const state: AppState = { p: {}, o: defaultOptions(), k: [] };
+export const state: AppState = { p: {}, o: defaultOptions(), k: [], s: defaultSettings(), n: { day: '', count: 0 } };
 
 // ---------- Known words ----------
 
@@ -40,6 +85,7 @@ export function setKnown(id: number, on: boolean): void {
 /** "Reset study progress": clears scheduling, keeps Known words. */
 export function resetStudyProgress(): Promise<void> {
   state.p = {};
+  state.n = { day: '', count: 0 };
   return save();
 }
 
@@ -47,6 +93,7 @@ export function resetStudyProgress(): Promise<void> {
 export function resetEverything(): Promise<void> {
   state.p = {};
   state.k = [];
+  state.n = { day: '', count: 0 };
   return save();
 }
 
@@ -133,7 +180,7 @@ export function migrateLegacy(raw: string | null): AppState | null {
     const names = opts.cats as unknown[];
     opts.cats = TOPICS.filter((t) => names.includes(t.name)).map((t) => t.id);
   }
-  return { p: sanitizeProgress(shifted), o: sanitizeOptions(opts), k: [] };
+  return { p: sanitizeProgress(shifted), o: sanitizeOptions(opts), k: [], s: defaultSettings(), n: { day: '', count: 0 } };
 }
 
 function readLegacy(): string | null {
@@ -153,6 +200,8 @@ export async function loadState(): Promise<void> {
       state.p = sanitizeProgress(saved.p);
       state.o = sanitizeOptions(saved.o);
       state.k = sanitizeKnown(saved.k);
+      state.s = sanitizeSettings(saved.s);
+      state.n = sanitizeDaily(saved.n);
     } else {
       const migrated = migrateLegacy(readLegacy());
       if (migrated) {
@@ -187,10 +236,12 @@ export interface Backup {
   p: ProgressMap;
   k: number[];
   o: Options;
+  s: Settings;
+  n: DailyNew;
 }
 
 export function makeBackup(s: AppState, now = new Date()): Backup {
-  return { app: BACKUP_APP, version: BACKUP_VERSION, exportedAt: now.toISOString(), p: s.p, k: s.k, o: s.o };
+  return { app: BACKUP_APP, version: BACKUP_VERSION, exportedAt: now.toISOString(), p: s.p, k: s.k, o: s.o, s: s.s, n: s.n };
 }
 
 export class BackupError extends Error {}
@@ -221,7 +272,8 @@ export function parseBackup(text: string): AppState {
   if (Object.keys(p).length !== Object.keys(d.p).length || k.length !== d.k.length) {
     throw new BackupError('This backup is damaged.');
   }
-  return { p, k, o: sanitizeOptions(d.o) };
+  // Settings and the daily count are optional: backups from before Phase 4 don't have them.
+  return { p, k, o: sanitizeOptions(d.o), s: sanitizeSettings(d.s), n: sanitizeDaily(d.n) };
 }
 
 /** Replace all progress with a parsed backup and save it. */
@@ -229,6 +281,8 @@ export function restoreBackup(s: AppState): Promise<void> {
   state.p = s.p;
   state.k = s.k;
   state.o = s.o;
+  state.s = s.s;
+  state.n = s.n;
   return save();
 }
 

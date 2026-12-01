@@ -1,5 +1,21 @@
 # Changelog
 
+## Phase 4: polish
+
+- **Settings → Study**, using the same segmented controls as Home:
+  - **Play the French word aloud automatically:** Off (default) / On. When it's on, the French word is spoken as soon as it appears: on the front for French → English, and on reveal for English → French.
+  - **New words per day:** 10 / 20 (default) / 30 / 50 / No limit. A word counts once, the first time you rate it, and the count resets at local midnight. The limit applies to Smart review. Reviews are never limited, and neither is Shuffle all, which is for browsing. Once today's new words are done, Smart review still offers practice on words you've already started, as the reference does when nothing is due. Home then says "Today's new words are done — nice work! Extra practice is still open." If there's truly nothing to offer, Start explains the limit instead.
+  - **Appearance:** System (default) / Light / Dark. A copy of this choice is kept in localStorage (`fr1000.theme`) so it applies before the first paint, with no flash of the wrong theme. Progress still lives only in IndexedDB.
+  - The settings and today's new-word count are included in backups. Phase 3 backups without them still import, using the defaults.
+- **"Again" cap:** a card can come back at most 3 times in one session, so a session always finishes. After that it counts as done, and because it is due now it leads the next session.
+- **Accessibility:**
+  - **Labels:** the ✕ button is "End session" and Listen has a proper label. Segmented controls are labelled groups, and they and the topic chips report `aria-pressed`. The study card is a focusable button (Space/Enter flips it) and announces its new content. French text is marked `lang="fr"` so screen readers pronounce it in French. Word-list rows include their status for screen readers, and decorative bars and emoji are hidden from them.
+  - **Focus:** visible keyboard focus everywhere (a 3px outline, not shown for taps).
+  - **Reduced motion:** `prefers-reduced-motion` turns off the flip and every other transition.
+  - **Touch targets:** every button has a tap area of at least 44×44px. Small buttons get an invisible larger hit area, so nothing looks different: the card still matches the reference pixel for pixel.
+- **Undo toast:** it now goes away when you leave the study screen, instead of covering the next screen for the rest of its 5 seconds.
+- Tests: 77 unit tests (daily limit and its reset at midnight, the Again cap ending a session, settings validation). 42 Playwright tests (41 on iPhone, 1 on Chrome), adding: theme override with and without system dark mode, auto-play, the daily limit end to end, an all-"Again" session finishing in 40 answers, reduced motion, visible focus, and a 44px hit test on every button of every screen.
+
 ## Phase 3: offline and installable
 
 - **Hosting:** GitHub Pages from the public repo `cademcadams3-a11y/Frenchwords`, at https://cademcadams3-a11y.github.io/Frenchwords/. `npm run deploy` runs the unit tests, builds, and pushes `dist/` to the `gh-pages` branch.

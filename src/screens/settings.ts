@@ -1,10 +1,28 @@
 import { WORDS } from '../data';
 import { countProgress } from '../srs';
-import { BackupError, makeBackup, parseBackup, restoreBackup, state } from '../store';
-import type { AppState } from '../types';
+import { BackupError, makeBackup, newToday, parseBackup, restoreBackup, save, state } from '../store';
+import { setAutoSpeak } from '../speech';
+import { applyTheme } from '../theme';
+import type { AppState, NewLimit, Theme } from '../types';
 import { $, go } from '../ui';
 import { isInstalled } from '../install';
+import { setSeg } from './home';
 import { openInstall } from './install';
+
+/** Apply the saved settings to the app (speech, theme). Called at boot and after changes. */
+export function applySettings(): void {
+  setAutoSpeak(state.s.autoplay);
+  applyTheme(state.s.theme);
+}
+
+function limitHint(): string {
+  const started = newToday(Date.now());
+  const lim = state.s.newLimit;
+  const today = started ? ` You've started ${started} today.` : '';
+  return lim === 'none'
+    ? `Smart review adds new words with no daily limit.${today}`
+    : `Smart review adds at most ${lim} new words a day. Reviews are never limited.${today}`;
+}
 
 function say(msg: string): void {
   $('backupMsg').textContent = msg;
@@ -61,10 +79,28 @@ async function readImport(file: File): Promise<void> {
 }
 
 export function renderSettings(): void {
+  setSeg('segAuto', state.s.autoplay ? 'on' : 'off');
+  setSeg('segLimit', state.s.newLimit);
+  setSeg('segTheme', state.s.theme);
+  $('limitHint').textContent = limitHint();
   $('setInstallRow').style.display = isInstalled() ? 'none' : '';
 }
 
+function onSeg(id: string, apply: (v: string) => void): void {
+  $(id).onclick = (e) => {
+    const v = (e.target as HTMLElement).closest('button')?.dataset.v;
+    if (!v) return;
+    apply(v);
+    applySettings();
+    void save();
+    renderSettings();
+  };
+}
+
 export function initSettings(): void {
+  onSeg('segAuto', (v) => (state.s.autoplay = v === 'on'));
+  onSeg('segLimit', (v) => (state.s.newLimit = v as NewLimit));
+  onSeg('segTheme', (v) => (state.s.theme = v as Theme));
   $('btnSetBack').onclick = () => go('home');
   $('btnSetInstall').onclick = () => openInstall('settings');
   $('btnExport').onclick = () => void exportProgress();
@@ -90,6 +126,8 @@ export function initSettings(): void {
     const s = pending;
     pending = null;
     await restoreBackup(s);
+    applySettings();
+    renderSettings();
     say('Progress restored: ' + describe(state) + '.');
   };
 }

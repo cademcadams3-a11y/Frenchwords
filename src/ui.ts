@@ -23,6 +23,7 @@ export function currentScreen(): ScreenId {
 
 /** Show one screen, hide the others, scroll to top, then render it. */
 export function go(id: ScreenId): void {
+  if (current === 'study' && id !== 'study') hideToast(); // its Undo belongs to the session
   current = id;
   SCREENS.forEach((s) => ($(s).style.display = s === id ? 'block' : 'none'));
   window.scrollTo(0, 0);

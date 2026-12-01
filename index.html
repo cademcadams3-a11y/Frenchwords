@@ -11,6 +11,7 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>French 1000 · Flashcards</title>
+<script>/* theme override, applied before first paint (mirrored from Settings) */try{var t=localStorage.getItem('fr1000.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
@@ -26,21 +27,21 @@
       <div class="stat"><b id="sMaster">0</b><small>Mastered</small></div>
       <div class="stat"><b id="sKnown">0</b><small>Known</small></div>
     </div>
-    <div class="bar"><i id="bMaster" style="background:var(--good)"></i><i id="bKnown" style="background:var(--muted)"></i><i id="bLearn" style="background:var(--warn)"></i></div>
+    <div class="bar" aria-hidden="true"><i id="bMaster" style="background:var(--good)"></i><i id="bKnown" style="background:var(--muted)"></i><i id="bLearn" style="background:var(--warn)"></i></div>
     <p style="margin:14px 0 0;font-size:14px;color:var(--muted);text-align:center" id="dueLine"></p>
   </div>
 
   <h2>Session</h2>
   <div class="row"><label>Direction</label>
-    <div class="seg" id="segDir">
+    <div class="seg" id="segDir" role="group" aria-label="Direction">
       <button data-v="fr">French → English</button><button data-v="en">English → French</button><button data-v="mix">Mixed</button>
     </div></div>
   <div class="row"><label>Cards per session</label>
-    <div class="seg" id="segSize">
+    <div class="seg" id="segSize" role="group" aria-label="Cards per session">
       <button data-v="10">10</button><button data-v="20">20</button><button data-v="50">50</button><button data-v="100">100</button>
     </div></div>
   <div class="row"><label>Card order</label>
-    <div class="seg" id="segOrder">
+    <div class="seg" id="segOrder" role="group" aria-label="Card order">
       <button data-v="smart">Smart review</button><button data-v="shuffle">Shuffle all</button>
     </div></div>
 
@@ -57,16 +58,16 @@
 <!-- STUDY -->
 <section id="study">
   <div class="topbar">
-    <button class="ghost" id="btnQuit" style="padding:6px 12px">✕</button>
-    <div class="prog"><i id="progBar"></i></div><span id="progTxt"></span>
+    <button class="ghost" id="btnQuit" style="padding:6px 12px" aria-label="End session">✕</button>
+    <div class="prog" aria-hidden="true"><i id="progBar"></i></div><span id="progTxt"></span>
   </div>
   <div id="cardArea">
-    <div class="scene"><div class="card" id="card">
+    <div class="scene"><div class="card" id="card" role="button" tabindex="0" aria-live="polite">
       <div class="face front"><div class="tag" id="fTag"></div><div class="lvl" id="fLvl"></div>
         <div class="word" id="fWord"></div><div class="hint">Tap to reveal</div></div>
       <div class="face back"><div class="tag" id="bTag"></div>
         <div class="word" id="bWord"></div><div class="sub" id="bSub"></div>
-        <button class="say" id="btnSay">🔊 Listen</button></div>
+        <button class="say" id="btnSay" aria-label="Listen"><span aria-hidden="true">🔊</span> Listen</button></div>
     </div></div>
     <div class="legend"><b class="m">blue</b> = masculine · <b class="f">pink</b> = feminine</div>
     <div class="answers" id="answers">
@@ -74,10 +75,10 @@
       <button class="a2" data-r="2">Hard<small>got it, slowly</small></button>
       <button class="a3" data-r="3">Easy<small>knew it</small></button>
     </div>
-    <button class="textbtn" id="btnKnow">✓ I know this — don't show again</button>
+    <button class="textbtn" id="btnKnow" aria-keyshortcuts="K">✓ I know this — don't show again</button>
   </div>
   <div class="done panel" id="doneBox" style="display:none">
-    <b>🎉</b><h3 style="margin:8px 0">Session complete</h3>
+    <b aria-hidden="true">🎉</b><h3 style="margin:8px 0">Session complete</h3>
     <p id="doneTxt" style="color:var(--muted)"></p>
     <button class="btn" id="btnAgain" style="margin-top:10px">Another session</button>
     <button class="ghost" id="btnHome" style="margin-top:10px;width:100%">Back to home</button>
@@ -88,8 +89,8 @@
 <section id="list">
   <header><h1>Word list</h1><button class="ghost" id="btnBack">Back</button></header>
   <input class="search" id="q" placeholder="Search French or English…" autocomplete="off">
-  <div class="seg" id="segFilter" style="margin-bottom:4px">
-    <button data-v="all" class="on">All</button><button data-v="new">New</button><button data-v="learning">Learning</button><button data-v="mastered">Mastered</button><button data-v="known">Known</button>
+  <div class="seg" id="segFilter" role="group" aria-label="Show" style="margin-bottom:4px">
+    <button data-v="all" class="on" aria-pressed="true">All</button><button data-v="new" aria-pressed="false">New</button><button data-v="learning" aria-pressed="false">Learning</button><button data-v="mastered" aria-pressed="false">Mastered</button><button data-v="known" aria-pressed="false">Known</button>
   </div>
   <div id="items"></div>
 </section>
@@ -105,9 +106,9 @@
   <div id="sortDeck" style="display:none">
     <div class="topbar">
       <button class="ghost" id="btnSortQuit" style="padding:6px 12px" aria-label="Back to topics">✕</button>
-      <div class="prog"><i id="sortBar"></i></div><span id="sortTxt"></span>
+      <div class="prog" aria-hidden="true"><i id="sortBar"></i></div><span id="sortTxt"></span>
     </div>
-    <div class="scene"><div class="card sortcard" id="sortCard">
+    <div class="scene"><div class="card sortcard" id="sortCard" aria-live="polite">
       <div class="face"><div class="tag" id="sortTag"></div><div class="word" id="sortWord"></div>
         <div class="hint">Swipe right if you know it, left to learn it</div></div>
     </div></div>
@@ -119,7 +120,7 @@
     <button class="textbtn" id="btnSortUndo" disabled>↶ Undo</button>
   </div>
   <div class="done panel" id="sortDone" style="display:none">
-    <b>✅</b><h3 style="margin:8px 0">Topic sorted</h3>
+    <b aria-hidden="true">✅</b><h3 style="margin:8px 0">Topic sorted</h3>
     <p id="sortDoneTxt" style="color:var(--muted)"></p>
     <button class="btn" id="btnSortMore" style="margin-top:10px">Sort another topic</button>
     <button class="ghost" id="btnSortHome" style="margin-top:10px;width:100%">Back to home</button>
@@ -130,6 +131,20 @@
 <!-- SETTINGS -->
 <section id="settings">
   <header><h1>Settings</h1><button class="ghost" id="btnSetBack">Back</button></header>
+  <h2>Study</h2>
+  <div class="row"><label id="lblAuto">Play the French word aloud automatically</label>
+    <div class="seg" id="segAuto" role="group" aria-labelledby="lblAuto">
+      <button data-v="off">Off</button><button data-v="on">On</button>
+    </div></div>
+  <div class="row"><label id="lblLimit">New words per day</label>
+    <div class="seg" id="segLimit" role="group" aria-labelledby="lblLimit">
+      <button data-v="10">10</button><button data-v="20">20</button><button data-v="30">30</button><button data-v="50">50</button><button data-v="none">No limit</button>
+    </div>
+    <p class="hint2" id="limitHint"></p></div>
+  <div class="row"><label id="lblTheme">Appearance</label>
+    <div class="seg" id="segTheme" role="group" aria-labelledby="lblTheme">
+      <button data-v="system">System</button><button data-v="light">Light</button><button data-v="dark">Dark</button>
+    </div></div>
   <h2>Backup</h2>
   <div class="panel">
     <p class="intro" style="margin-top:0">Your progress is saved only on this device. Export a backup now and then, so you can restore it on a new phone or after clearing your browser.</p>

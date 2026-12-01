@@ -12,6 +12,11 @@ export const MAX_BOX = INTERVALS.length - 1;
 export const MASTER_BOX = 4;
 /** "Again" puts the card back this many positions later in the same session. */
 export const AGAIN_OFFSET = 3;
+/**
+ * A card rated "Again" comes back at most this many times in one session, so a session
+ * always finishes. After that it counts as done; it is still due now, so it leads the next session.
+ */
+export const MAX_REQUEUES = 3;
 
 export const NEW_PROGRESS: Readonly<Progress> = Object.freeze({ b: 0, d: 0 });
 
@@ -73,19 +78,21 @@ export interface SessionOptions {
   order: Order;
   /** Words marked Known. They are excluded in every mode. */
   known?: ReadonlySet<number>;
+  /** Smart review only: the most new words to add (the daily limit left). Default: no limit. */
+  newLimit?: number;
 }
 
 /**
  * Pick the cards for a session, before the final shuffle.
  * Known words are removed first, whatever the mode.
- * Smart: due cards (lowest box first), then new cards in words.json order,
- * then the least-known remaining cards as filler.
+ * Smart: due cards (lowest box first), then new cards in words.json order (at most
+ * `newLimit` of them), then the least-known remaining learned cards as filler.
  * Shuffle: a random sample of the pool.
  */
 export function selectSession(
   allWords: readonly Word[],
   progress: ProgressMap,
-  { size, order, known = NONE }: SessionOptions,
+  { size, order, known = NONE, newLimit = Infinity }: SessionOptions,
   now: number,
   rng: Rng = Math.random,
 ): Word[] {
@@ -95,12 +102,12 @@ export function selectSession(
   const due = shuffle(pool.filter((w) => isDue(pr(w), now)), rng).sort((a, b) => pr(a).b - pr(b).b);
   const fresh = pool.filter((w) => pr(w).b === 0); // keep list order: useful words first
   let s = due.slice(0, size);
-  if (s.length < size) s = s.concat(fresh.slice(0, size - s.length));
+  if (s.length < size) s = s.concat(fresh.slice(0, Math.min(size - s.length, Math.max(0, newLimit))));
   if (s.length < size) {
-    // everything learned & not due: practise least-known
+    // nothing else due and no new words left (or allowed): practise the least-known learned cards
     const chosen = new Set(s);
     const rest = pool
-      .filter((w) => !chosen.has(w))
+      .filter((w) => !chosen.has(w) && pr(w).b > 0)
       .sort((a, b) => pr(a).b - pr(b).b || pr(a).d - pr(b).d);
     s = s.concat(rest.slice(0, size - s.length));
   }
@@ -122,6 +129,11 @@ export function buildSession(
 /** Put a card rated "Again" back into the queue a few positions later. Mutates `queue`. */
 export function requeueAgain<T>(queue: T[], card: T): void {
   queue.splice(Math.min(AGAIN_OFFSET, queue.length), 0, card);
+}
+
+/** Whether a card that has already come back `timesRequeued` times this session may come back again. */
+export function canRequeue(timesRequeued: number): boolean {
+  return timesRequeued < MAX_REQUEUES;
 }
 
 export interface Counts {

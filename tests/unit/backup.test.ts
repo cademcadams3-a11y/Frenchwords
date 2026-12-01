@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BackupError, defaultOptions, makeBackup, migrateLegacy, parseBackup } from '../../src/store';
+import { BackupError, defaultOptions, defaultSettings, makeBackup, migrateLegacy, parseBackup } from '../../src/store';
 import { TOPICS } from '../../src/data';
 import type { AppState } from '../../src/types';
 
@@ -7,6 +7,8 @@ const sample = (): AppState => ({
   p: { 1: { b: 3, d: 1_700_000_000_000 }, 42: { b: 1, d: 1_700_000_000_001 } },
   k: [5, 7],
   o: { ...defaultOptions(), dir: 'mix', size: '50', cats: ['essentials-phrases'] },
+  s: { autoplay: true, newLimit: '30', theme: 'dark' },
+  n: { day: '2026-12-01', count: 7 },
 });
 
 describe('backup', () => {
@@ -40,6 +42,12 @@ describe('backup', () => {
   it('falls back to default options if they are missing or odd', () => {
     const s = parseBackup(JSON.stringify({ app: 'french-1000', version: 1, p: {}, k: [], o: { dir: 'xx' } }));
     expect(s.o).toEqual(defaultOptions());
+  });
+
+  it('accepts a Phase 3 backup without settings, using the defaults', () => {
+    const s = parseBackup(JSON.stringify({ app: 'french-1000', version: 1, p: {}, k: [] }));
+    expect(s.s).toEqual(defaultSettings());
+    expect(s.n).toEqual({ day: '', count: 0 });
   });
 });
 

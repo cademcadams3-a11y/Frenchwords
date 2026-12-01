@@ -33,9 +33,29 @@ export interface Options {
   cats: string[];
 }
 
+export type Theme = 'system' | 'light' | 'dark';
+/** Most new words Smart review introduces per day. 'none' = no limit. */
+export type NewLimit = '10' | '20' | '30' | '50' | 'none';
+
+export interface Settings {
+  /** Speak the French word automatically when it appears. */
+  autoplay: boolean;
+  newLimit: NewLimit;
+  theme: Theme;
+}
+
+/** New words started today (first rating of a box-0 card), for the daily limit. */
+export interface DailyNew {
+  /** Local date, YYYY-MM-DD. */
+  day: string;
+  count: number;
+}
+
 export interface AppState {
   p: ProgressMap;
   o: Options;
   /** Ids of words marked "I already know this". Never shown in any session. Kept separate from `p`. */
   k: number[];
+  s: Settings;
+  n: DailyNew;
 }

@@ -1,7 +1,7 @@
 import { WORDS } from '../data';
-import { buildSession, levelLabel, progressOf, rate, requeueAgain } from '../srs';
+import { buildSession, canRequeue, levelLabel, progressOf, rate, requeueAgain } from '../srs';
 import { speak } from '../speech';
-import { knownSet, save, setKnown, state } from '../store';
+import { countNewWord, knownSet, newLeftToday, save, setKnown, state } from '../store';
 import type { Rating, Word } from '../types';
 import { $, currentScreen, go, refresh, showUndoToast } from '../ui';
 
@@ -13,6 +13,8 @@ let flipped = false;
 let curDir: 'fr' | 'en' = 'fr';
 let stats: Record<Rating, number> = { 1: 0, 2: 0, 3: 0 };
 let knownCount = 0;
+/** How many times each card has come back after "Again" this session. */
+let requeues = new Map<number, number>();
 /** Bumped on every new session, so an Undo from an old session doesn't touch the current one. */
 let sessionId = 0;
 
@@ -22,15 +24,24 @@ export function startSession(): void {
     return;
   }
   const pool = WORDS.filter((w) => state.o.cats.includes(w.topicId));
-  queue = buildSession(pool, state.p, { size: +state.o.size, order: state.o.order, known: knownSet() }, Date.now());
+  const now = Date.now();
+  const known = knownSet();
+  const newLimit = newLeftToday(now);
+  queue = buildSession(pool, state.p, { size: +state.o.size, order: state.o.order, known, newLimit }, now);
   if (!queue.length) {
-    alert('You already know every word in these topics.');
+    const hasNew = pool.some((w) => !known.has(w.id) && progressOf(state.p, w.id).b === 0);
+    alert(
+      hasNew && newLimit === 0
+        ? `That's your ${state.s.newLimit} new words for today. Come back tomorrow, or change the daily limit in Settings.`
+        : 'You already know every word in these topics.',
+    );
     return;
   }
   total = queue.length;
   doneCount = 0;
   stats = { 1: 0, 2: 0, 3: 0 };
   knownCount = 0;
+  requeues = new Map();
   sessionId++;
   $('doneBox').style.display = 'none';
   $('cardArea').style.display = 'block';
@@ -63,6 +74,10 @@ function next(): void {
   const bw = $('bWord');
   fw.className = 'word';
   bw.className = 'word';
+  // Mark which text is French, so screen readers pronounce it in French.
+  fw.lang = curDir === 'fr' ? 'fr' : 'en';
+  bw.lang = curDir === 'fr' ? 'en' : 'fr';
+  $('bSub').lang = curDir === 'fr' ? 'fr' : 'en';
   if (curDir === 'fr') {
     fw.textContent = w.fr;
     if (w.gender) fw.classList.add(w.gender);
@@ -89,9 +104,14 @@ function answer(r: Rating): void {
   if (!flipped || !cur) return;
   stats[r]++;
   const now = Date.now();
-  state.p[cur.id] = rate(progressOf(state.p, cur.id), r, now);
-  if (r === 1) requeueAgain(queue, cur); // see again soon this session
-  else doneCount++;
+  const before = progressOf(state.p, cur.id);
+  if (before.b === 0) countNewWord(now); // first time this word is studied: counts toward today's limit
+  state.p[cur.id] = rate(before, r, now);
+  const times = requeues.get(cur.id) ?? 0;
+  if (r === 1 && canRequeue(times)) {
+    requeues.set(cur.id, times + 1);
+    requeueAgain(queue, cur); // see again soon this session
+  } else doneCount++;
   void save();
   next();
 }

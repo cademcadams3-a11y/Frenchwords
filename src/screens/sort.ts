@@ -94,6 +94,7 @@ function showCard(): void {
   const w = deck[idx];
   $('sortTag').textContent = w.topic;
   const el = $('sortWord');
+  el.lang = 'fr';
   el.className = 'word';
   el.textContent = w.fr;
   if (w.gender) el.classList.add(w.gender);
