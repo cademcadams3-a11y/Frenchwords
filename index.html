@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1d3557">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="French 1000">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>French 1000 · Flashcards</title>
 </head>
 <body>
@@ -44,6 +49,7 @@
 
   <div style="margin-top:22px"><button class="btn" id="btnStart">Start studying</button></div>
   <div class="links"><button class="ghost" id="btnSort">Sort words I already know</button></div>
+  <div class="links"><button class="ghost" id="btnSettings">Settings &amp; backup</button><button class="ghost" id="btnInstall">Install app</button></div>
   <div class="links"><button class="ghost" id="btnReset">Reset progress</button></div>
   <p class="note">Works fully offline. Progress is saved in this browser on this device.<br><span id="storeWarn"></span></p>
 </section>
@@ -121,6 +127,45 @@
   </div>
 </section>
 
+<!-- SETTINGS -->
+<section id="settings">
+  <header><h1>Settings</h1><button class="ghost" id="btnSetBack">Back</button></header>
+  <h2>Backup</h2>
+  <div class="panel">
+    <p class="intro" style="margin-top:0">Your progress is saved only on this device. Export a backup now and then, so you can restore it on a new phone or after clearing your browser.</p>
+    <button class="btn" id="btnExport">Export progress</button>
+    <button class="ghost" id="btnImport" style="margin-top:10px;width:100%">Import progress</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+    <p class="note" id="backupMsg" role="status" aria-live="polite"></p>
+  </div>
+  <div class="links" id="setInstallRow"><button class="ghost" id="btnSetInstall">Install app</button></div>
+</section>
+
+<!-- INSTALL HELP -->
+<section id="install">
+  <header><h1>Install</h1><button class="ghost" id="btnInstBack">Back</button></header>
+  <div class="panel">
+    <p class="intro" style="margin-top:0">Add French 1000 to your Home Screen. It opens like an app and works with no internet connection.</p>
+    <div id="instIos" style="display:none">
+      <ol class="steps">
+        <li>In Safari, tap the <b>Share</b> button <span class="shareico" aria-hidden="true">⬆︎</span> in the toolbar.</li>
+        <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+        <li>Tap <b>Add</b>.</li>
+      </ol>
+      <p class="intro">Then open French 1000 from your Home Screen.</p>
+    </div>
+    <div id="instPrompt" style="display:none">
+      <button class="btn" id="btnInstallNow">Install French 1000</button>
+    </div>
+    <div id="instOther" style="display:none">
+      <p class="intro">Open your browser's menu and look for <b>Install app</b> or <b>Add to Home Screen</b>.</p>
+    </div>
+    <div id="instDone" style="display:none">
+      <p class="intro">✓ Installed. Open French 1000 from your Home Screen.</p>
+    </div>
+  </div>
+</section>
+
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastUndo">Undo</button></div>
@@ -133,6 +178,13 @@
   <button class="ghost danger" id="btnResetAll">Reset everything</button>
   <small>Also clears your Known words.</small>
   <button class="ghost" id="btnResetCancel" autofocus>Cancel</button>
+</dialog>
+<dialog class="panel dlg" id="importDlg">
+  <h3 style="margin:0 0 6px">Replace your progress?</h3>
+  <p style="margin:0;color:var(--muted);font-size:14px" id="importSummary"></p>
+  <button class="btn danger" id="btnImportOk">Replace my progress</button>
+  <small>What's on this device now will be lost.</small>
+  <button class="ghost" id="btnImportCancel" autofocus>Cancel</button>
 </dialog>
 <script type="module" src="./src/main.ts"></script>
 </body>

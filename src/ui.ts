@@ -6,8 +6,8 @@ export function $<T extends HTMLElement = HTMLElement>(id: string): T {
   return el as T;
 }
 
-export type ScreenId = 'home' | 'study' | 'list' | 'sort';
-const SCREENS: readonly ScreenId[] = ['home', 'study', 'list', 'sort'];
+export type ScreenId = 'home' | 'study' | 'list' | 'sort' | 'settings' | 'install';
+const SCREENS: readonly ScreenId[] = ['home', 'study', 'list', 'sort', 'settings', 'install'];
 
 let current: ScreenId = 'home';
 const renderers = new Map<ScreenId, () => void>();

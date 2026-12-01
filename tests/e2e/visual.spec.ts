@@ -4,7 +4,7 @@
  * and fails if the two differ by more than a small fraction of pixels.
  *
  * Phase 2 adds things the reference doesn't have (a 4th "Known" stat, the "Sort words" link,
- * and the "I know this" button under the card). For the card front/back, the new button is
+ * and the "I know this" button under the card; Phase 3 adds the Settings / Install row). For the card front/back, the new button is
  * hidden so the ported card must still match pixel for pixel. Home has changed on purpose, so
  * its sheet is written for review but not asserted. Screenshots of the new screens are written too.
  */
@@ -155,6 +155,20 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await page.locator('#btnResetCancel').click();
     await page.evaluate(() => window.scrollTo(0, 0));
     await shot('home');
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await shot('home-bottom');
+
+    await page.locator('#btnSettings').click();
+    await shot('settings');
+    await page.locator('#importFile').setInputFiles({
+      name: 'b.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify({ app: 'french-1000', version: 1, p: { 1: { b: 4, d: 0 } }, k: [2, 3] })),
+    });
+    await shot('import-dialog');
+    await page.locator('#btnImportCancel').click();
+    await page.locator('#btnSetInstall').click();
+    await shot('install-ios');
     await ctx.close();
   });
 }

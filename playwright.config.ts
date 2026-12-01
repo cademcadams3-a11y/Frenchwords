@@ -10,6 +10,8 @@ export default defineConfig({
   },
   projects: [
     { name: 'iphone-13', use: { ...devices['iPhone 13'] } },
+    // Installability check only: needs Google Chrome installed (uses Chrome's own install checks).
+    { name: 'chrome-installable', testMatch: /\.chrome\.ts$/, use: { ...devices['Desktop Chrome'], channel: 'chrome' } },
   ],
   webServer: {
     command: 'npm run build && npm run preview',

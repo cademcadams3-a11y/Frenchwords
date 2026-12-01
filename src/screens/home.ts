@@ -2,7 +2,9 @@ import { TOPICS, TOPIC_IDS, WORDS } from '../data';
 import { countProgress, isMastered, progressOf } from '../srs';
 import { isStorageOk, knownSet, resetEverything, resetStudyProgress, save, state } from '../store';
 import type { Options } from '../types';
+import { isInstalled } from '../install';
 import { $, esc, go } from '../ui';
+import { openInstall } from './install';
 
 const WARN_TEXT = '⚠️ This browser is blocking storage, so progress will reset when you close the page.';
 
@@ -32,6 +34,7 @@ export function renderHome(): void {
   $('bKnown').style.width = (c.known / total) * 100 + '%';
   $('bLearn').style.width = (c.learning / total) * 100 + '%';
   $('dueLine').textContent = dueLineText(c.due, c.newCount, total);
+  $('btnInstall').hidden = isInstalled();
 
   setSeg('segDir', state.o.dir);
   setSeg('segSize', state.o.size);
@@ -93,4 +96,6 @@ export function initHome(): void {
     renderHome();
   };
   $('btnList').onclick = () => go('list');
+  $('btnSettings').onclick = () => go('settings');
+  $('btnInstall').onclick = () => openInstall('home');
 }

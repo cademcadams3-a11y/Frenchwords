@@ -3,7 +3,7 @@
  * If IndexedDB is blocked, the app keeps working from memory and shows a warning.
  */
 import { createStore, get, set, type UseStore } from 'idb-keyval';
-import { TOPIC_IDS, WORD_BY_ID } from './data';
+import { TOPICS, TOPIC_IDS, WORD_BY_ID } from './data';
 import type { AppState, Direction, Options, Order, Progress, ProgressMap, SessionSize } from './types';
 import { MAX_BOX } from './srs';
 
@@ -103,7 +103,49 @@ export function sanitizeOptions(raw: unknown): Options {
   return o;
 }
 
+/** The prototype's localStorage key. Read once as a migration source, never written. */
+export const LEGACY_KEY = 'fr1000.v1';
+
+/**
+ * Convert the prototype's saved state (localStorage `fr1000.v1`) to the app's format.
+ * The prototype numbered words 0..999 in words.json order (id = index + 1 here) and
+ * stored topics by name. Returns null if there is nothing usable.
+ */
+export function migrateLegacy(raw: string | null): AppState | null {
+  if (!raw) return null;
+  let old: unknown;
+  try {
+    old = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!old || typeof old !== 'object') return null;
+  const { p, o } = old as { p?: unknown; o?: unknown };
+  const shifted: Record<string, unknown> = {};
+  if (p && typeof p === 'object') {
+    for (const [k, v] of Object.entries(p as Record<string, unknown>)) {
+      const i = Number(k);
+      if (Number.isInteger(i) && WORD_BY_ID.has(i + 1)) shifted[i + 1] = v;
+    }
+  }
+  const opts = o && typeof o === 'object' ? { ...(o as Record<string, unknown>) } : {};
+  if (Array.isArray(opts.cats)) {
+    const names = opts.cats as unknown[];
+    opts.cats = TOPICS.filter((t) => names.includes(t.name)).map((t) => t.id);
+  }
+  return { p: sanitizeProgress(shifted), o: sanitizeOptions(opts), k: [] };
+}
+
+function readLegacy(): string | null {
+  try {
+    return localStorage.getItem(LEGACY_KEY);
+  } catch {
+    return null;
+  }
+}
+
 export async function loadState(): Promise<void> {
+  state.o = defaultOptions(); // topics are known only once words have loaded
   try {
     db = createStore('french1000', 'kv');
     const saved = await get<Partial<AppState>>(STATE_KEY, db);
@@ -111,11 +153,83 @@ export async function loadState(): Promise<void> {
       state.p = sanitizeProgress(saved.p);
       state.o = sanitizeOptions(saved.o);
       state.k = sanitizeKnown(saved.k);
+    } else {
+      const migrated = migrateLegacy(readLegacy());
+      if (migrated) {
+        Object.assign(state, migrated);
+        await save();
+      }
     }
   } catch {
     db = null;
     markStorageBroken();
   }
+}
+
+/** Ask the browser not to evict our data under storage pressure. Safe to call every launch. */
+export async function requestPersistence(): Promise<void> {
+  try {
+    if (navigator.storage?.persist && !(await navigator.storage.persisted())) await navigator.storage.persist();
+  } catch {
+    /* not supported: nothing to do */
+  }
+}
+
+// ---------- Backup (export / import) ----------
+
+export const BACKUP_APP = 'french-1000';
+export const BACKUP_VERSION = 1;
+
+export interface Backup {
+  app: typeof BACKUP_APP;
+  version: number;
+  exportedAt: string;
+  p: ProgressMap;
+  k: number[];
+  o: Options;
+}
+
+export function makeBackup(s: AppState, now = new Date()): Backup {
+  return { app: BACKUP_APP, version: BACKUP_VERSION, exportedAt: now.toISOString(), p: s.p, k: s.k, o: s.o };
+}
+
+export class BackupError extends Error {}
+
+/**
+ * Read a backup file's text and check it. Throws BackupError with a short, friendly message
+ * if it isn't a French 1000 backup or contains anything malformed.
+ */
+export function parseBackup(text: string): AppState {
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new BackupError("This file isn't a French 1000 backup.");
+  }
+  if (!data || typeof data !== 'object' || (data as { app?: unknown }).app !== BACKUP_APP) {
+    throw new BackupError("This file isn't a French 1000 backup.");
+  }
+  const d = data as Record<string, unknown>;
+  if (typeof d.version !== 'number' || d.version > BACKUP_VERSION) {
+    throw new BackupError('This backup is from a newer version of the app.');
+  }
+  if (!d.p || typeof d.p !== 'object' || Array.isArray(d.p) || !Array.isArray(d.k)) {
+    throw new BackupError('This backup is damaged.');
+  }
+  const p = sanitizeProgress(d.p);
+  const k = sanitizeKnown(d.k);
+  if (Object.keys(p).length !== Object.keys(d.p).length || k.length !== d.k.length) {
+    throw new BackupError('This backup is damaged.');
+  }
+  return { p, k, o: sanitizeOptions(d.o) };
+}
+
+/** Replace all progress with a parsed backup and save it. */
+export function restoreBackup(s: AppState): Promise<void> {
+  state.p = s.p;
+  state.k = s.k;
+  state.o = s.o;
+  return save();
 }
 
 let writeChain: Promise<void> = Promise.resolve();

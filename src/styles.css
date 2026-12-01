@@ -128,3 +128,12 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .card:not(.flip) .back{visibility:hidden}
 .card.flip .front{visibility:hidden;transition-delay:.1s}
 .card.flip .back{visibility:visible;transition-delay:.1s}
+
+/* ---------- Phase 3: settings, install help ---------- */
+#settings,#install{display:none}
+.panel .btn+.note{margin-top:12px}
+.steps{margin:4px 0 0;padding-left:22px;font-size:15px;line-height:1.5}
+.steps li{margin:8px 0}
+.shareico{display:inline-block;border:1.5px solid var(--line);border-radius:6px;padding:0 5px;color:var(--accent)}
+.links .ghost[hidden]{display:none}
+.panel .intro+.btn{margin-top:14px}

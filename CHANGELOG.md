@@ -1,5 +1,22 @@
 # Changelog
 
+## Phase 3: offline and installable
+
+- **PWA** via `vite-plugin-pwa` (Workbox, `generateSW`). Manifest: "French 1000", standalone, portrait, theme `#1d3557`, background `#f6f3ee`, icons at 192, 512 and 512 maskable, plus a 180px Apple touch icon.
+- **Icons:** a navy rounded square with "FR" and a red "1000". `scripts/make-icons.mjs` writes the SVGs and rasterises them with Playwright's WebKit, so no image library was added. The PNGs are committed.
+- **Precache everything:** HTML, JS, CSS, `words.json`, icons and the manifest. There is no runtime caching and no network fallback. The service worker takes control on the first visit (`clientsClaim`), so the app is offline-ready straight away. New versions install in the background and take over on the next launch.
+- `words.json` now ships as its own file and is loaded once at boot, instead of being bundled into the JS. That way the service worker precaches the word list itself. The content is unchanged.
+- **Install help** (Home → "Install app", also in Settings): on iPhone/iPad it shows the Share → Add to Home Screen steps. On Android/Chrome it uses the browser's install prompt. Elsewhere it gives a short hint. All install links are hidden when the app is already running from the Home Screen.
+- **Settings & backup** (new screen, from Home): "Export progress" downloads `french-1000-progress-YYYY-MM-DD.json`. On phones it opens the share sheet instead, so you can "Save to Files". "Import progress" checks the file first, rejecting anything that isn't a French 1000 backup, is from a newer version, or has malformed or unknown entries. It then shows what the backup holds next to what's on the device, and asks before replacing anything.
+- `navigator.storage.persist()` is requested on launch, so the browser is less likely to clear progress when storage runs low.
+- **Migration:** if there's no saved progress yet but the prototype's localStorage `fr1000.v1` exists, it is imported once. The prototype's 0-based word index becomes the `words.json` id (index + 1; checked against all 1,000 words), and topic names become topic ids. The old key is only read, never changed.
+- Tests: 63 unit tests (backup round trip and every rejection case, migration). 31 Playwright tests, including:
+  - Acceptance check 1: load once, shut the server down, reload, finish a 10-card session. Every response must come from the service worker, with no failures. I confirmed the test fails when service workers are blocked. Playwright's `setOffline()` isn't used, because in WebKit it also blocks the service worker's cache reads, which a real phone doesn't do.
+  - Acceptance check 4: Export, Reset everything, Import. The stored state is compared byte for byte before and after.
+  - Acceptance check 5: Lighthouse 12+ no longer has a PWA category, so the test asks Google Chrome directly (`Page.getInstallabilityErrors`, the check Lighthouse's installable audit used). It reports no errors. A separate test confirms `words.json` and every built file are in the precache.
+  - Migration, install help (iOS, Android prompt, hidden when standalone), and import errors.
+- Added `vite-plugin-pwa` (dev only), which the brief names. `npm audit` reports 4 moderate advisories in `glob`/`minimatch`, pulled in by `workbox-build`. They only run at build time on this Mac and are not shipped in the app. The only "fix" npm offers is downgrading the plugin to 1.1.0, so I left it.
+
 ## Phase 2: "I already know this"
 
 - New per-word **Known** state, stored separately from study progress (`state.k`). Known words are left out of every session, in both Smart and Shuffle mode. If every word in the chosen topics is Known, Start says so instead of opening an empty session.
