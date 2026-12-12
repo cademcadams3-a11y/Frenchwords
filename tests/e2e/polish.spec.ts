@@ -62,6 +62,7 @@ test('Auto-play speaks the French word when it appears, only when turned on', as
   await page.locator('#segAuto button[data-v="on"]').click();
   await page.locator('#btnSetBack').click();
   await page.reload(); // remembered
+  await expect(page.locator('#sNew')).toHaveText('1000'); // app loaded and wired up
   await page.locator('#segDir button[data-v="fr"]').click();
   await page.locator('#btnStart').click();
   const front = (await page.locator('#fWord').textContent())!;

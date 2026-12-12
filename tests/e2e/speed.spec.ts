@@ -130,12 +130,14 @@ test('backgrounding the app pauses the round, and paused time never counts', asy
   await startRound(page, 'clock');
   await waitForCard(page);
   await page.clock.runFor(5_000);
-  const before = Number(await page.locator('#spTime').textContent());
+  expect(Number(await page.locator('#spTime').textContent())).toBeLessThanOrEqual(55);
   await page.evaluate(() => {
     Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });
     document.dispatchEvent(new Event('visibilitychange'));
   });
   await expect(page.locator('#spPauseDlg')).toBeVisible();
+  // Read the time once paused (the fake clock also moves with real time, so not before)
+  const before = Number(await page.locator('#spTime').textContent());
   await page.clock.runFor(30_000);
   expect(Number(await page.locator('#spTime').textContent())).toBe(before);
   await page.evaluate(() => {
