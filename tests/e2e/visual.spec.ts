@@ -172,3 +172,30 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await ctx.close();
   });
 }
+
+/** Speed Round screens for review (SPEED_ROUND.md test 5): setup, in-game, results. */
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`speed round screens (${colorScheme})`, async ({ browser, baseURL }) => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme, deviceScaleFactor: 2 });
+    const page = await ctx.newPage();
+    await page.addInitScript(SEED_RANDOM);
+    await page.clock.install();
+    await page.goto(baseURL + '/');
+    mkdirSync(OUT, { recursive: true });
+    const shot = (name: string) => page.screenshot({ path: `${OUT}/speed-${colorScheme}-${name}.png` });
+    await shot('home');
+    await page.locator('#btnSpeed').click();
+    await shot('setup');
+    await page.locator('#btnSpStart').click();
+    await page.clock.runFor(3200);
+    await shot('game');
+    await page.locator('#spOpts button').first().click();
+    await page.clock.runFor(80);
+    await shot('feedback');
+    await page.clock.fastForward(70_000);
+    await page.clock.runFor(100);
+    await expect(page.locator('#spResults')).toBeVisible();
+    await shot('results');
+    await ctx.close();
+  });
+}

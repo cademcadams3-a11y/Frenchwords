@@ -1,5 +1,32 @@
 # Changelog
 
+## Phase 5: Speed Round
+
+Built from the owner's `SPEED_ROUND.md`, which is now in the project root next to the updated `CLAUDE.md`.
+
+- **Home:** a "⚡ Speed Round" card between the stats and the session options. It shows the best score for the chosen mode ("Best: 2,450 (Beat the Clock)" or "Not played yet"). Under it, "N missed words ready to practise" opens setup with the Missed pool chosen.
+- **Setup:** Mode (Beat the Clock / Sudden Death), Direction, Word pool (Learning + Mastered / Everything not Known / Missed words), the same topic chips as Home with the selection shared, Start, and sound and vibration toggles. All choices are remembered. Known words are always left out. A note shows how many words are in the pool, and when a pool has fewer than 20 it falls back to "Everything not Known".
+- **Game:** 4-choice cards, with keys 1–4 also answering. Scoring, the multiplier, the speed bonus, the clock rules (+1s, −3s, 90s cap) and Sudden Death (3 lives, 6.0s per card shrinking 0.1s per correct answer to 2.5s) follow the spec exactly. The timer bar turns from teal to amber to red and pulses near the end. A right answer flashes green with ✓ and the points float up. A wrong answer flashes red with ✗, highlights the right one for 700ms, and costs time or a life. The game pauses on ✕ or when the app goes to the background, and paused time never counts.
+- **Questions** (`src/speed/questions.ts`): distractors come from the same topic and form first, then the same topic, then the same form, then anywhere. No distractor shares a translation with the answer or with another distractor, including whole-word overlaps like "to leave" and "to leave early". For English → French, distractors match the article type (le / la / l' / verb / adjective). Options are never truncated. A unit test checks all 1,000 words in both directions.
+- **Results:** final score, "🏆 New best!" per mode + direction, then Correct / Accuracy / Best streak / Average time. The Missed list shows each word, its translation and what you chose, or "Time ran out", and tapping a row plays the word. Buttons: Play again, Study missed words (a normal study session of those words), Speed Round setup, Home.
+- **Study progress:** a wrong answer adds the word to the Missed pool, and a Mastered word drops to box 2, due now. A right answer changes nothing in the schedule. A word leaves the Missed pool when answered right in a later round or rated Easy in study.
+- **Sound** is synthesised with Web Audio, with no audio files, and is on by default. The audio only starts after you tap Start. **Vibration** uses `navigator.vibrate`, which iPhones don't support, so there it does nothing. If auto-play is on in Settings, the French word is spoken after a right answer.
+- **Data:** best scores, the Missed pool, the last 50 rounds and the setup choices are stored in IndexedDB. They are included in Export/Import and checked on import. "Reset everything" clears scores, history and Missed words but keeps the setup choices; "Reset study progress" leaves Speed Round alone.
+- **Engine** (`src/speed/engine.ts`): a state machine (idle → countdown → question ⇄ reveal → finished, plus paused) with an injectable clock, timed with `performance.now()`.
+- **Decisions where the spec was open:**
+  - **Multiplier:** the multiplier shown is the one the next right answer earns, so ×2 starts on the 4th right answer in a row.
+  - **Feedback time:** the clock and the card timer stop during the 700ms reveal and the short ✓ flash, so a wrong answer costs exactly 3s.
+  - **Distractors** may be any word you don't know yet, not only words from the round's pool, so small pools still get same-topic options.
+  - **Sudden Death bar:** it pulses once it turns red, under 25% of the card's time.
+  - **Missed words:** a word you got wrong is only cleared by a right answer in a *later* round, not later in the same round.
+- **Tests:** 117 unit tests (questions, scoring, engine, Speed Round data). 51 Playwright tests, including:
+  - a full Beat the Clock round offline, with the best score shown on Home after a reload;
+  - the wrong-answer highlight and the Missed list;
+  - pausing when the app goes to the background;
+  - Export → Reset everything → Import restoring best scores and the Missed pool;
+  - Study missed words, keys 1–4, and Known words never appearing;
+  - screenshots of every Speed Round screen in light and dark mode.
+
 ## Phase 4: polish
 
 - **Settings → Study**, using the same segmented controls as Home:
