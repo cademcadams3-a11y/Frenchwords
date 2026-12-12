@@ -67,12 +67,15 @@
   <div id="cardArea">
     <div class="scene"><div class="card" id="card" role="button" tabindex="0" aria-live="polite">
       <div class="face front"><div class="tag" id="fTag"></div><div class="lvl" id="fLvl"></div>
-        <div class="word" id="fWord"></div><div class="hint">Tap to reveal</div></div>
+        <div class="word" id="fWord"></div>
+        <button class="say mic" id="btnMic" hidden aria-keyshortcuts="V"><span aria-hidden="true">🎤</span> <span id="micTxt">Say it in French</span></button>
+        <div class="hint">Tap to reveal</div></div>
       <div class="face back"><div class="tag" id="bTag"></div>
         <div class="word" id="bWord"></div><div class="sub" id="bSub"></div>
         <button class="say" id="btnSay" aria-label="Listen"><span aria-hidden="true">🔊</span> Listen</button></div>
     </div></div>
     <div class="legend"><b class="m">blue</b> = masculine · <b class="f">pink</b> = feminine</div>
+    <p class="voicemsg" id="voiceMsg" role="status" aria-live="polite"></p>
     <div class="answers" id="answers">
       <button class="a1" data-r="1">Again<small>didn't know</small></button>
       <button class="a2" data-r="2">Hard<small>got it, slowly</small></button>
@@ -213,6 +216,11 @@
     <div class="seg" id="segTheme" role="group" aria-labelledby="lblTheme">
       <button data-v="system">System</button><button data-v="light">Light</button><button data-v="dark">Dark</button>
     </div></div>
+  <div class="row"><label id="lblVoice">Answer by voice <span class="proto">prototype</span></label>
+    <div class="seg" id="segVoice" role="group" aria-labelledby="lblVoice">
+      <button data-v="off">Off</button><button data-v="on">On</button>
+    </div>
+    <p class="hint2" id="voiceHint" role="status" aria-live="polite"></p></div>
   <h2>Backup</h2>
   <div class="panel">
     <p class="intro" style="margin-top:0">Your progress is saved only on this device. Export a backup now and then, so you can restore it on a new phone or after clearing your browser.</p>

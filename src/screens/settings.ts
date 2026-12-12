@@ -9,6 +9,23 @@ import { isInstalled } from '../install';
 import { setSeg } from './home';
 import { openInstall } from './install';
 import { applySpeedPrefs } from './speed';
+import { MODEL_MB, loadVoice, onVoiceStatus, voiceStatus, voiceSupported } from '../voice/listen';
+
+function voiceHint(): string {
+  if (!voiceSupported()) return "This browser can't use the microphone here.";
+  if (!state.s.voice)
+    return `On English → French cards, tap 🎤 and say the French word. Needs a one-time ${MODEL_MB} MB download, then works offline. Your voice stays on this phone.`;
+  switch (voiceStatus()) {
+    case 'loading':
+      return `Getting the French speech pack ready (${MODEL_MB} MB the first time). Keep the app open…`;
+    case 'ready':
+      return 'Ready. Works offline. Tap 🎤 on English → French cards.';
+    case 'error':
+      return "Couldn't download the French speech pack. Check your connection, then turn this off and on again.";
+    default:
+      return 'On English → French cards, tap 🎤 and say the French word.';
+  }
+}
 
 /** Apply the saved settings to the app (speech, theme). Called at boot and after changes. */
 export function applySettings(): void {
@@ -84,6 +101,10 @@ export function renderSettings(): void {
   setSeg('segLimit', state.s.newLimit);
   setSeg('segTheme', state.s.theme);
   $('limitHint').textContent = limitHint();
+  setSeg('segVoice', state.s.voice ? 'on' : 'off');
+  // Voice on (also after an import) but not loaded yet: get the speech pack ready.
+  if (state.s.voice && voiceSupported() && voiceStatus() === 'off') loadVoice().catch(() => {});
+  $('voiceHint').textContent = voiceHint();
   $('setInstallRow').style.display = isInstalled() ? 'none' : '';
 }
 
@@ -102,6 +123,11 @@ export function initSettings(): void {
   onSeg('segAuto', (v) => (state.s.autoplay = v === 'on'));
   onSeg('segLimit', (v) => (state.s.newLimit = v as NewLimit));
   onSeg('segTheme', (v) => (state.s.theme = v as Theme));
+  onSeg('segVoice', (v) => {
+    state.s.voice = v === 'on';
+    if (state.s.voice && voiceSupported()) loadVoice().catch(() => {});
+  });
+  onVoiceStatus(() => ($('voiceHint').textContent = voiceHint()));
   $('btnSetBack').onclick = () => go('home');
   $('btnSetInstall').onclick = () => openInstall('settings');
   $('btnExport').onclick = () => void exportProgress();

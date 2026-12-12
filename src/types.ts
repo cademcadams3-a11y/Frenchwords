@@ -42,6 +42,8 @@ export interface Settings {
   autoplay: boolean;
   newLimit: NewLimit;
   theme: Theme;
+  /** Voice-answer prototype: say the French word on English → French cards. */
+  voice: boolean;
 }
 
 /** New words started today (first rating of a box-0 card), for the daily limit. */

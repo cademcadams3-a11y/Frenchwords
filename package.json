@@ -14,7 +14,8 @@
     "deploy": "sh scripts/deploy.sh"
   },
   "dependencies": {
-    "idb-keyval": "^6.3.0"
+    "idb-keyval": "^6.3.0",
+    "vosk-browser": "^0.0.8"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2",

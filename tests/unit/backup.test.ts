@@ -7,7 +7,7 @@ const sample = (): AppState => ({
   p: { 1: { b: 3, d: 1_700_000_000_000 }, 42: { b: 1, d: 1_700_000_000_001 } },
   k: [5, 7],
   o: { ...defaultOptions(), dir: 'mix', size: '50', cats: ['essentials-phrases'] },
-  s: { autoplay: true, newLimit: '30', theme: 'dark' },
+  s: { autoplay: true, newLimit: '30', theme: 'dark', voice: false },
   n: { day: '2026-12-01', count: 7 },
   sp: {
     best: { 'clock:fr': { score: 2450, date: 1_765_000_000_000 }, 'death:mix': { score: 900, date: 1_765_000_000_001 } },

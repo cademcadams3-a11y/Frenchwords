@@ -123,7 +123,7 @@ export function bestForMode(mode: SpeedMode): number | null {
 }
 
 export function defaultSettings(): Settings {
-  return { autoplay: false, newLimit: '20', theme: 'system' };
+  return { autoplay: false, newLimit: '20', theme: 'system', voice: false };
 }
 
 /** Local calendar date as YYYY-MM-DD (the daily limit resets at local midnight). */
@@ -139,6 +139,7 @@ export function sanitizeSettings(raw: unknown): Settings {
   if (typeof r.autoplay === 'boolean') s.autoplay = r.autoplay;
   if (NEW_LIMITS.includes(r.newLimit as NewLimit)) s.newLimit = r.newLimit as NewLimit;
   if (THEMES.includes(r.theme as Theme)) s.theme = r.theme as Theme;
+  if (typeof r.voice === 'boolean') s.voice = r.voice;
   return s;
 }
 

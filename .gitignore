@@ -6,3 +6,6 @@ dev-dist/
 test-results/
 playwright-report/
 screenshots/
+
+# Voice prototype model (fetched by scripts/fetch-voice-model.sh)
+public/voice/

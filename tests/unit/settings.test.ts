@@ -12,11 +12,12 @@ import {
 
 describe('settings', () => {
   it('defaults: auto-play off, 20 new words a day, follow the system theme', () => {
-    expect(defaultSettings()).toEqual({ autoplay: false, newLimit: '20', theme: 'system' });
+    expect(defaultSettings()).toEqual({ autoplay: false, newLimit: '20', theme: 'system', voice: false });
   });
 
   it('keeps valid values and drops anything odd', () => {
-    expect(sanitizeSettings({ autoplay: true, newLimit: 'none', theme: 'dark' })).toEqual({ autoplay: true, newLimit: 'none', theme: 'dark' });
+    expect(sanitizeSettings({ autoplay: true, newLimit: 'none', theme: 'dark', voice: true })).toEqual({ autoplay: true, newLimit: 'none', theme: 'dark', voice: true });
+    expect(sanitizeSettings({ autoplay: true, newLimit: 'none', theme: 'dark' }).voice).toBe(false);
     expect(sanitizeSettings({ autoplay: 'yes', newLimit: '15', theme: 'blue' })).toEqual(defaultSettings());
     expect(sanitizeSettings(null)).toEqual(defaultSettings());
   });

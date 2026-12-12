@@ -1,5 +1,18 @@
 # Changelog
 
+## Prototype: answer by voice (branch `proto-voice-answer`, not released)
+
+A trial of answering English → French cards by speaking, fully offline, for the owner to judge on a phone. It isn't merged into `main` or published.
+
+- **How it works:** turn on Settings → "Answer by voice". On English → French cards a 🎤 "Say it in French" pill appears under the word (the key **V** works too). Say the French word. If it matches, the card flips with "✓ You said …" and after a moment counts as **Easy** and moves on. If it doesn't match, it shows what it heard and the card stays, so you can try again or tap to reveal as usual. French → English cards are unchanged.
+- **Matching** (`src/voice/match.ts`, unit-tested): the article is optional, and accents and case are ignored. Any listed alternative counts (désolé / désolée, le / la collègue, "il faut" for falloir, "ne pas" for ne ... pas). The whole thing you say must be the answer, so another word or a lone "la" never counts.
+- **Engine** (`src/voice/listen.ts`): Vosk speech recognition running inside the app (new library **vosk-browser 0.0.8**, Apache-2.0, ~6 MB including its WebAssembly). It uses the small French model `vosk-model-small-fr-0.22` (Apache-2.0, 40 MB). The recogniser may only choose among the app's 1,000 words and their forms, which keeps it accurate. All 1,000 answers are in the model's vocabulary.
+- **Offline and private:** the engine is precached with the app, so the service worker cache limit was raised to 8 MB. The model is downloaded once from the app's own site when voice is turned on, then kept in IndexedDB, and recognition works with no connection after that. Audio never leaves the device, and no third-party servers are involved.
+- **The model file is not in git:** run `sh scripts/fetch-voice-model.sh` before building. It downloads the model from alphacephei.com, checks its SHA-256 and repacks it into `public/voice/`, which is gitignored.
+- **Tests:** unit tests for the matcher. Two Chrome tests with real recognition: macOS's French voice says the word into a WAV file that Chrome uses as its microphone. One checks that saying "la chaise" for *chair* works with the server switched off; the other checks that saying "la table" is rejected. An informal check with the same synthetic voice recognised 24 of 25 random words (it heard *dans* as *dent*), about 1–2 s per answer.
+- **Not checked yet:** a real voice, an iPhone, or a noisy room. Safari on iPhone needs HTTPS for the microphone, so trying it on a phone means publishing the branch somewhere.
+- Also fixed a timing fault in the touch-target test: it now waits for the card flip to finish.
+
 ## Phase 5: Speed Round
 
 Built from the owner's `SPEED_ROUND.md`, which is now in the project root next to the updated `CLAUDE.md`.

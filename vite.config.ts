@@ -8,6 +8,8 @@ export default defineConfig({
     target: 'es2020',
     // Keep words.json and everything else as local files: no CDNs, no external assets.
     assetsInlineLimit: 0,
+    // The voice prototype's speech engine is one ~6 MB file (code + WebAssembly), loaded on demand.
+    chunkSizeWarningLimit: 6500,
   },
   plugins: [
     VitePWA({
@@ -35,6 +37,10 @@ export default defineConfig({
         // after install the app makes no network requests at all.
         globPatterns: ['**/*.{html,js,css,json,png,svg,webmanifest}'],
         navigateFallback: 'index.html',
+        // Voice prototype: precache the speech engine too (~6 MB) so voice answers work offline.
+        // The French model itself (voice/*.tar.gz) is not precached: the engine downloads it once
+        // when voice answers are turned on and keeps it in IndexedDB.
+        maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         cleanupOutdatedCaches: true,
         // Take control on the first visit, so the app is offline-ready without a second load.
         clientsClaim: true,

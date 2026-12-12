@@ -4,6 +4,8 @@ import { speak } from '../speech';
 import { clearSpeedMiss, countNewWord, knownSet, newLeftToday, save, setKnown, state } from '../store';
 import type { Rating, Word } from '../types';
 import { $, currentScreen, go, refresh, showUndoToast } from '../ui';
+import { listen, loadVoice, onVoiceStatus, stopListening, voiceStatus, voiceSupported } from '../voice/listen';
+import { grammarFor, matches } from '../voice/match';
 
 let queue: Word[] = [];
 let total = 0;
@@ -71,6 +73,9 @@ function next(): void {
   }
   cur = w;
   flipped = false;
+  stopListening();
+  listening = false;
+  voiceMsg('');
   const card = $('card');
   card.style.transition = 'none';
   card.classList.remove('flip');
@@ -101,7 +106,9 @@ function next(): void {
     bw.textContent = w.fr;
     if (w.gender) bw.classList.add(w.gender);
     $('bSub').textContent = w.en;
+    if (voiceOn() && voiceStatus() === 'off') loadVoice().catch(() => {});
   }
+  renderMic();
 }
 
 function flip(): void {
@@ -109,7 +116,86 @@ function flip(): void {
   flipped = true;
   $('card').classList.add('flip');
   $('answers').classList.add('show');
+  stopListening();
+  renderMic();
   if (curDir === 'en') speak(cur.fr, true);
+}
+
+/* ---------- Voice-answer prototype ---------- */
+
+let grammar: string[] | null = null;
+let listening = false;
+
+function voiceOn(): boolean {
+  return state.s.voice && voiceSupported();
+}
+
+function renderMic(): void {
+  const b = $<HTMLButtonElement>('btnMic');
+  const show = voiceOn() && curDir === 'en' && !flipped && !!cur;
+  b.hidden = !show;
+  if (!show) return;
+  const st = voiceStatus();
+  b.disabled = st === 'loading';
+  b.classList.toggle('on', listening);
+  $('micTxt').textContent = listening
+    ? 'Listening…'
+    : st === 'loading'
+      ? 'Loading voice…'
+      : st === 'error'
+        ? 'Voice not loaded. Tap to retry'
+        : 'Say it in French';
+}
+
+function voiceMsg(text: string, kind: '' | 'ok' | 'bad' = ''): void {
+  const el = $('voiceMsg');
+  el.textContent = text;
+  el.className = 'voicemsg' + (kind ? ' ' + kind : '');
+}
+
+/** Listen for the French word. Right: flip, then count it as Easy and move on. */
+async function sayAnswer(): Promise<void> {
+  const w = cur;
+  if (!w || listening || flipped || curDir !== 'en' || !voiceOn()) return;
+  grammar ??= grammarFor(WORDS);
+  listening = true;
+  voiceMsg('');
+  renderMic();
+  let heard = '';
+  try {
+    heard = await listen({
+      grammar,
+      maxMs: 5000,
+      onPartial: (t) => cur === w && voiceMsg(`“${t}”`),
+      acceptPartial: (t) => matches(t, w),
+    });
+  } catch (e) {
+    listening = false;
+    renderMic();
+    const name = (e as DOMException)?.name;
+    voiceMsg(
+      name === 'NotAllowedError'
+        ? 'The microphone is blocked. Allow it for this app to answer by voice.'
+        : voiceStatus() === 'error'
+          ? "Couldn't load the French speech pack. Connect to the internet once to download it."
+          : "Couldn't start the microphone.",
+      'bad',
+    );
+    return;
+  }
+  listening = false;
+  if (cur !== w || flipped) return; // moved on meanwhile
+  if (matches(heard, w)) {
+    voiceMsg(`✓ You said “${heard}”`, 'ok');
+    flip();
+    const sid = sessionId;
+    setTimeout(() => {
+      if (cur === w && flipped && sid === sessionId && isStudying()) answer(3);
+    }, 1200);
+  } else {
+    voiceMsg(heard ? `Heard “${heard}”. Try again, or tap the card to see the answer.` : "Didn't catch that. Tap 🎤 and try again.", heard ? 'bad' : '');
+    renderMic();
+  }
 }
 
 function answer(r: Rating): void {
@@ -164,6 +250,8 @@ function undoKnown(w: Word, sid: number): void {
 
 function finish(): void {
   cur = null;
+  stopListening();
+  renderMic();
   $('progBar').style.width = '100%';
   $('cardArea').style.display = 'none';
   $('doneBox').style.display = 'block';
@@ -184,7 +272,15 @@ export function initStudy(): void {
   $('btnKnow').onclick = markKnown;
   $('btnStart').onclick = startSession;
   $('btnAgain').onclick = startSession;
-  $('btnQuit').onclick = $('btnHome').onclick = () => go('home');
+  $('btnQuit').onclick = $('btnHome').onclick = () => {
+    stopListening();
+    go('home');
+  };
+  $('btnMic').onclick = (e) => {
+    e.stopPropagation(); // don't flip the card
+    void sayAnswer();
+  };
+  onVoiceStatus(renderMic);
   $('btnSay').onclick = (e) => {
     e.stopPropagation();
     if (cur) speak(cur.fr);
@@ -197,5 +293,6 @@ export function initStudy(): void {
     }
     if (e.key === '1' || e.key === '2' || e.key === '3') answer(+e.key as Rating);
     if (e.key === 'k' || e.key === 'K') markKnown();
+    if (e.key === 'v' || e.key === 'V') void sayAnswer();
   });
 }

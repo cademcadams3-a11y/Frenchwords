@@ -224,6 +224,7 @@ test('touch targets are at least 44×44px', async ({ page }) => {
   await page.locator('#btnStart').click();
   await checkTargets(page, 'study front');
   await page.locator('#card').click();
+  await page.waitForFunction(() => document.getAnimations().length === 0); // let the flip finish
   await checkTargets(page, 'study back');
   await page.locator('#btnQuit').click();
   await page.locator('#btnList').click();
