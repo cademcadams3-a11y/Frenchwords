@@ -8,6 +8,7 @@ import { $, go } from '../ui';
 import { isInstalled } from '../install';
 import { setSeg } from './home';
 import { openInstall } from './install';
+import { applySpeedPrefs } from './speed';
 
 /** Apply the saved settings to the app (speech, theme). Called at boot and after changes. */
 export function applySettings(): void {
@@ -127,6 +128,7 @@ export function initSettings(): void {
     pending = null;
     await restoreBackup(s);
     applySettings();
+    applySpeedPrefs();
     renderSettings();
     say('Progress restored: ' + describe(state) + '.');
   };

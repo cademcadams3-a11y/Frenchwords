@@ -1,7 +1,7 @@
 import { WORDS } from '../data';
-import { buildSession, canRequeue, levelLabel, progressOf, rate, requeueAgain } from '../srs';
+import { buildSession, canRequeue, levelLabel, progressOf, rate, requeueAgain, shuffle } from '../srs';
 import { speak } from '../speech';
-import { countNewWord, knownSet, newLeftToday, save, setKnown, state } from '../store';
+import { clearSpeedMiss, countNewWord, knownSet, newLeftToday, save, setKnown, state } from '../store';
 import type { Rating, Word } from '../types';
 import { $, currentScreen, go, refresh, showUndoToast } from '../ui';
 
@@ -37,6 +37,18 @@ export function startSession(): void {
     );
     return;
   }
+  begin();
+}
+
+/** A normal study session made of just these words (Speed Round's "Study missed words"). Known words are left out. */
+export function startCustomSession(words: readonly Word[]): void {
+  const known = knownSet();
+  queue = shuffle(words.filter((w) => !known.has(w.id)));
+  if (!queue.length) return;
+  begin();
+}
+
+function begin(): void {
   total = queue.length;
   doneCount = 0;
   stats = { 1: 0, 2: 0, 3: 0 };
@@ -107,6 +119,7 @@ function answer(r: Rating): void {
   const before = progressOf(state.p, cur.id);
   if (before.b === 0) countNewWord(now); // first time this word is studied: counts toward today's limit
   state.p[cur.id] = rate(before, r, now);
+  if (r === 3) clearSpeedMiss(cur.id); // rated Easy: it leaves Speed Round's Missed pool
   const times = requeues.get(cur.id) ?? 0;
   if (r === 1 && canRequeue(times)) {
     requeues.set(cur.id, times + 1);

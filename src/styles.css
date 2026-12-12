@@ -158,3 +158,46 @@ button::after{content:"";position:absolute;top:min(0px,calc(50% - 22px));bottom:
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:0s !important;transition-delay:0s !important;animation:none !important;scroll-behavior:auto !important}
 }
+
+/* ---------- Phase 5: Speed Round ---------- */
+#speed{display:none}
+.speedcard{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.speedcard .sc-title{font-size:17px;font-weight:700}
+.speedcard .sc-title span{color:var(--warn)}
+.speedcard .sc-best{font-size:13px;color:var(--muted);text-align:right}
+#btnSpeedMissed{margin-top:4px;color:var(--accent)}
+#speed h1 span{color:var(--warn)}
+.sptop .spscore{flex:1;font-size:28px;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.sptop .spmult{min-width:0;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:700;font-size:14px;color:var(--accent);text-align:center}
+.sptop .spmult.hot{border-color:var(--warn);color:var(--warn)}
+.sptop .spmult.pop{animation:sp-pop .35s ease-out}
+.sptop .spside{min-width:64px;font-size:13px;font-weight:700;color:var(--muted);text-align:right;white-space:nowrap}
+.spside.plus{color:var(--good)} .spside.minus{color:var(--accent2)}
+@keyframes sp-pop{50%{transform:scale(1.35)}}
+.tbar{display:flex;align-items:center;gap:10px;margin:-4px 0 14px}
+.tbar .track{flex:1;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:var(--good);border-radius:6px}
+.tbar i.amber{background:var(--warn)} .tbar i.red{background:var(--accent2)}
+.tbar i.pulse{animation:sp-pulse 1s ease-in-out infinite}
+@keyframes sp-pulse{50%{opacity:.45}}
+.tbar span{min-width:44px;font-size:14px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.qcard{position:relative;height:min(30vh,220px);margin-bottom:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;
+  box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+.qcard .tag{position:absolute;top:14px;left:16px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.qcard .count{font-size:64px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.spfloat{position:absolute;right:18px;bottom:14px;font-weight:800;font-size:18px;color:var(--good);opacity:0;pointer-events:none}
+.spfloat.go{animation:sp-float .9s ease-out}
+@keyframes sp-float{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-36px)}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.opts.wait{visibility:hidden}
+.opts button{min-height:64px;border-radius:14px;padding:10px 8px;background:var(--card);border:1.5px solid var(--line);color:var(--ink);
+  font-size:16px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.opts button.m{color:var(--m)} .opts button.f{color:var(--f)}
+.opts button.ok{background:var(--good);border-color:var(--good);color:#fff}
+.opts button.bad{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.opts button .mark{font-weight:800;margin-right:4px}
+.spfinal{font-size:48px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.spnewbest{color:var(--warn);font-weight:700;margin-top:4px}
+.item.miss{cursor:pointer}
+.item.miss .given{display:block;font-size:12px;color:var(--accent2)}
+[hidden]{display:none !important}

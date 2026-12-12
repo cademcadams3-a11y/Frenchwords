@@ -31,6 +31,9 @@
     <p style="margin:14px 0 0;font-size:14px;color:var(--muted);text-align:center" id="dueLine"></p>
   </div>
 
+  <button class="panel speedcard" id="btnSpeed"><span class="sc-title"><span aria-hidden="true">⚡</span> Speed Round</span><span class="sc-best" id="speedBest">Not played yet</span></button>
+  <button class="textbtn" id="btnSpeedMissed" hidden></button>
+
   <h2>Session</h2>
   <div class="row"><label>Direction</label>
     <div class="seg" id="segDir" role="group" aria-label="Direction">
@@ -128,6 +131,71 @@
   </div>
 </section>
 
+<!-- SPEED ROUND -->
+<section id="speed">
+  <div id="spSetup">
+    <header><h1><span aria-hidden="true">⚡</span> Speed Round</h1><button class="ghost" id="btnSpBack">Back</button></header>
+    <div class="row"><label id="lblSpMode">Mode</label>
+      <div class="seg" id="segSpMode" role="group" aria-labelledby="lblSpMode">
+        <button data-v="clock">Beat the Clock</button><button data-v="death">Sudden Death</button>
+      </div>
+      <p class="hint2" id="spModeHint"></p></div>
+    <div class="row"><label id="lblSpDir">Direction</label>
+      <div class="seg" id="segSpDir" role="group" aria-labelledby="lblSpDir">
+        <button data-v="fr">French → English</button><button data-v="en">English → French</button><button data-v="mix">Mixed</button>
+      </div></div>
+    <div class="row"><label id="lblSpPool">Word pool</label>
+      <div class="seg" id="segSpPool" role="group" aria-labelledby="lblSpPool">
+        <button data-v="learning">Learning + Mastered</button><button data-v="all">Everything not Known</button><button data-v="missed">Missed words</button>
+      </div>
+      <p class="hint2" id="spPoolNote"></p></div>
+    <h2>Topics <button class="ghost" id="btnSpAll" style="float:right;padding:4px 10px;font-size:12px;text-transform:none;letter-spacing:0">Select all</button></h2>
+    <div class="cats" id="spCats"></div>
+    <div style="margin-top:22px"><button class="btn" id="btnSpStart">Start</button></div>
+    <div class="links"><button class="ghost" id="btnSpSound"></button><button class="ghost" id="btnSpHaptics"></button></div>
+    <p class="note" id="spBestLine"></p>
+  </div>
+
+  <div id="spGame" style="display:none">
+    <div class="topbar sptop">
+      <button class="ghost" id="btnSpPause" style="padding:6px 12px" aria-label="Pause">✕</button>
+      <b class="spscore" id="spScore" aria-label="Score">0</b>
+      <span class="spmult" id="spMult" aria-label="Multiplier">×1</span>
+      <span class="spside" id="spSide"></span>
+    </div>
+    <div class="tbar" aria-hidden="true"><div class="track"><i id="spBar"></i></div><span id="spTime"></span></div>
+    <div class="qcard" id="spCard" aria-live="polite">
+      <div class="tag" id="spTag"></div>
+      <div class="word" id="spWord"></div>
+      <div class="spfloat" id="spFloat" aria-hidden="true"></div>
+    </div>
+    <div class="opts" id="spOpts">
+      <button data-i="0"></button><button data-i="1"></button><button data-i="2"></button><button data-i="3"></button>
+    </div>
+    <div class="legend"><b class="m">blue</b> = masculine · <b class="f">pink</b> = feminine</div>
+  </div>
+
+  <div id="spResults" style="display:none">
+    <div class="done panel">
+      <b aria-hidden="true">⚡</b>
+      <div class="spfinal" id="spFinal">0</div>
+      <div class="spnewbest" id="spNewBest" hidden>🏆 New best!</div>
+      <p id="spResMode" style="color:var(--muted);margin:2px 0 14px"></p>
+      <div class="stats four">
+        <div class="stat"><b id="spResCorrect">0</b><small>Correct</small></div>
+        <div class="stat"><b id="spResAcc">0%</b><small>Accuracy</small></div>
+        <div class="stat"><b id="spResStreak">0</b><small>Best streak</small></div>
+        <div class="stat"><b id="spResAvg">–</b><small>Avg time</small></div>
+      </div>
+    </div>
+    <h2 id="spMissedH">Missed words</h2>
+    <div id="spMissed"></div>
+    <div style="margin-top:22px"><button class="btn" id="btnSpAgain">Play again</button></div>
+    <button class="ghost" id="btnSpStudy" style="margin-top:10px;width:100%">Study missed words</button>
+    <div class="links"><button class="ghost" id="btnSpSetup">Speed Round setup</button><button class="ghost" id="btnSpHome">Home</button></div>
+  </div>
+</section>
+
 <!-- SETTINGS -->
 <section id="settings">
   <header><h1>Settings</h1><button class="ghost" id="btnSetBack">Back</button></header>
@@ -200,6 +268,12 @@
   <button class="btn danger" id="btnImportOk">Replace my progress</button>
   <small>What's on this device now will be lost.</small>
   <button class="ghost" id="btnImportCancel" autofocus>Cancel</button>
+</dialog>
+<dialog class="panel dlg" id="spPauseDlg">
+  <h3 style="margin:0 0 6px">Paused</h3>
+  <p style="margin:0;color:var(--muted);font-size:14px">The clock is stopped.</p>
+  <button class="btn" id="btnSpResume" autofocus>Resume</button>
+  <button class="ghost" id="btnSpQuit">Quit round</button>
 </dialog>
 <script type="module" src="./src/main.ts"></script>
 </body>

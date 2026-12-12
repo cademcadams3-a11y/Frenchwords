@@ -6,6 +6,7 @@ import { initInstallScreen, renderInstall } from './screens/install';
 import { initList, renderList } from './screens/list';
 import { applySettings, initSettings, renderSettings } from './screens/settings';
 import { initSort, renderSort } from './screens/sort';
+import { initSpeed, renderSpeed } from './screens/speed';
 import { initStudy } from './screens/study';
 import { initSpeech } from './speech';
 import { loadState, onStorageWarning, requestPersistence } from './store';
@@ -23,6 +24,7 @@ async function boot(): Promise<void> {
   initList();
   initSort();
   initSettings();
+  initSpeed();
   initInstallScreen();
   initToast();
   onShow('home', renderHome);
@@ -30,6 +32,7 @@ async function boot(): Promise<void> {
   onShow('sort', renderSort);
   onShow('settings', renderSettings);
   onShow('install', renderInstall);
+  onShow('speed', renderSpeed);
   onInstallChange(() => {
     if (currentScreen() === 'home') renderHome();
   });

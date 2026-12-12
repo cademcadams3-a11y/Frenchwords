@@ -5,6 +5,7 @@ import type { Options } from '../types';
 import { isInstalled } from '../install';
 import { $, esc, go } from '../ui';
 import { openInstall } from './install';
+import { renderSpeedCard } from './speed';
 
 const WARN_TEXT = '⚠️ This browser is blocking storage, so progress will reset when you close the page.';
 
@@ -40,6 +41,7 @@ export function renderHome(): void {
   $('bLearn').style.width = (c.learning / total) * 100 + '%';
   $('dueLine').textContent = dueLineText(c.due, c.newCount, total, newLeftToday(Date.now()));
   $('btnInstall').hidden = isInstalled();
+  renderSpeedCard();
 
   setSeg('segDir', state.o.dir);
   setSeg('segSize', state.o.size);

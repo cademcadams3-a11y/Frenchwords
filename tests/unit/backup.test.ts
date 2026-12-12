@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BackupError, defaultOptions, defaultSettings, makeBackup, migrateLegacy, parseBackup } from '../../src/store';
+import { BackupError, defaultOptions, defaultSettings, defaultSpeed, makeBackup, migrateLegacy, parseBackup } from '../../src/store';
 import { TOPICS } from '../../src/data';
 import type { AppState } from '../../src/types';
 
@@ -9,6 +9,12 @@ const sample = (): AppState => ({
   o: { ...defaultOptions(), dir: 'mix', size: '50', cats: ['essentials-phrases'] },
   s: { autoplay: true, newLimit: '30', theme: 'dark' },
   n: { day: '2026-12-01', count: 7 },
+  sp: {
+    best: { 'clock:fr': { score: 2450, date: 1_765_000_000_000 }, 'death:mix': { score: 900, date: 1_765_000_000_001 } },
+    missed: [3, 9],
+    history: [{ date: 1_765_000_000_000, mode: 'clock', dir: 'fr', score: 2450, correct: 18, total: 21 }],
+    prefs: { sound: false, haptics: true, mode: 'death', dir: 'mix', pool: 'missed' },
+  },
 });
 
 describe('backup', () => {
@@ -48,6 +54,14 @@ describe('backup', () => {
     const s = parseBackup(JSON.stringify({ app: 'french-1000', version: 1, p: {}, k: [] }));
     expect(s.s).toEqual(defaultSettings());
     expect(s.n).toEqual({ day: '', count: 0 });
+    expect(s.sp).toEqual(defaultSpeed());
+  });
+
+  it('rejects damaged Speed Round data', () => {
+    const base = { app: 'french-1000', version: 1, p: {}, k: [] };
+    expect(() => parseBackup(JSON.stringify({ ...base, sp: { missed: [99999] } }))).toThrow('damaged');
+    expect(() => parseBackup(JSON.stringify({ ...base, sp: { best: { 'clock:fr': { score: -5, date: 0 } } } }))).toThrow('damaged');
+    expect(() => parseBackup(JSON.stringify({ ...base, sp: 'nope' }))).toThrow('damaged');
   });
 });
 

@@ -51,6 +51,29 @@ export interface DailyNew {
   count: number;
 }
 
+export type SpeedMode = 'clock' | 'death';
+export type SpeedPool = 'learning' | 'all' | 'missed';
+export type SpeedBestKey = `${SpeedMode}:${Direction}`;
+
+export interface SpeedHistoryEntry {
+  date: number;
+  mode: SpeedMode;
+  dir: Direction;
+  score: number;
+  correct: number;
+  total: number;
+}
+
+/** Speed Round data (SPEED_ROUND.md). */
+export interface SpeedState {
+  best: Partial<Record<SpeedBestKey, { score: number; date: number }>>;
+  /** Word ids answered wrong in Speed Rounds, not yet answered right in a later round or rated Easy. */
+  missed: number[];
+  /** The last 50 rounds, oldest first. */
+  history: SpeedHistoryEntry[];
+  prefs: { sound: boolean; haptics: boolean; mode: SpeedMode; dir: Direction; pool: SpeedPool };
+}
+
 export interface AppState {
   p: ProgressMap;
   o: Options;
@@ -58,4 +81,5 @@ export interface AppState {
   k: number[];
   s: Settings;
   n: DailyNew;
+  sp: SpeedState;
 }
