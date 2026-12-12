@@ -164,8 +164,21 @@ describe('speedPool', () => {
       const r = speedPool({ words: W, pool, cats: allCats, known, progress, missed });
       expect(r.words.some((w) => known.has(w.id)), pool).toBe(false);
     }
-    // 40 missed − 25 known = 15 → below 20, so it falls back
-    expect(speedPool({ words: W, pool: 'missed', cats: allCats, known, progress, missed }).fellBack).toBe(true);
+    // 40 missed − 25 known = 15: Missed words still plays just those 15
+    const r = speedPool({ words: W, pool: 'missed', cats: allCats, known, progress, missed });
+    expect(r).toMatchObject({ pool: 'missed', fellBack: false });
+    expect(r.words.map((w) => w.id)).toEqual(W.slice(25, 40).map((w) => w.id));
+  });
+
+  it('Missed words plays even a handful of words, and only an empty Missed pool falls back', () => {
+    const one = speedPool({ words: W, pool: 'missed', cats: allCats, known: new Set(), progress: {}, missed: [W[7].id] });
+    expect(one).toMatchObject({ pool: 'missed', fellBack: false });
+    expect(one.words).toEqual([W[7]]);
+    const none = speedPool({ words: W, pool: 'missed', cats: allCats, known: new Set(), progress: {}, missed: [] });
+    expect(none).toMatchObject({ pool: 'all', fellBack: true });
+    // missed words outside the selected topics don't count
+    const elsewhere = speedPool({ words: W, pool: 'missed', cats: ['numbers'], known: new Set(), progress: {}, missed: [W[0].id] });
+    expect(elsewhere.fellBack).toBe(true);
   });
 
   it('respects the selected topics', () => {

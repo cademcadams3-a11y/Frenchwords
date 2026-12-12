@@ -180,7 +180,27 @@ test('Study missed words runs a normal session of them; Easy takes a word out of
   await expect(page.locator('#btnSpeedMissed')).toHaveText('2 missed words ready to practise');
   await page.locator('#btnSpeedMissed').click();
   await expect(page.locator('#segSpPool button.on')).toHaveText('Missed words');
-  await expect(page.locator('#spPoolNote')).toContainText('Fewer than 20 words');
+  await expect(page.locator('#spPoolNote')).toHaveText('2 missed words. They repeat until the round ends.');
+
+  // The round asks only those 2 words, over and over
+  await page.locator('#segSpMode button[data-v="clock"]').click();
+  await page.locator('#btnSpStart').click();
+  const asked = new Set<string>();
+  for (let i = 0; i < 6; i++) {
+    await answerRight(page);
+    asked.add((await page.locator('#spWord').textContent())!);
+    await page.clock.runFor(300);
+  }
+  expect(asked.size).toBe(2);
+  for (const fr of asked) expect(missed).toContain(fr);
+});
+
+test('with no missed words yet, the Missed pool falls back to everything not Known', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#btnSpeed').click();
+  await page.locator('#segSpPool button[data-v="missed"]').click();
+  await expect(page.locator('#spPoolNote')).toHaveText('No missed words in these topics yet, so this round uses everything not Known (1000 words).');
+  await expect(page.locator('#btnSpStart')).toBeEnabled();
 });
 
 test('Export → Reset everything → Import restores best scores and the Missed pool', async ({ page }) => {

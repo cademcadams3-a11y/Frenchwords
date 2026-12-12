@@ -133,7 +133,12 @@ function renderSetup(): void {
     note = 'Too few words left that you don’t already know.';
     ok = false;
   } else if (pool.fellBack) {
-    note = `Fewer than 20 words in “${POOL_NAME[pr.pool]}” for these topics, so this round uses everything not Known (${pool.words.length} words).`;
+    note =
+      pr.pool === 'missed'
+        ? `No missed words in these topics yet, so this round uses everything not Known (${pool.words.length} words).`
+        : `Fewer than 20 words in “${POOL_NAME[pr.pool]}” for these topics, so this round uses everything not Known (${pool.words.length} words).`;
+  } else if (pr.pool === 'missed') {
+    note = `${pool.words.length} missed word${pool.words.length === 1 ? '' : 's'}. They repeat until the round ends.`;
   } else {
     note = `${pool.words.length} word${pool.words.length === 1 ? '' : 's'} in this round's pool.`;
   }

@@ -7,7 +7,7 @@ import type { Gender, ProgressMap, Word } from '../types';
 export type SpeedDir = 'fr' | 'en';
 export type PoolChoice = 'learning' | 'all' | 'missed';
 
-/** Below this many eligible words, the pool falls back to "Everything not Known". */
+/** Below this many words, "Learning + Mastered" falls back to "Everything not Known". (Missed words never does, unless empty.) */
 export const MIN_POOL = 20;
 export const OPTION_COUNT = 4;
 
@@ -161,7 +161,10 @@ export interface PoolResult {
   words: Word[];
   /** The pool actually used. */
   pool: PoolChoice;
-  /** True if the chosen pool had fewer than MIN_POOL words, so "Everything not Known" was used. */
+  /**
+   * True if "Everything not Known" was used instead: Learning + Mastered had fewer than MIN_POOL
+   * words, or there are no missed words (in these topics) yet.
+   */
   fellBack: boolean;
 }
 
@@ -175,6 +178,9 @@ export function speedPool({ words, pool, cats, known, progress, missed }: PoolIn
       : pool === 'missed'
         ? inTopics.filter((w) => missedSet.has(w.id))
         : inTopics.filter((w) => (progress[w.id]?.b ?? 0) > 0);
-  if (pool === 'all' || chosen.length >= MIN_POOL) return { words: chosen, pool, fellBack: false };
+  // Missed words play on their own however few there are (the owner's call): drilling them is the point.
+  // Only an empty Missed pool falls back.
+  const enough = pool === 'missed' ? chosen.length > 0 : chosen.length >= MIN_POOL;
+  if (pool === 'all' || enough) return { words: chosen, pool, fellBack: false };
   return { words: inTopics, pool: 'all', fellBack: true };
 }
