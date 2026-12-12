@@ -109,6 +109,10 @@ Reproduce everything in the reference:
 - Accessibility: buttons have labels, focus states are visible, `prefers-reduced-motion` disables the flip animation, and touch targets are at least 44px.
 - Cap per-session "Again" re-queues so a session always finishes.
 
+
+### Phase 5: Speed Round (gamified mode)
+Full spec in `SPEED_ROUND.md`. Build it only after Phases 1–3 pass. It adds a timed multiple-choice game ("Beat the Clock" and "Sudden Death"), scoring with streak multipliers, local high scores, and a "Missed words" pool. It must follow the same design tokens, work fully offline, and never send data off the device.
+
 ---
 
 ## Acceptance checks (must pass before calling a phase done)
