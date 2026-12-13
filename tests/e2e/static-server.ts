@@ -4,12 +4,13 @@ import { readFile } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
 import type { Socket } from 'node:net';
 
-const ROOT = resolve('dist');
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
   '.css': 'text/css',
   '.json': 'application/json',
+  '.mjs': 'text/javascript',
+  '.wasm': 'application/wasm',
   '.webmanifest': 'application/manifest+json',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
@@ -21,7 +22,9 @@ export interface StaticServer {
   stop(): Promise<void>;
 }
 
-export async function serveDist(): Promise<StaticServer> {
+/** Serve a built copy of the app (dist/ by default). */
+export async function serveDist(dir = 'dist'): Promise<StaticServer> {
+  const ROOT = resolve(dir);
   const sockets = new Set<Socket>();
   const server: Server = createServer(async (req, res) => {
     const path = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);

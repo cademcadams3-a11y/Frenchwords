@@ -4,8 +4,8 @@ import { speak } from '../speech';
 import { clearSpeedMiss, countNewWord, knownSet, newLeftToday, save, setKnown, state } from '../store';
 import type { Rating, Word } from '../types';
 import { $, currentScreen, go, refresh, showUndoToast } from '../ui';
-import { listen, loadVoice, onVoiceStatus, stopListening, voiceStatus, voiceSupported } from '../voice/listen';
-import { grammarFor, matches } from '../voice/match';
+import { listen, loadVoice, onVoiceStatus, stopListening, voiceLoadPct, voiceMatches, voiceStatus, voiceSupported } from '../voice/engine';
+import { grammarFor, rivalsFor, spokenForms } from '../voice/match';
 
 let queue: Word[] = [];
 let total = 0;
@@ -75,6 +75,7 @@ function next(): void {
   flipped = false;
   stopListening();
   listening = false;
+  thinking = false;
   voiceMsg('');
   const card = $('card');
   card.style.transition = 'none';
@@ -125,6 +126,7 @@ function flip(): void {
 
 let grammar: string[] | null = null;
 let listening = false;
+let thinking = false;
 
 function voiceOn(): boolean {
   return state.s.voice && voiceSupported();
@@ -138,10 +140,13 @@ function renderMic(): void {
   const st = voiceStatus();
   b.disabled = st === 'loading';
   b.classList.toggle('on', listening);
-  $('micTxt').textContent = listening
+  const pct = voiceLoadPct();
+  $('micTxt').textContent = thinking
+    ? 'Checking…'
+    : listening
     ? 'Listening…'
     : st === 'loading'
-      ? 'Loading voice…'
+      ? pct ? `Loading voice… ${pct}%` : 'Loading voice…'
       : st === 'error'
         ? 'Voice not loaded. Tap to retry'
         : 'Say it in French';
@@ -167,10 +172,18 @@ async function sayAnswer(): Promise<void> {
       grammar,
       maxMs: 5000,
       onPartial: (t) => cur === w && voiceMsg(`“${t}”`),
-      acceptPartial: (t) => matches(t, w),
+      acceptPartial: (t) => voiceMatches(t, w),
+      expected: spokenForms(w.fr),
+      rivals: rivalsFor(w, WORDS),
+      fr: w.fr,
+      onThinking: () => {
+        thinking = true;
+        renderMic();
+      },
     });
   } catch (e) {
     listening = false;
+    thinking = false;
     renderMic();
     const name = (e as DOMException)?.name;
     voiceMsg(
@@ -184,8 +197,9 @@ async function sayAnswer(): Promise<void> {
     return;
   }
   listening = false;
+  thinking = false;
   if (cur !== w || flipped) return; // moved on meanwhile
-  if (matches(heard, w)) {
+  if (voiceMatches(heard, w)) {
     voiceMsg(`✓ You said “${heard}”`, 'ok');
     flip();
     const sid = sessionId;

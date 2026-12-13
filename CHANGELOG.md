@@ -1,5 +1,23 @@
 # Changelog
 
+## Prototype: Whisper engine for voice answers (branch `proto-voice-answer-11hekt`, not released)
+
+The owner found the Vosk test copy inaccurate on iPhone and chose to try OpenAI's Whisper, offline, as a second test copy to compare. It is published at `voice-test/whisper/`, beside the Vosk copy at `voice-test/`, and each copy has its own progress database.
+
+- **Engine:** Whisper "base" (MIT licence), converted to ONNX by Hugging Face (`onnx-community/whisper-base`, 8-bit, ~77 MB). It runs on the ONNX runtime's CPU WebAssembly (~14 MB), loaded by the new library **@huggingface/transformers 4.3.2** (Apache-2.0). Reason for the new library: it is the standard way to run Whisper in a browser, and the owner asked to try Whisper. Only the Whisper build includes it, so the live app is unchanged.
+- **Checking the expected word, not just transcribing** (`src/voice/whisper-check.ts`): Whisper's own guess is poor for short single words (*chaise* → "Shaz", *pomme* → "Bum!"). So the app also asks Whisper how likely the expected word is for this audio. It compares that with Whisper's own guess and with 6 similar-sounding words from the list (`rivalsFor` in `match.ts`). The word is accepted when all three hold:
+  - it scores within 5.5 of the first guess;
+  - it is within 3 of the best rival;
+  - it scores no lower than −12.
+
+  On a French synthetic voice, Whisper's first guess got 4 of 7 test words right. The check accepted all 7 and rejected every wrong word tried, including near misses like *chat* for *chien*. These thresholds come from a small synthetic test, so they will need tuning on a real voice.
+- **Speed:** the decoder is driven directly, so the costly look at the audio happens once per answer and is reused for the first guess and every word scored. The model runs in a Web Worker (`whisper.worker.ts`), so the screen stays responsive. In this cloud machine's single-threaded browser, a check takes about 4 s: 2.9 s audio encoder, 0.35 s first guess, 0.7 s scoring. An iPhone should be faster, but this is unmeasured.
+- **How it listens:** Whisper doesn't stream, so the app records from the first sound until about 0.7 s of quiet (5 s at most), shows "Checking…", then decides. The phone's noise suppression is off in this copy, because it clips the edges of short words. Known Whisper "hallucinations" in silence, such as subtitle credits, count as nothing heard. The browser console logs each check's scores (`[voice]`), for tuning.
+- **Matching the first guess** (`matchesLoose` in `match.ts`, unit-tested): if Whisper's own guess already sounds like the answer, scoring is skipped. Punctuation and capitals are ignored, digits count as numbers ("2" = deux), and "c'est", "euh" or "je crois" around the word are fine. Words that sound the same count (parler / parlé / parlez, ami / amis), and long words may be one letter off.
+- **Offline and private:** the model and runtime are served from the app's own site, and Hugging Face is never contacted (`allowRemoteModels = false`). The runtime is precached, with a 16 MB cache limit for this copy. The model downloads on first use and is kept in the browser cache. Audio never leaves the device.
+- **Model files are not in git:** `sh scripts/fetch-whisper-model.sh` downloads them, pinned to a fixed revision, into `voice-assets/whisper/` (gitignored). Only `VITE_VARIANT=whispertest` builds include them. `scripts/deploy-voice-test.sh` now publishes both test copies.
+- **Tests:** unit tests for the looser matcher, rivals, spellings and audio helpers (140 unit tests in all). A Chromium end-to-end test (`tests/e2e/whisper.chrome.ts`) feeds a French synthetic voice (Piper) in as the microphone. It checks that "chaise" for *chair* passes and "maison" doesn't, with the server switched off after the first load.
+
 ## Prototype: answer by voice (branch `proto-voice-answer`, not released)
 
 A trial of answering English → French cards by speaking, fully offline, for the owner to judge on a phone. It isn't merged into `main` or published.

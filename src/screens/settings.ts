@@ -9,7 +9,7 @@ import { isInstalled } from '../install';
 import { setSeg } from './home';
 import { openInstall } from './install';
 import { applySpeedPrefs } from './speed';
-import { MODEL_MB, loadVoice, onVoiceStatus, voiceStatus, voiceSupported } from '../voice/listen';
+import { MODEL_MB, VOICE_ENGINE, loadVoice, onVoiceStatus, voiceLoadPct, voiceStatus, voiceSupported } from '../voice/engine';
 
 function voiceHint(): string {
   if (!voiceSupported()) return "This browser can't use the microphone here.";
@@ -17,9 +17,9 @@ function voiceHint(): string {
     return `On English → French cards, tap 🎤 and say the French word. Needs a one-time ${MODEL_MB} MB download, then works offline. Your voice stays on this phone.`;
   switch (voiceStatus()) {
     case 'loading':
-      return `Getting the French speech pack ready (${MODEL_MB} MB the first time). Keep the app open…`;
+      return `Getting the French speech pack ready (${MODEL_MB} MB the first time${voiceLoadPct() ? `, ${voiceLoadPct()}%` : ''}). Keep the app open…`;
     case 'ready':
-      return 'Ready. Works offline. Tap 🎤 on English → French cards.';
+      return `Ready (${VOICE_ENGINE}). Works offline. Tap 🎤 on English → French cards.`;
     case 'error':
       return "Couldn't download the French speech pack. Check your connection, then turn this off and on again.";
     default:
