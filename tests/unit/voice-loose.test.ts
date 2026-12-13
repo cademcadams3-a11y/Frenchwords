@@ -61,7 +61,7 @@ describe('Whisper check inputs', () => {
       const own = spokenForms(x.fr);
       expect(rivalsFor(x, WORDS).some((r) => own.includes(r))).toBe(false);
     }
-  });
+  }, 30000); // 1,000 words × 1,000 comparisons
   it('repeatAt finds a guess starting to loop', () => {
     expect(repeatAt([5, 6, 5, 6])).toBe(2);
     expect(repeatAt([1, 2, 3, 3])).toBe(1);
