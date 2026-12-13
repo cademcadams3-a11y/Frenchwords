@@ -35,6 +35,8 @@ export default defineConfig({
         // after install the app makes no network requests at all.
         globPatterns: ['**/*.{html,js,css,json,png,svg,webmanifest}'],
         navigateFallback: 'index.html',
+        // voice-test/ is a separate trial copy with its own service worker: never answer it with this app.
+        navigateFallbackDenylist: [/\/voice-test\//],
         cleanupOutdatedCaches: true,
         // Take control on the first visit, so the app is offline-ready without a second load.
         clientsClaim: true,
