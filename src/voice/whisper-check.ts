@@ -12,6 +12,7 @@
  */
 
 /* Minimal shapes of the transformers.js / ONNX runtime objects used here. */
+type Features = { ort_tensor?: unknown; data: Float32Array; dims: number[] };
 export interface OrtTensor {
   dims: readonly number[];
   data: ArrayLike<number>;
@@ -30,7 +31,9 @@ export interface WhisperPipe {
     encode(text: string, o: { add_special_tokens: boolean }): number[];
     decode(ids: number[], o: { skip_special_tokens: boolean }): string;
   };
-  processor: (audio: Float32Array) => Promise<{ input_features: { ort_tensor?: unknown } }>;
+  processor: ((audio: Float32Array) => Promise<{ input_features: Features }>) & {
+    feature_extractor: (audio: Float32Array, o: { max_length?: number }) => Promise<{ input_features: Features }>;
+  };
   model: {
     sessions: Record<string, Session>;
     config: { decoder_attention_heads: number; d_model: number };
@@ -40,11 +43,18 @@ export interface WhisperPipe {
 
 /** How far (in log-probability) the expected word may trail Whisper's first guess. */
 export const MAX_GAP = 5.5;
+/** With the short window, right answers stay closer to the first guess. */
+export const MAX_GAP_SHORT = 5.2;
 /** How far it may trail the most likely rival (a near-tie gives the learner the benefit of the doubt). */
 export const RIVAL_MARGIN = 3;
+/** With the short window, scores separate more cleanly, so the margin can be tighter. */
+export const RIVAL_MARGIN_SHORT = 1;
 /** …and how unlikely it may be overall. */
 export const MIN_SCORE = -12;
 const MAX_TOKENS = 16;
+/** Short window: at least 3 s, and 0.5 s of silence after the clip. */
+const MIN_FRAMES = 300;
+const PAD_FRAMES = 50;
 
 export interface CheckResult {
   /** Whisper's own transcript. */
@@ -79,6 +89,16 @@ export function spellings(forms: readonly string[]): string[] {
   return [...out];
 }
 
+/** If the tokens end with a block repeated twice ("a b a b"), the block's length; else 0. */
+export function repeatAt(t: readonly number[]): number {
+  for (let k = 1; 2 * k <= t.length; k++) {
+    let same = true;
+    for (let i = 0; i < k && same; i++) same = t[t.length - 1 - i] === t[t.length - 1 - k - i];
+    if (same) return k;
+  }
+  return 0;
+}
+
 /** log-softmax of one row of logits, at one token. */
 function logProb(d: ArrayLike<number>, row: number, V: number, tok: number): number {
   let m = -Infinity;
@@ -88,7 +108,7 @@ function logProb(d: ArrayLike<number>, row: number, V: number, tok: number): num
   return d[row + tok] - m - Math.log(s);
 }
 
-export function createChecker(T: WhisperLib, pipe: WhisperPipe) {
+export function createChecker(T: WhisperLib, pipe: WhisperPipe, opts: { shortWindow?: boolean } = {}) {
   const tok = pipe.tokenizer;
   const id = (t: string) => tok.convert_tokens_to_ids([t])[0];
   const init = [id('<|startoftranscript|>'), id('<|fr|>'), id('<|transcribe|>'), id('<|notimestamps|>')];
@@ -123,6 +143,24 @@ export function createChecker(T: WhisperLib, pipe: WhisperPipe) {
       }
     return p;
   };
+  /**
+   * Whisper always looks at a 30 s window, which is most of the work for a 1 s answer. With a
+   * model whose encoder accepts shorter input (scripts/whisper-short-window.py), analyse only the
+   * clip plus a little silence: about 10× faster. Frames are 10 ms (160 samples).
+   */
+  const features = async (audio: Float32Array) => {
+    if (!opts.shortWindow) return (await pipe.processor(audio)).input_features;
+    const n = Math.min(3000, Math.max(MIN_FRAMES, 2 * Math.ceil((audio.length / 160 + PAD_FRAMES) / 2)));
+    return (await pipe.processor.feature_extractor(audio, { max_length: n * 160 })).input_features;
+  };
+  /** Repeat a batch-1 tensor n times along the batch axis. */
+  const tile = (t: OrtTensor, n: number) => {
+    const one = t.data as Float32Array;
+    const out = new Float32Array(one.length * n);
+    for (let b = 0; b < n; b++) out.set(one, b * one.length);
+    return ort('float32', out, [n, ...t.dims.slice(1)]);
+  };
+  const maxGap = opts.shortWindow ? MAX_GAP_SHORT : MAX_GAP;
   const step = (input: number[], enc: unknown, past: Past, cached: boolean) =>
     dec.run({ input_ids: ids(input), encoder_hidden_states: enc, ...past, use_cache_branch: ort('bool', new Uint8Array([cached ? 1 : 0]), [1]) });
 
@@ -145,7 +183,8 @@ export function createChecker(T: WhisperLib, pipe: WhisperPipe) {
       ms[k] = Math.round(n - t);
       t = n;
     };
-    const { input_features } = await pipe.processor(audio);
+    const input_features = await features(audio);
+    lap('features');
     const enc = (await encoder.run({ input_features: input_features.ort_tensor ?? input_features })).last_hidden_state;
     lap('encoder');
 
@@ -155,8 +194,17 @@ export function createChecker(T: WhisperLib, pipe: WhisperPipe) {
     const firstRow = (init.length - 1) * V;
     const start = toPast(first);
 
+    // Score a token sequence (ending in EOT) from the shared start.
+    const scoreToks = async (seq: number[]): Promise<number> => {
+      let lp = logProb(first.logits.data, firstRow, V, seq[0]);
+      if (seq.length < 2) return lp;
+      const out = await step(seq.slice(0, -1), enc, start, true);
+      for (let k = 1; k < seq.length; k++) lp += logProb(out.logits.data, (k - 1) * V, V, seq[k]);
+      return lp;
+    };
+
     // Whisper's first guess: greedy decoding.
-    const freeToks: number[] = [];
+    let freeToks: number[] = [];
     let free = 0;
     let logits = first.logits;
     let row = firstRow;
@@ -170,6 +218,14 @@ export function createChecker(T: WhisperLib, pipe: WhisperPipe) {
       free += logProb(logits.data, row, V, best);
       freeToks.push(best);
       if (best === EOT) break;
+      // With a short window Whisper tends to loop ("maison maison maison…"): stop at the first
+      // repeat, and score the guess as if it had ended there.
+      const rep = repeatAt(freeToks);
+      if (rep) {
+        freeToks = [...freeToks.slice(0, freeToks.length - rep), EOT];
+        free = await scoreToks(freeToks);
+        break;
+      }
       const out = await step([best], enc, past, true);
       past = toPast(out, start);
       logits = out.logits;
@@ -180,28 +236,42 @@ export function createChecker(T: WhisperLib, pipe: WhisperPipe) {
     if (!expected.length || isExpected?.(text)) return { text, accepted: null, free, best: -Infinity, ms };
 
     // Score each spelling of the answer, then the rivals, from the shared start.
-    const scoreOf = async (s: string): Promise<number> => {
-      const seq = [...tok.encode(s, { add_special_tokens: false }), EOT];
-      let lp = logProb(first.logits.data, firstRow, V, seq[0]);
-      const out = await step(seq.slice(0, -1), enc, start, true);
-      for (let k = 1; k < seq.length; k++) lp += logProb(out.logits.data, (k - 1) * V, V, seq[k]);
-      return lp;
+    /** Scores of several texts in one batched decoder run (each continues from the shared start). */
+    const scoreAll = async (texts: string[]): Promise<number[]> => {
+      const seqs = texts.map((x) => [...tok.encode(x, { add_special_tokens: false }), EOT]);
+      const n = seqs.length;
+      const len = Math.max(...seqs.map((q) => q.length)) - 1; // the last token is only predicted
+      if (!n) return [];
+      const input = new BigInt64Array(n * Math.max(len, 1)).fill(BigInt(EOT));
+      seqs.forEach((q, b) => q.slice(0, -1).forEach((t, k) => (input[b * Math.max(len, 1) + k] = BigInt(t))));
+      const past: Past = {};
+      for (const [k, v] of Object.entries(start)) past[k] = tile(v as OrtTensor, n);
+      const out = await dec.run({
+        input_ids: ort('int64', input, [n, Math.max(len, 1)]),
+        encoder_hidden_states: tile(enc, n),
+        ...past,
+        use_cache_branch: ort('bool', new Uint8Array([1]), [1]),
+      });
+      const L = out.logits;
+      return seqs.map((q, b) => {
+        let lp = logProb(first.logits.data, firstRow, V, q[0]);
+        for (let k = 1; k < q.length; k++) lp += logProb(L.data, (b * Math.max(len, 1) + k - 1) * V, V, q[k]);
+        return lp;
+      });
     };
     const cands = spellings(expected);
-    const scores: number[] = [];
-    for (const c of cands) scores.push(await scoreOf(c));
+    const scores = await scoreAll(cands);
     const bi = scores.indexOf(Math.max(...scores));
     const best = scores[bi];
     let rival = -Infinity;
     let rivalWord: string | undefined;
     // Rivals only matter if the answer could pass otherwise.
-    if (best >= MIN_SCORE && best >= free - MAX_GAP)
-      for (const r of rivals) {
-        const s = await scoreOf(' ' + r.charAt(0).toUpperCase() + r.slice(1));
-        if (s > rival) [rival, rivalWord] = [s, r];
-      }
+    if (best >= MIN_SCORE && best >= free - maxGap)
+      (await scoreAll(rivals.map((r) => ' ' + r.charAt(0).toUpperCase() + r.slice(1)))).forEach((x, i) => {
+        if (x > rival) [rival, rivalWord] = [x, rivals[i]];
+      });
     lap('score');
-    const ok = best >= MIN_SCORE && best >= free - MAX_GAP && best >= rival - RIVAL_MARGIN;
+    const ok = best >= MIN_SCORE && best >= free - maxGap && best >= rival - (opts.shortWindow ? RIVAL_MARGIN_SHORT : RIVAL_MARGIN);
     return { text, accepted: ok ? cands[bi].trim() : null, free, best, rival: rivalWord, rivalScore: rival, ms };
   };
 }

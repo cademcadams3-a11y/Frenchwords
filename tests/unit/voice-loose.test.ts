@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { WORDS } from '../../src/data';
 import { matchesLoose, numberWords, rivalsFor, soundKey, spokenForms } from '../../src/voice/match';
-import { spellings } from '../../src/voice/whisper-check';
+import { repeatAt, spellings } from '../../src/voice/whisper-check';
 import { cleanTranscript, resample } from '../../src/voice/whisper';
 
 const w = (fr: string) => ({ fr });
@@ -61,6 +61,12 @@ describe('Whisper check inputs', () => {
       const own = spokenForms(x.fr);
       expect(rivalsFor(x, WORDS).some((r) => own.includes(r))).toBe(false);
     }
+  });
+  it('repeatAt finds a guess starting to loop', () => {
+    expect(repeatAt([5, 6, 5, 6])).toBe(2);
+    expect(repeatAt([1, 2, 3, 3])).toBe(1);
+    expect(repeatAt([1, 2, 3])).toBe(0);
+    expect(repeatAt([])).toBe(0);
   });
   it('spellings: with and without a capital, after a space', () => {
     expect(spellings(['la chaise', 'chaise'])).toEqual([' la chaise', ' La chaise', ' chaise', ' Chaise']);

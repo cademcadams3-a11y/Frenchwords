@@ -9,7 +9,8 @@ import * as T from '@huggingface/transformers';
 import { cleanTranscript, createChecker, type WhisperLib, type WhisperPipe } from './whisper-check';
 import { matchesLoose } from './match';
 
-const MODEL = 'onnx-community/whisper-base';
+// onnx-community/whisper-base with the short-window encoder (see scripts/fetch-whisper-model.sh).
+const MODEL = 'local/whisper-base-short';
 let check: ReturnType<typeof createChecker> | null = null;
 
 const post = (m: unknown) => (self as unknown as Worker).postMessage(m);
@@ -44,7 +45,8 @@ async function load(base: string): Promise<void> {
       if (pct !== last) post({ type: 'progress', pct: (last = pct) });
     },
   });
-  check = createChecker(T as unknown as WhisperLib, pipe as unknown as WhisperPipe);
+  // The model's encoder was edited to take a short window (scripts/whisper-short-window.py).
+  check = createChecker(T as unknown as WhisperLib, pipe as unknown as WhisperPipe, { shortWindow: true });
   // Warm up (compiles the model's code paths) so the first real answer isn't slow.
   await check(new Float32Array(16000), ['bonjour'], ['bonsoir']);
 }

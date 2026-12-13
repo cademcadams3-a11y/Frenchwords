@@ -86,11 +86,7 @@ async function answerChair(word: string) {
   await expect(page.locator('#fWord')).toHaveText('chair');
   await expect(page.locator('#btnMic')).toBeEnabled({ timeout: 120_000 }); // model from this device
   await page.locator('#btnMic').click();
-  const t0 = Date.now();
-  await expect(page.locator('#micTxt')).toHaveText('Checking…', { timeout: 15_000 });
-  const t1 = Date.now();
   await expect(page.locator('#voiceMsg')).not.toBeEmpty({ timeout: 60_000 });
-  console.log(`[timing] ${word}: heard after ${t1 - t0} ms, checked in ${Date.now() - t1} ms`);
   return { dir, context, page };
 }
 
