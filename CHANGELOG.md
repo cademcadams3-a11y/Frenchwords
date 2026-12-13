@@ -1,5 +1,34 @@
 # Changelog
 
+## French 1000 Speed: a voice-only game (second app concept)
+
+The owner asked for a much simpler, gamified second app to test: speed-round practice only, no normal study. It lives at `speed/` on the same site, beside the flashcard app, which is unchanged. The design was approved on the design canvas first.
+
+- **One fixed game, no options:**
+  - All 1,000 words, all topics, English → French.
+  - The welcome screen shows the stick-figure runner and the three power-ups. One tap anywhere starts a 3-2-1 countdown, then the game.
+- **Always-on microphone:**
+  - The mic opens on that tap and stays on for the whole game (`src/voice/mic.ts`). Each thing you say is checked by the same offline Whisper voice check as the main app.
+  - A word only moves on when it's said right. Noise or silence isn't counted as a miss. The mic is released when the game ends or the app goes to the background (the game pauses; tap to carry on).
+- **Rules** (`src/game/rules.ts`, unit-tested):
+  - **Clock:** 60 s, +1 s per right answer (up to 90 s).
+  - **Points:** 100 a word, +50 for starting to speak within 2 s.
+  - **Streak multiplier:** ×2 from 3 in a row, ×3 from 8.
+  - **Tries:** 3 a word. After the 3rd miss the answer is shown, and you say it to move on, for no points.
+- **Power-ups, shown on the runner:**
+  - **Streak Flame** (5 in a row): double points for the next 5 words. Animated fire on the head, fists and feet, which shrinks as the words run out.
+  - **Time Freeze** (10 in a row): the clock stops for 5 s. The runner shivers in an ice block, and snow falls.
+  - **Shield** (3 fast answers in a row): the next miss doesn't break the streak. The runner gets a teal bubble that cracks and pops when it saves you.
+  - With reduced motion turned on, the effects stay but don't move.
+- **Results:** score with "new best", words said, best streak, average answer time, power-ups earned, and the words to practise. Missed words come back within the first ten words of the next game.
+- **Saving:** the best score and missed words are kept on the device (IndexedDB `french1000-speed`), separate from flashcard progress.
+- **Offline:** the site's one service worker covers both apps. The game page registers it itself and has its own home-screen manifest ("FR Speed"). The voice model is shared with the main app, so it downloads only once.
+- **Fonts:** the design canvas used Space Grotesk. The app uses the system's rounded font instead, so nothing is downloaded.
+- **Build:** Vite now builds two pages (`index.html`, `speed/index.html`). `setVoiceBase()` lets a page in a subfolder load the voice from the site root.
+- **Tests:**
+  - `tests/unit/game-rules.test.ts` covers the rules.
+  - `tests/e2e/game.chrome.ts` plays the game with a recorded French voice as the microphone: right answers score and build a streak, a wrong word is a miss with the answer shown after 3, and the game works offline with no requests off the site.
+
 ## Voice answers in the app (Whisper)
 
 The owner found the Whisper test copy better than the Vosk one and asked to make it the real app. On English → French cards, tap 🎤 "Say it in French" (or press **V**) and say the word. If it's right, the card flips, counts as **Easy** and moves on. If not, it shows what it heard and you can try again or tap to reveal.

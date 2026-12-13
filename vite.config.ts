@@ -22,6 +22,25 @@ function whisperAssets(): Plugin {
   };
 }
 
+/**
+ * The PWA plugin adds the main app's manifest and service-worker script to every page. The game
+ * (speed/) has its own manifest and registers the site's one service worker itself, so take them out.
+ */
+function speedPage(): Plugin {
+  return {
+    name: 'speed-page',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle(_, bundle) {
+      const page = bundle['speed/index.html'];
+      if (!page || page.type !== 'asset') return;
+      page.source = String(page.source)
+        .replace('<link rel="manifest" href="./manifest.webmanifest">', '')
+        .replace('<script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script>', '');
+    },
+  };
+}
+
 export default defineConfig({
   // Relative base so the build works from any host path and inside a future Capacitor shell.
   base: './',
@@ -31,11 +50,14 @@ export default defineConfig({
     assetsInlineLimit: 0,
     // The voice-answer worker bundles transformers.js (~600 kB), loaded only when it starts.
     chunkSizeWarningLimit: 700,
+    // Two pages: the flashcard app, and French 1000 Speed (the voice game) in speed/.
+    rollupOptions: { input: { index: 'index.html', speed: 'speed/index.html' } },
   },
   // Workers as ES modules, so the Whisper worker can load its runtime on demand.
   worker: { format: 'es' },
   plugins: [
     whisperAssets(),
+    speedPage(),
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'script',

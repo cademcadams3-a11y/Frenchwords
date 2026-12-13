@@ -31,7 +31,7 @@ export const MODEL_MB = 77;
 
 type Status = 'off' | 'loading' | 'ready' | 'error';
 /** Check a 16 kHz clip; fr (the word's list spelling) lets the worker skip scoring when its first guess already matches. */
-type Checker = (audio: Float32Array, expected?: readonly string[], rivals?: readonly string[], fr?: string) => Promise<CheckResult>;
+export type Checker = (audio: Float32Array, expected?: readonly string[], rivals?: readonly string[], fr?: string) => Promise<CheckResult>;
 
 let status: Status = 'off';
 let modelP: Promise<Checker> | null = null;
@@ -61,6 +61,13 @@ export function voiceSupported(): boolean {
   );
 }
 
+/** The app's root URL, where models/ and ort/ live. A page in a subfolder sets it (setVoiceBase). */
+let base: string | null = null;
+export function setVoiceBase(url: string): void {
+  base = url;
+}
+const voiceBase = (): string => base ?? document.baseURI;
+
 /** Where the worker loads the model's largest file from (see whisper.worker.ts). */
 const MODEL_PROBE = 'models/local/whisper-base-short/onnx/decoder_model_merged_quantized.onnx';
 
@@ -72,7 +79,7 @@ export function warmVoice(): void {
   if (modelP || !voiceSupported()) return;
   void (async () => {
     if (!navigator.onLine) {
-      const url = new URL(MODEL_PROBE, document.baseURI).href;
+      const url = new URL(MODEL_PROBE, voiceBase()).href;
       const cached = typeof caches !== 'undefined' && !!(await caches.match(url).catch(() => undefined));
       if (!cached) return; // offline and never downloaded: the mic offers a retry
     }
@@ -127,7 +134,7 @@ export function loadVoice(): Promise<Checker> {
         setStatus('error');
         reject(e);
       };
-      w.postMessage({ type: 'load', base: document.baseURI });
+      w.postMessage({ type: 'load', base: voiceBase() });
     });
   }
   return modelP;
