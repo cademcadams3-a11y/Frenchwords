@@ -2,6 +2,7 @@
  * Persistence: progress and options live in IndexedDB (via idb-keyval).
  * If IndexedDB is blocked, the app keeps working from memory and shows a warning.
  */
+import { VOICE_TEST } from './variant';
 import { createStore, get, set, type UseStore } from 'idb-keyval';
 import { TOPICS, TOPIC_IDS, WORD_BY_ID } from './data';
 import type {
@@ -123,7 +124,7 @@ export function bestForMode(mode: SpeedMode): number | null {
 }
 
 export function defaultSettings(): Settings {
-  return { autoplay: false, newLimit: '20', theme: 'system', voice: false };
+  return { autoplay: false, newLimit: '20', theme: 'system', voice: VOICE_TEST };
 }
 
 /** Local calendar date as YYYY-MM-DD (the daily limit resets at local midnight). */
@@ -300,6 +301,7 @@ export function migrateLegacy(raw: string | null): AppState | null {
 }
 
 function readLegacy(): string | null {
+  if (VOICE_TEST) return null; // the test copy starts fresh
   try {
     return localStorage.getItem(LEGACY_KEY);
   } catch {
@@ -310,7 +312,7 @@ function readLegacy(): string | null {
 export async function loadState(): Promise<void> {
   state.o = defaultOptions(); // topics are known only once words have loaded
   try {
-    db = createStore('french1000', 'kv');
+    db = createStore(VOICE_TEST ? 'french1000-voicetest' : 'french1000', 'kv');
     const saved = await get<Partial<AppState>>(STATE_KEY, db);
     if (saved) {
       state.p = sanitizeProgress(saved.p);

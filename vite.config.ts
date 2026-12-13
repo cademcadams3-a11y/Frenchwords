@@ -1,6 +1,9 @@
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 
+// VITE_VARIANT=voicetest builds the voice-answer test copy published under voice-test/.
+const VOICE_TEST = process.env.VITE_VARIANT === 'voicetest';
+
 export default defineConfig({
   // Relative base so the build works from any host path and inside a future Capacitor shell.
   base: './',
@@ -16,8 +19,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       injectRegister: 'script',
       manifest: {
-        name: 'French 1000',
-        short_name: 'French 1000',
+        name: VOICE_TEST ? 'French 1000 Voice Test' : 'French 1000',
+        short_name: VOICE_TEST ? 'FR Voice Test' : 'French 1000',
         description: 'Flashcards for the 1,000 most useful French words. Works offline.',
         lang: 'en',
         start_url: './',
@@ -42,7 +45,7 @@ export default defineConfig({
         // when voice answers are turned on and keeps it in IndexedDB.
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         // voice-test/ is a separate trial copy with its own service worker: never answer it with this app.
-        navigateFallbackDenylist: [/\/voice-test\//],
+        navigateFallbackDenylist: VOICE_TEST ? [] : [/\/voice-test\//],
         cleanupOutdatedCaches: true,
         // Take control on the first visit, so the app is offline-ready without a second load.
         clientsClaim: true,

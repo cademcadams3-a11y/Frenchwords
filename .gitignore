@@ -9,3 +9,4 @@ screenshots/
 
 # Voice prototype model (fetched by scripts/fetch-voice-model.sh)
 public/voice/
+.deploy-voice/
