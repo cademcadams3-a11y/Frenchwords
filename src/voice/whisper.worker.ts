@@ -1,5 +1,5 @@
 /**
- * Whisper test copy: the model runs here, off the main thread, so the screen stays responsive
+ * Voice answers: the Whisper model runs here, off the main thread, so the screen stays responsive
  * while an answer is checked. Messages:
  *   in:  { type: 'load', base }                       → out: { type: 'progress', pct } … { type: 'ready' }
  *   in:  { type: 'check', id, audio, fr, expected, rivals } → out: { type: 'result', id, result }

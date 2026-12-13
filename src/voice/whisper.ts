@@ -1,21 +1,32 @@
 /**
- * Whisper test copy: offline French speech recognition with OpenAI's Whisper "base" model
+ * Voice answers: offline French speech recognition with OpenAI's Whisper "base" model
  * (MIT licence), run in the page by transformers.js (Apache-2.0) on the ONNX runtime's WebAssembly.
  *
- * Same interface as listen.ts (the Vosk engine), so the study screen doesn't care which it gets.
- * Unlike Vosk, Whisper doesn't stream: we record until you stop talking, then transcribe the clip.
+ * Whisper doesn't stream: we record until you stop talking, then check the clip. The model runs in
+ * whisper.worker.ts, off the main thread; the scoring that decides right or wrong is in
+ * whisper-check.ts.
  *
- * Everything is served from this app's own site (built in from voice-assets/whisper/). The engine
- * code and runtime are precached (the model itself runs in whisper.worker.ts, off the main thread) by the service worker; the model (~77 MB) is downloaded the first
+ * Everything is served from this app's own site (built in from voice-assets/whisper/). The code
+ * and runtime are precached by the service worker; the model (~77 MB) is downloaded the first
  * time and kept by transformers.js in the browser's cache, so after that no network is needed.
  * Audio never leaves the device.
  */
-import type { ListenOptions } from './listen';
 import { cleanTranscript, type CheckResult } from './whisper-check';
 
 export { cleanTranscript } from './whisper-check';
 
-export type { ListenOptions } from './listen';
+export interface ListenOptions {
+  /** Stop listening after this long (ms). */
+  maxMs?: number;
+  /** Called once speaking has stopped and the answer is being checked. */
+  onThinking?: () => void;
+  /** The answer's spoken forms: checked by scoring, not only by Whisper's first guess. */
+  expected?: readonly string[];
+  /** Similar-sounding other words the answer must beat. */
+  rivals?: readonly string[];
+  /** The word itself (its list spelling), for the worker's quick match. */
+  fr?: string;
+}
 export const MODEL_MB = 77;
 
 type Status = 'off' | 'loading' | 'ready' | 'error';
@@ -48,6 +59,25 @@ export function voiceSupported(): boolean {
     typeof AudioContext !== 'undefined' &&
     typeof WebAssembly !== 'undefined'
   );
+}
+
+/** Where the worker loads the model's largest file from (see whisper.worker.ts). */
+const MODEL_PROBE = 'models/local/whisper-base-short/onnx/decoder_model_merged_quantized.onnx';
+
+/**
+ * Get voice answers ready in the background, when that needs no failing network request:
+ * online, or offline with the model already downloaded. Returns at once.
+ */
+export function warmVoice(): void {
+  if (modelP || !voiceSupported()) return;
+  void (async () => {
+    if (!navigator.onLine) {
+      const url = new URL(MODEL_PROBE, document.baseURI).href;
+      const cached = typeof caches !== 'undefined' && !!(await caches.match(url).catch(() => undefined));
+      if (!cached) return; // offline and never downloaded: the mic offers a retry
+    }
+    loadVoice().catch(() => {});
+  })();
 }
 
 /** The model runs in a worker; checks are matched to replies by id. */
@@ -119,7 +149,7 @@ export function resample(input: Float32Array, rate: number): Float32Array {
 
 let ctx: AudioContext | null = null;
 let lastCheck: CheckResult | null = null;
-/** The last check's details, for the debug line in the test copy. */
+/** The last check's details (also logged to the console as [voice], for tuning). */
 export function lastVoiceCheck(): CheckResult | null {
   return lastCheck;
 }
@@ -132,19 +162,8 @@ export function stopListening(): void {
 /**
  * Listen for one answer: record from the first sound until about 0.7 s of quiet (or maxMs),
  * then transcribe. Must be called from a tap. Resolves with what was heard ('' for nothing).
- * opts.grammar is ignored: Whisper isn't limited to a word list.
  */
-export async function listen(
-  opts: ListenOptions & {
-    onThinking?: () => void;
-    /** The answer's spoken forms: checked by scoring, not only by Whisper's first guess. */
-    expected?: readonly string[];
-    /** Similar-sounding other words the answer must beat. */
-    rivals?: readonly string[];
-    /** The word itself (its list spelling), for the worker's quick match. */
-    fr?: string;
-  },
-): Promise<string> {
+export async function listen(opts: ListenOptions): Promise<string> {
   stopListening();
   ctx ??= new AudioContext();
   const resumed = ctx.state === 'suspended' ? ctx.resume() : Promise.resolve();

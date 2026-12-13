@@ -211,5 +211,4 @@ button::after{content:"";position:absolute;top:min(0px,calc(50% - 22px));bottom:
 .voicemsg:empty{display:none}
 .voicemsg.ok{color:var(--good);font-weight:600}
 .voicemsg.bad{color:var(--accent2)}
-.proto{font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:middle}
 @media (prefers-reduced-motion:reduce){.mic.on{animation:none}}

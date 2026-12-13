@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { WORDS } from '../../src/data';
-import { grammarFor, matches, norm, spokenForms } from '../../src/voice/match';
+import { matches, norm, spokenForms } from '../../src/voice/match';
 
 describe('spokenForms', () => {
   it('makes the article optional', () => {
@@ -46,12 +46,7 @@ describe('matches', () => {
   });
 });
 
-describe('grammar', () => {
-  it('lists each phrase once and covers all words', () => {
-    const g = grammarFor(WORDS);
-    expect(new Set(g).size).toBe(g.length);
-    for (const w of WORDS) expect(spokenForms(w.fr).some((f) => g.includes(f))).toBe(true);
-  });
+describe('norm', () => {
   it('norm keeps letters only', () => {
     expect(norm("  L’Œuf, s'il-vous ")).toBe('l oeuf s il vous');
   });

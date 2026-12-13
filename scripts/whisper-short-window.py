@@ -1,4 +1,4 @@
-"""Whisper test copy: let Whisper's encoder take a short window instead of always 30 s.
+"""Voice answers: let Whisper's encoder take a short window instead of always 30 s.
 
 Whisper adds a fixed table of 1500 positions to the encoder's input, so the stock model only
 accepts a full 30 s window, which is most of the work for a 1 s answer. This slices that table to

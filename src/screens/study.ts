@@ -4,8 +4,8 @@ import { speak } from '../speech';
 import { clearSpeedMiss, countNewWord, knownSet, newLeftToday, save, setKnown, state } from '../store';
 import type { Rating, Word } from '../types';
 import { $, currentScreen, go, refresh, showUndoToast } from '../ui';
-import { listen, loadVoice, onVoiceStatus, stopListening, voiceLoadPct, voiceMatches, voiceStatus, voiceSupported } from '../voice/engine';
-import { grammarFor, rivalsFor, spokenForms } from '../voice/match';
+import { listen, onVoiceStatus, stopListening, voiceLoadPct, voiceStatus, voiceSupported, warmVoice } from '../voice/whisper';
+import { matchesLoose, rivalsFor, spokenForms } from '../voice/match';
 
 let queue: Word[] = [];
 let total = 0;
@@ -107,7 +107,7 @@ function next(): void {
     bw.textContent = w.fr;
     if (w.gender) bw.classList.add(w.gender);
     $('bSub').textContent = w.en;
-    if (voiceOn() && voiceStatus() === 'off') loadVoice().catch(() => {});
+    if (voiceOn()) warmVoice();
   }
   renderMic();
 }
@@ -122,9 +122,8 @@ function flip(): void {
   if (curDir === 'en') speak(cur.fr, true);
 }
 
-/* ---------- Voice-answer prototype ---------- */
+/* ---------- Voice answers ---------- */
 
-let grammar: string[] | null = null;
 let listening = false;
 let thinking = false;
 
@@ -162,17 +161,13 @@ function voiceMsg(text: string, kind: '' | 'ok' | 'bad' = ''): void {
 async function sayAnswer(): Promise<void> {
   const w = cur;
   if (!w || listening || flipped || curDir !== 'en' || !voiceOn()) return;
-  grammar ??= grammarFor(WORDS);
   listening = true;
   voiceMsg('');
   renderMic();
   let heard = '';
   try {
     heard = await listen({
-      grammar,
       maxMs: 5000,
-      onPartial: (t) => cur === w && voiceMsg(`“${t}”`),
-      acceptPartial: (t) => voiceMatches(t, w),
       expected: spokenForms(w.fr),
       rivals: rivalsFor(w, WORDS),
       fr: w.fr,
@@ -199,7 +194,7 @@ async function sayAnswer(): Promise<void> {
   listening = false;
   thinking = false;
   if (cur !== w || flipped) return; // moved on meanwhile
-  if (voiceMatches(heard, w)) {
+  if (matchesLoose(heard, w)) {
     voiceMsg(`✓ You said “${heard}”`, 'ok');
     flip();
     const sid = sessionId;

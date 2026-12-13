@@ -93,6 +93,7 @@ test('Export, Reset everything, Import restores identical state', async ({ page 
   await page.locator('#btnSetBack').click();
   expect(await home()).toEqual(homeBefore);
   await page.reload();
+  await expect(page.locator('#sNew')).toHaveText(homeBefore[0]!); // wait for the app to start
   expect(await home()).toEqual(homeBefore);
   expect(await storedState(page)).toEqual(before);
 });

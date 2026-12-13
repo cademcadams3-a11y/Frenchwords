@@ -9,14 +9,14 @@ NAME=$(git config user.name)
 EMAIL=$(git config user.email)
 npm test
 npm run build
-# The voice prototype's model may sit in public/voice/ locally: it is not part of the live app.
-rm -rf dist/voice
 touch dist/.nojekyll
-# Keep the voice-answer test copy (published separately into voice-test/) if it is there.
-if git fetch -q "$REMOTE" gh-pages 2>/dev/null && git cat-file -e FETCH_HEAD:voice-test 2>/dev/null; then
-  git archive FETCH_HEAD voice-test | tar -x -C dist
-  echo "Kept voice-test/"
-fi
+# The retired test copies (voice-test/, voice-test/whisper/): phones that opened them still have
+# their service workers. Serve a replacement that cleans up and sends them to the app.
+for d in voice-test voice-test/whisper; do
+  mkdir -p "dist/$d"
+  cp scripts/retired-sw.js "dist/$d/sw.js"
+  cp scripts/retired-page.html "dist/$d/index.html"
+done
 cd dist
 rm -rf .git
 git init -q -b gh-pages

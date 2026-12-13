@@ -29,6 +29,12 @@ test('works offline after the first visit', async ({ page }) => {
     }
   });
 
+  // Voice answers are on by default and fetch the speech model (~77 MB) once, in the background.
+  // Like a learner who keeps the app open after installing, wait for that before going offline.
+  await page.locator('#btnSettings').click();
+  await expect(page.locator('#voiceHint')).toContainText('Ready', { timeout: 120_000 });
+  await page.locator('#btnSetBack').click();
+
   const failed: string[] = [];
   const network: string[] = [];
   page.on('requestfailed', (r) => failed.push(`${r.url()} ${r.failure()?.errorText ?? ''}`));

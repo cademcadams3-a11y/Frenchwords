@@ -9,7 +9,7 @@ import { isInstalled } from '../install';
 import { setSeg } from './home';
 import { openInstall } from './install';
 import { applySpeedPrefs } from './speed';
-import { MODEL_MB, VOICE_ENGINE, loadVoice, onVoiceStatus, voiceLoadPct, voiceStatus, voiceSupported } from '../voice/engine';
+import { MODEL_MB, loadVoice, onVoiceStatus, voiceLoadPct, voiceStatus, voiceSupported, warmVoice } from '../voice/whisper';
 
 function voiceHint(): string {
   if (!voiceSupported()) return "This browser can't use the microphone here.";
@@ -19,7 +19,7 @@ function voiceHint(): string {
     case 'loading':
       return `Getting the French speech pack ready (${MODEL_MB} MB the first time${voiceLoadPct() ? `, ${voiceLoadPct()}%` : ''}). Keep the app open…`;
     case 'ready':
-      return `Ready (${VOICE_ENGINE}). Works offline. Tap 🎤 on English → French cards.`;
+      return 'Ready. Works offline. Tap 🎤 on English → French cards.';
     case 'error':
       return "Couldn't download the French speech pack. Check your connection, then turn this off and on again.";
     default:
@@ -103,7 +103,7 @@ export function renderSettings(): void {
   $('limitHint').textContent = limitHint();
   setSeg('segVoice', state.s.voice ? 'on' : 'off');
   // Voice on (also after an import) but not loaded yet: get the speech pack ready.
-  if (state.s.voice && voiceSupported() && voiceStatus() === 'off') loadVoice().catch(() => {});
+  if (state.s.voice) warmVoice();
   $('voiceHint').textContent = voiceHint();
   $('setInstallRow').style.display = isInstalled() ? 'none' : '';
 }

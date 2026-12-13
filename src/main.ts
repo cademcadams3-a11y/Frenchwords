@@ -9,8 +9,9 @@ import { initSort, renderSort } from './screens/sort';
 import { initSpeed, renderSpeed } from './screens/speed';
 import { initStudy } from './screens/study';
 import { initSpeech } from './speech';
-import { loadState, onStorageWarning, requestPersistence } from './store';
+import { loadState, onStorageWarning, requestPersistence, state } from './store';
 import { currentScreen, go, initToast, onShow } from './ui';
+import { warmVoice } from './voice/whisper';
 
 async function boot(): Promise<void> {
   initInstall(); // early, so the beforeinstallprompt event isn't missed
@@ -38,6 +39,8 @@ async function boot(): Promise<void> {
   });
   onStorageWarning(showStorageWarning);
   go('home');
+  // Voice answers are on by default: fetch the speech model (once) in the background.
+  if (state.s.voice) setTimeout(warmVoice, 1500);
 }
 
 void boot();

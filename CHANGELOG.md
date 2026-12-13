@@ -1,6 +1,20 @@
 # Changelog
 
-## Prototype: Whisper engine for voice answers (branch `proto-voice-answer-11hekt`, not released)
+## Voice answers in the app (Whisper)
+
+The owner found the Whisper test copy better than the Vosk one and asked to make it the real app. On English → French cards, tap 🎤 "Say it in French" (or press **V**) and say the word. If it's right, the card flips, counts as **Easy** and moves on. If not, it shows what it heard and you can try again or tap to reveal.
+
+- **On by default (owner's choice):** the speech model (~77 MB) downloads once in the background when the app opens online. Settings → "Answer by voice" turns it off. The download only starts when it needs no failing request: online, or offline with the model already stored. If voice isn't ready, the 🎤 pill offers a retry.
+- **Engine:** Whisper with the short window and the expected-word check, as described under the Whisper prototype below. Everything is served from the app's own site, and no audio leaves the phone.
+- **Build:** `npm run build` now runs `scripts/fetch-whisper-model.sh` first. It downloads the model once (pinned revision), edits the encoder for the short window (needs Python 3), and copies in the ONNX runtime. The main app's service worker precaches the runtime (~14 MB), so its cache limit is now 16 MB.
+- **Vosk archived (owner's request):** the Vosk engine, the `vosk-browser` library and both test copies are removed. The code as it was is kept on the branch `archive/vosk-voice-test`. The site's `voice-test/` and `voice-test/whisper/` now serve only a clean-up service worker (`scripts/retired-sw.js`). On a phone that opened a test copy, it deletes what that copy stored (including its 77 MB model), unregisters itself and sends the page to the app.
+- **Tests:**
+  - The offline acceptance test waits for the voice download before going offline, as a learner would after installing.
+  - The backup test waits for the app to start after its reload; it was reading the screen too early under load.
+  - The voice end-to-end test now runs on the main build and uses "la voiture" for *car*. With the synthetic voice, "chaise" sits right on the acceptance line, so it passes or fails depending on where the recording starts.
+  - Results in Chromium with the iPhone 13 screen (WebKit isn't available in the cloud machine used): 50 of 51 pass. The exception is the touch-target test, which fails the same way on the previous `main` in Chromium.
+
+## Prototype: Whisper engine for voice answers (became the app's voice answers, above)
 
 The owner found the Vosk test copy inaccurate on iPhone and chose to try OpenAI's Whisper, offline, as a second test copy to compare. It is published at `voice-test/whisper/`, beside the Vosk copy at `voice-test/`, and each copy has its own progress database.
 
@@ -23,7 +37,7 @@ The owner found the Vosk test copy inaccurate on iPhone and chose to try OpenAI'
 - **Model files are not in git:** `sh scripts/fetch-whisper-model.sh` downloads them, pinned to a fixed revision, into `voice-assets/whisper/` (gitignored). Only `VITE_VARIANT=whispertest` builds include them. `scripts/deploy-voice-test.sh` now publishes both test copies.
 - **Tests:** unit tests for the looser matcher, rivals, spellings and audio helpers (140 unit tests in all). A Chromium end-to-end test (`tests/e2e/whisper.chrome.ts`) feeds a French synthetic voice (Piper) in as the microphone. It checks that "chaise" for *chair* passes and "maison" doesn't, with the server switched off after the first load.
 
-## Prototype: answer by voice (branch `proto-voice-answer`, not released)
+## Prototype: answer by voice with Vosk (archived on branch `archive/vosk-voice-test`)
 
 A trial of answering English → French cards by speaking, fully offline, for the owner to judge on a phone. It isn't merged into `main` or published.
 

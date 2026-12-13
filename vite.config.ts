@@ -4,13 +4,7 @@ import type { Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 
-// Voice-answer test copies, published beside the live app:
-//   VITE_VARIANT=voicetest   → Vosk engine,    under voice-test/
-//   VITE_VARIANT=whispertest → Whisper engine, under voice-test/whisper/
-const WHISPER = process.env.VITE_VARIANT === 'whispertest';
-const VOICE_TEST = process.env.VITE_VARIANT === 'voicetest' || WHISPER;
-
-/** Whisper copy only: build in the model and runtime from voice-assets/whisper/ (see scripts/fetch-whisper-model.sh). */
+/** Voice answers: build in the Whisper model and runtime from voice-assets/whisper/ (see scripts/fetch-whisper-model.sh). */
 function whisperAssets(): Plugin {
   const root = 'voice-assets/whisper';
   const walk = (d: string): string[] =>
@@ -35,19 +29,19 @@ export default defineConfig({
     target: 'es2020',
     // Keep words.json and everything else as local files: no CDNs, no external assets.
     assetsInlineLimit: 0,
-    // The voice prototype's speech engine is one ~6 MB file (code + WebAssembly), loaded on demand.
-    chunkSizeWarningLimit: 6500,
+    // The voice-answer worker bundles transformers.js (~600 kB), loaded only when it starts.
+    chunkSizeWarningLimit: 700,
   },
   // Workers as ES modules, so the Whisper worker can load its runtime on demand.
   worker: { format: 'es' },
   plugins: [
-    ...(WHISPER ? [whisperAssets()] : []),
+    whisperAssets(),
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'script',
       manifest: {
-        name: WHISPER ? 'French 1000 Whisper Test' : VOICE_TEST ? 'French 1000 Voice Test' : 'French 1000',
-        short_name: WHISPER ? 'FR Whisper' : VOICE_TEST ? 'FR Voice Test' : 'French 1000',
+        name: 'French 1000',
+        short_name: 'French 1000',
         description: 'Flashcards for the 1,000 most useful French words. Works offline.',
         lang: 'en',
         start_url: './',
@@ -65,16 +59,13 @@ export default defineConfig({
       workbox: {
         // Precache everything the app needs, words.json included. No runtime caching:
         // after install the app makes no network requests at all.
-        globPatterns: ['**/*.{html,js,css,json,png,svg,webmanifest}', ...(WHISPER ? ['ort/*.{wasm,mjs}'] : [])],
+        globPatterns: ['**/*.{html,js,css,json,png,svg,webmanifest}', 'ort/*.{wasm,mjs}'],
         navigateFallback: 'index.html',
-        // Voice prototype: precache the speech engine too (~6 MB) so voice answers work offline.
-        // The French model itself (voice/*.tar.gz) is not precached: the engine downloads it once
-        // when voice answers are turned on and keeps it in IndexedDB.
-        // Whisper copy: the ONNX runtime (~14 MB) is precached too; its model (models/**/*.onnx,
-        // ~77 MB) is downloaded on first use and kept by transformers.js in the browser cache.
-        maximumFileSizeToCacheInBytes: (WHISPER ? 16 : 8) * 1024 * 1024,
-        // The test copies have their own service workers: never answer their pages with this one's.
-        navigateFallbackDenylist: WHISPER ? [] : VOICE_TEST ? [/\/voice-test\/whisper\//] : [/\/voice-test\//],
+        // Voice answers: the ONNX runtime (~14 MB) is precached too. The Whisper model
+        // (models/**/*.onnx, ~77 MB) is downloaded once and kept by transformers.js in the browser cache.
+        maximumFileSizeToCacheInBytes: 16 * 1024 * 1024,
+        // voice-test/ held retired test copies; it now only serves their clean-up (see scripts/retired-sw.js).
+        navigateFallbackDenylist: [/\/voice-test\//],
         cleanupOutdatedCaches: true,
         // Take control on the first visit, so the app is offline-ready without a second load.
         clientsClaim: true,

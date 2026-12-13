@@ -7,10 +7,6 @@ test-results/
 playwright-report/
 screenshots/
 
-# Voice prototype model (fetched by scripts/fetch-voice-model.sh)
-public/voice/
-.deploy-voice/
 
-# Whisper test copy model (fetched by scripts/fetch-whisper-model.sh)
+# Whisper model for voice answers (fetched by scripts/fetch-whisper-model.sh)
 voice-assets/
-dist-whisper/

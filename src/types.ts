@@ -42,7 +42,7 @@ export interface Settings {
   autoplay: boolean;
   newLimit: NewLimit;
   theme: Theme;
-  /** Voice-answer prototype: say the French word on English → French cards. */
+  /** Voice answers: say the French word on English → French cards (on by default). */
   voice: boolean;
 }
 

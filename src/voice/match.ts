@@ -1,6 +1,5 @@
 /**
- * Voice-answer prototype: which spoken phrases count as the answer to a card, and the grammar
- * (phrase list) the offline recogniser is limited to. Pure, so it is unit-tested.
+ * Voice answers: which spoken phrases count as the answer to a card. Pure, so it is unit-tested.
  */
 import type { Word } from '../types';
 
@@ -74,14 +73,7 @@ export function matches(heard: string, w: Pick<Word, 'fr'>): boolean {
   });
 }
 
-/** Every phrase for every word: the recogniser picks only among these, which keeps it accurate. */
-export function grammarFor(words: readonly Pick<Word, 'fr'>[]): string[] {
-  const all = new Set<string>();
-  for (const w of words) for (const f of spokenForms(w.fr)) all.add(f);
-  return [...all];
-}
-
-/* ---------- Looser matching, for engines that write what they hear (Whisper) ---------- */
+/* ---------- Looser matching: Whisper writes what it hears ---------- */
 
 const UNITS = ['zéro', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf', 'dix',
   'onze', 'douze', 'treize', 'quatorze', 'quinze', 'seize'];

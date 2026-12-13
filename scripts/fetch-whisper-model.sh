@@ -1,7 +1,8 @@
 #!/bin/sh
-# Whisper test copy: fetch OpenAI's Whisper "base" model (MIT licence), converted to ONNX by
+# Voice answers: fetch OpenAI's Whisper "base" model (MIT licence), converted to ONNX by
 # Hugging Face, plus the ONNX runtime's WebAssembly, into voice-assets/whisper/ (not committed).
-# The build copies them into the Whisper test copy only, so the app loads them from its own site.
+# The build copies them into the app, so it loads them from its own site. Runs before every
+# build (npm run build); it only downloads what is missing.
 set -e
 cd "$(dirname "$0")/.."
 REPO=onnx-community/whisper-base
