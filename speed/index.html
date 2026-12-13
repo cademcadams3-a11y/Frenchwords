@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0f1724">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FR Speed">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<title>French 1000 Speed</title>
+  <script type="module" crossorigin src="../assets/speed-Bxo7f0u_.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/match-BEUmxBNc.js">
+  <link rel="stylesheet" crossorigin href="../assets/speed-DBgN5IgD.css">
+</head>
+<body>
+<main id="app">
+
+<!-- WELCOME: one tap starts the game -->
+<section id="welcome" class="screen tap" aria-label="Welcome. Tap anywhere to start.">
+  <div class="brand">French <span>1000</span></div>
+  <h1 class="title">SPEED</h1>
+  <p class="tag">Say it in French. Beat the clock.</p>
+  <div class="hero">
+    <div class="ring"></div>
+    <div class="disc"></div>
+    <div class="avatar-slot" id="welcomeAvatar"></div>
+    <span class="badge b-flame" aria-hidden="true"></span>
+    <span class="badge b-freeze" aria-hidden="true"></span>
+    <span class="badge b-shield" aria-hidden="true"></span>
+  </div>
+  <div class="powers">
+    <div class="power"><b class="c-flame">Streak Flame</b><small>5 in a row<br>double points</small></div>
+    <div class="power"><b class="c-freeze">Time Freeze</b><small>10 in a row<br>clock stops 5 s</small></div>
+    <div class="power"><b class="c-shield">Shield</b><small>3 fast answers<br>next miss is free</small></div>
+  </div>
+  <div class="meta"><span>Best <strong id="best">0</strong></span><span class="mic-note" id="micNote"></span></div>
+  <div class="start">
+    <div class="go-dot" aria-hidden="true"><i></i></div>
+    <div class="start-txt" id="startTxt">TAP ANYWHERE TO START</div>
+    <div class="start-sub" id="startSub" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="count" class="screen" hidden aria-live="assertive">
+  <div class="brand">French <span>1000</span> <em>SPEED</em></div>
+  <div class="count-ring">
+    <svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="108" class="track"/><circle cx="120" cy="120" r="108" class="sweep" id="countSweep"/></svg>
+    <div class="count-num" id="countNum">3</div>
+  </div>
+  <div class="avatar-slot small" id="countAvatar"></div>
+  <div class="count-foot">
+    <div class="count-title" id="countTitle">Get your voice ready</div>
+    <div class="count-sub" id="countSub">You'll see English. Say it in French.</div>
+    <div class="pill"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> Microphone on · voice stays on this phone</div>
+  </div>
+</section>
+
+<!-- PLAY -->
+<section id="play" class="screen" hidden>
+  <div class="top">
+    <div><small>SCORE</small><b id="score">0</b></div>
+    <div class="clock" id="clock">
+      <svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="33" class="track"/><circle cx="38" cy="38" r="33" class="sweep" id="clockSweep"/></svg>
+      <span id="clockTxt">1:00</span>
+    </div>
+    <div class="right"><small>STREAK</small><div class="streak"><span class="s-ico" id="streakIco"></span><b id="streak">0</b><span class="mult" id="mult" hidden>×2</span></div></div>
+  </div>
+
+  <div class="banners" id="banners" aria-live="polite"></div>
+
+  <div class="card" id="card">
+    <div class="card-meta"><span id="wordNo">Word 1</span><span id="topic"></span></div>
+    <div class="en" id="en"></div>
+    <div class="fr" id="fr" hidden></div>
+    <div class="sub" id="sub">Say it in French</div>
+    <div class="tries" id="tries" aria-label="Tries"><i></i><i></i><i></i></div>
+  </div>
+  <div class="pop" id="pop" aria-hidden="true"></div>
+
+  <div class="stage">
+    <div class="avatar-wrap" id="playAvatarWrap"><div class="glow"></div><div class="avatar-slot" id="playAvatar"></div></div>
+    <div class="mic">
+      <div class="levels" id="levels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="orb" id="orb"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+      <div class="mic-txt" id="micTxt" aria-live="polite">Listening…</div>
+    </div>
+  </div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+</section>
+
+<!-- TIME'S UP -->
+<section id="over" class="screen tap" hidden aria-label="Results. Tap anywhere to play again.">
+  <h1 class="over-title">Time's up!</h1>
+  <div class="over-score">
+    <div class="avatar-slot small" id="overAvatar"></div>
+    <div><b id="final">0</b><div class="newbest" id="newBest" hidden>NEW BEST</div></div>
+  </div>
+  <div class="stats">
+    <div><b id="stSaid">0</b><small>words said</small></div>
+    <div><b id="stStreak">0</b><small>best streak</small></div>
+    <div><b id="stAvg">–</b><small>average answer</small></div>
+    <div><b id="stPower" class="pw-icons"></b><small>power-ups earned</small></div>
+  </div>
+  <div class="practise" id="practise" hidden><small>PRACTISE THESE</small><ul id="practiseList"></ul></div>
+  <div class="again"><div class="start-txt">TAP ANYWHERE TO PLAY AGAIN</div><div class="start-sub">Missed words come back sooner next game.</div></div>
+</section>
+
+<!-- PAUSED (the app went to the background) -->
+<section id="paused" class="overlay tap" hidden aria-label="Paused. Tap to keep going.">
+  <div class="start-txt">PAUSED</div>
+  <div class="start-sub">Tap anywhere to keep going</div>
+</section>
+
+</main>
+</body>
+</html>
