@@ -41,6 +41,8 @@ export default defineConfig({
         // The French model itself (voice/*.tar.gz) is not precached: the engine downloads it once
         // when voice answers are turned on and keeps it in IndexedDB.
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
+        // voice-test/ is a separate trial copy with its own service worker: never answer it with this app.
+        navigateFallbackDenylist: [/\/voice-test\//],
         cleanupOutdatedCaches: true,
         // Take control on the first visit, so the app is offline-ready without a second load.
         clientsClaim: true,
