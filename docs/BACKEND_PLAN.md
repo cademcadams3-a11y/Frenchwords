@@ -17,7 +17,7 @@ The rule that doesn't change: **the game always plays fully offline.** The backe
 
 | Piece | Service | Why |
 |---|---|---|
-| Sign-in | Supabase Auth: email magic link first, Sign in with Apple when the App Store app comes | Sync and backup need to know whose data it is. Magic links need no password and no Apple account. |
+| Sign-in | Supabase Auth: an emailed 6-digit code first, Sign in with Apple when the App Store app comes | Sync and backup need to know whose data it is. A code needs no password and no Apple account. It's a code, not a link, because a link in an email opens Safari, not the Home Screen app. |
 | Database (sync + backup) | Supabase Postgres, with row-level security | Each user can only read and write their own rows. |
 | Server code | Supabase Edge Functions | Only for cloud speech: it holds the speech service's secret key. |
 | Crash reports | Sentry (`@sentry/browser`, offline queue) | Crashes recorded offline are sent later. |
@@ -127,7 +127,7 @@ Free tier: 5,000 errors/month.
 - A short privacy policy page: what's collected, why, who processes it (Supabase, Sentry, analytics, speech provider), and how to delete it.
 - **Delete my account** in the app, which removes all rows. The App Store requires this for any app with accounts.
 - **Download my data:** the existing export, extended to include synced games.
-- Sign in with Apple is required by the App Store only if other social sign-ins are offered. Email magic link alone is fine.
+- Sign in with Apple is required by the App Store only if other social sign-ins are offered. Email sign-in codes alone are fine.
 
 ---
 
@@ -137,7 +137,7 @@ Free tier: 5,000 errors/month.
 |---|---|---|
 | 0 | Create a Supabase project (EU or US region) and a Sentry project. Pick an analytics service and a speech service. Allow their hosts in this cloud environment. | **Owner** (accounts, billing); Claude asks for network access when building |
 | 1 | Database tables + security rules as a migration file in the repo (`supabase/migrations/`) | Claude |
-| 2 | Sign-in (magic link) + sync + restore on a new device, for the Speed game. Tests: offline play, then online sync between two browser profiles. | Claude |
+| 2 | Sign-in (emailed code) + sync + restore on a new device, for the Speed game. Tests: offline play, then online sync between two browser profiles. | Claude |
 | 3 | Sentry crash reports + analytics events + the Settings switch | Claude |
 | 4 | Privacy policy page, Delete my account, data export | Claude writes; **owner reviews the policy text** |
 | 5 | Cloud speech second opinion, opt-in, with caps | Claude, after owner picks the provider and cap |

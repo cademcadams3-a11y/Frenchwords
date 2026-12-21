@@ -14,6 +14,8 @@ import { Mic, type Utterance } from '../voice/mic';
 import { matchesLoose, rivalsFor, spokenForms } from '../voice/match';
 import { cleanTranscript, loadVoice, MODEL_MB, onVoiceStatus, setVoiceBase, voiceLoadPct, voiceStatus, voiceSupported, type Checker } from '../voice/whisper';
 import { AVATAR_SVG, ICON, popShield, setEffect, setPose } from './avatar';
+import { bestScore, cleanCode, cleanEmail, type GameRecord } from './merge';
+import { cloudConfigured, initSync, localGames, onSyncError, onSyncStatus, onSyncedData, recordGame, sendCode, signOut, syncNow, verifyCode, type SyncStatus } from './sync';
 import {
   CLOCK_MS,
   FLAME_WORDS,
@@ -508,7 +510,22 @@ async function endGame(): Promise<void> {
   if (newBest) best = g.score;
   lastMissed = nextMissed(lastMissed, g, firstTry);
   void set('best', best, store).catch(() => {});
-  void set('missed', lastMissed, store).catch(() => {});
+  const rec: GameRecord = {
+    id: crypto.randomUUID(),
+    played_at: new Date().toISOString(),
+    score: g.score,
+    said: g.said,
+    best_streak: g.bestStreak,
+    avg_ms: Math.round(averageMs(g)),
+    powerups: { ...g.earned },
+    missed: [...g.missed],
+    app_version: __APP_VERSION__,
+  };
+  // Saved on the phone first; sent to the account (if signed in) once that's done.
+  void set('missed', lastMissed, store)
+    .then(() => recordGame(rec))
+    .then(() => syncNow())
+    .catch((e) => reportError(e, 'save-game'));
   $('best').textContent = best.toLocaleString();
 
   $('final').textContent = g.score.toLocaleString();
@@ -537,6 +554,168 @@ async function endGame(): Promise<void> {
 
 function esc(s: string): string {
   return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+}
+
+/* ---------- Account: back up and sync ---------- */
+const acct = $('acct');
+let acctEmail = '';
+let lastStatus: SyncStatus | null = null;
+let acctOpener: HTMLElement | null = null;
+
+function ago(at: number): string {
+  const s = Math.round((Date.now() - at) / 1000);
+  if (s < 60) return 'just now';
+  if (s < 3600) return `${Math.round(s / 60)} min ago`;
+  return new Date(at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+}
+
+function statusText(st: SyncStatus): string {
+  const wait = st.pending ? ` ${st.pending} game${st.pending > 1 ? 's' : ''} waiting.` : '';
+  switch (st.state) {
+    case 'syncing': return 'Syncing…';
+    case 'ok': return `Synced ${ago(st.at)}.${wait}`;
+    case 'offline': return `Offline. Games are saved here and sync when you're back online.${wait}`;
+    case 'error': return `Couldn't sync just now. Your games are safe here; it'll try again.${wait}`;
+    default: return wait.trim() || 'Ready.';
+  }
+}
+
+function renderAccount(st: SyncStatus): void {
+  lastStatus = st;
+  const on = st.state !== 'off';
+  const btn = $('acctBtn');
+  btn.classList.toggle('on', on && (st.state === 'ok' || st.state === 'idle' || st.state === 'syncing'));
+  btn.classList.toggle('wait', on && st.state === 'offline');
+  btn.classList.toggle('bad', on && st.state === 'error');
+  $('acctBtnTxt').textContent = !on ? 'Back up' : st.state === 'syncing' ? 'Syncing…' : st.state === 'ok' ? 'Synced' : 'Account';
+  btn.setAttribute('aria-label', on ? `Account: ${statusText(st)}` : 'Back up and sync your games');
+  $('acctOut').hidden = on;
+  $('acctIn').hidden = !on;
+  $('acctWho').textContent = st.email || 'your account';
+  $('acctState').textContent = statusText(st);
+  ($('syncNow') as HTMLButtonElement).disabled = st.state === 'syncing';
+  const line = $('syncLine');
+  line.hidden = !on;
+  line.classList.toggle('ok', st.state === 'ok' && !st.pending);
+  line.textContent = st.state === 'ok' && !st.pending ? 'Saved to your account' : statusText(st);
+}
+
+function openAccount(e: Event): void {
+  e.stopPropagation();
+  acctOpener = e.currentTarget as HTMLElement;
+  $('acctErr').textContent = '';
+  acct.hidden = false;
+  const first = lastStatus?.state === 'off' ? ($('codeForm').hidden ? $('acctEmail') : $('acctCode')) : $('acctClose');
+  first.focus();
+}
+function closeAccount(): void {
+  acct.hidden = true;
+  acctOpener?.focus();
+}
+
+function signInError(e: unknown): string {
+  const msg = (e as { message?: string; status?: number })?.message ?? '';
+  const code = (e as { status?: number })?.status;
+  if (!navigator.onLine) return "You're offline. Connect to the internet to sign in.";
+  if (code === 429 || /rate limit|too many|seconds/i.test(msg)) return 'Too many tries. Wait a minute, then try again.';
+  if (/expired|invalid|token/i.test(msg)) return "That code didn't work. Check it, or ask for a new one.";
+  return "Something went wrong. Check your connection and try again.";
+}
+
+async function busy(btn: HTMLButtonElement, label: string, work: () => Promise<void>): Promise<void> {
+  const was = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = label;
+  try {
+    await work();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = was;
+  }
+}
+
+if (cloudConfigured) {
+  $('acctBtn').hidden = false;
+  $('acctBtn').addEventListener('click', openAccount);
+  $('acctBtn').addEventListener('keydown', (e) => e.stopPropagation()); // Enter/Space opens this, not a game
+  // Taps inside the sheet must not start a game underneath.
+  acct.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (e.target === acct) closeAccount();
+  });
+  acct.addEventListener('keydown', (e) => {
+    e.stopPropagation();
+    if (e.key === 'Escape') closeAccount();
+  });
+  $('acctClose').addEventListener('click', closeAccount);
+
+  $('emailForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = cleanEmail(($('acctEmail') as HTMLInputElement).value);
+    if (!email) {
+      $('acctErr').textContent = 'Type your email address.';
+      return;
+    }
+    $('acctErr').textContent = '';
+    void busy($('emailForm').querySelector('button')!, 'Sending…', async () => {
+      try {
+        await sendCode(email);
+        acctEmail = email;
+        $('codeNote').textContent = `We sent a code to ${email}. Type it here.`;
+        $('emailForm').hidden = true;
+        $('codeForm').hidden = false;
+        ($('acctCode') as HTMLInputElement).value = '';
+        $('acctCode').focus();
+      } catch (err) {
+        $('acctErr').textContent = signInError(err);
+      }
+    });
+  });
+
+  $('codeForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const code = cleanCode(($('acctCode') as HTMLInputElement).value);
+    if (!code) {
+      $('acctErr').textContent = 'Type the code from the email.';
+      return;
+    }
+    $('acctErr').textContent = '';
+    void busy($('codeForm').querySelector('button')!, 'Signing in…', async () => {
+      try {
+        await verifyCode(acctEmail, code);
+        $('emailForm').hidden = false;
+        $('codeForm').hidden = true;
+        $('acctClose').focus();
+      } catch (err) {
+        $('acctErr').textContent = signInError(err);
+      }
+    });
+  });
+
+  $('acctBack').addEventListener('click', () => {
+    $('codeForm').hidden = true;
+    $('emailForm').hidden = false;
+    $('acctErr').textContent = '';
+    $('acctEmail').focus();
+  });
+  $('syncNow').addEventListener('click', () => void syncNow());
+  $('signOut').addEventListener('click', () => {
+    void signOut().then(() => {
+      $('acctErr').textContent = '';
+      $('acctEmail').focus();
+    });
+  });
+
+  onSyncStatus(renderAccount);
+  onSyncedData((games, missed) => {
+    best = bestScore(games, best);
+    lastMissed = missed;
+    $('best').textContent = best.toLocaleString();
+    void set('best', best, store).catch(() => {});
+  });
+  onSyncError((e) => {
+    if (navigator.onLine) logWarn('Sync failed', { reason: String((e as { message?: string })?.message ?? e).slice(0, 120) });
+  });
 }
 
 /* ---------- Pause when the app is in the background ---------- */
@@ -597,7 +776,9 @@ async function boot(): Promise<void> {
     get<number>('best', store).then((v) => v ?? 0).catch(() => 0),
     get<number[]>('missed', store).then((v) => v ?? []).catch(() => []),
   ]);
+  best = bestScore(await localGames(), best);
   $('best').textContent = best.toLocaleString();
+  if (cloudConfigured) void initSync();
   await loadWords();
   voiceLine();
   if (!voiceSupported()) return;

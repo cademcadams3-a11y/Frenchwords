@@ -1,5 +1,20 @@
 # Changelog
 
+## French 1000 Speed: sign in, back up and sync (Supabase)
+
+Step 2 of `docs/BACKEND_PLAN.md`. Optional: the game works exactly as before for a player who never signs in, and then nothing is sent anywhere.
+
+- **New library: `@supabase/supabase-js`** (2.121.0). It's Supabase's official client for sign-in and the database. It sits in its own file, loaded only once a player signs in (or is signed in), and is precached so it works offline.
+- **Sign in:** a "Back up" button on the welcome screen opens a sheet. The player types an email and gets a code by email to type in. It's a code, not a link, because a link in an email opens Safari instead of the Home Screen app. No password.
+- **Every game is saved on the phone first** (score, words said, best streak, average time, power-ups, missed words), then sent to the account when the phone is online and signed in. Games wait in an outbox while offline; a failed send just tries again later.
+- **Sync:** signing in on a new phone brings back every game and the best score. The missed-words list is combined across phones, and a word said right on one phone leaves the list on the others too.
+- **Database:** `supabase/migrations/20261221000000_speed_game.sql` creates `game_results` and `speed_state`. Row-level security lets each player read and add only their own rows; games can't be edited or deleted from the app. Checked against the real database with two test players in a transaction that was rolled back.
+- **What's sent:** only those game results and the player's email (for sign-in). Never audio or transcripts.
+- The project's URL and publishable key are in `.env`. Both are public by design.
+- Signing out works offline and keeps the games on the phone. Games then go to the next account that signs in on that phone.
+- A best score from before this version stays on the phone but doesn't sync, because it wasn't saved as a game.
+- Tests: 11 unit tests for merging and sync (outbox, two phones, offline, failures, sign-out), and a browser test of the sign-in sheet against a fake Supabase.
+
 ## French 1000 Speed: crash reports with Sentry
 
 The owner chose crash reports and analytics as part of the backend (see `docs/BACKEND_PLAN.md`) and set up Sentry through its agent handoff. This is the first thing in the project that sends data off the device. It covers only the Speed game; the flashcard app still sends nothing.

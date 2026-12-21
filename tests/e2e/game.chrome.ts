@@ -70,6 +70,19 @@ test('saying the word scores, and time running out shows the results', async () 
   });
   await expect(page.locator('#over')).toBeVisible({ timeout: 5_000 });
   await expect(page.locator('#stSaid')).not.toHaveText('0');
+  // The game is saved on the phone for backup (not sent anywhere: not signed in).
+  const saved = await page.evaluate(
+    () =>
+      new Promise<{ score: number; said: number }[]>((resolve) => {
+        const open = indexedDB.open('french1000-speed');
+        open.onsuccess = () => {
+          const get = open.result.transaction('kv').objectStore('kv').get('games');
+          get.onsuccess = () => resolve(get.result ?? []);
+        };
+      }),
+  );
+  expect(saved).toHaveLength(1);
+  expect(saved[0].said).toBeGreaterThanOrEqual(3);
   await done();
 });
 
