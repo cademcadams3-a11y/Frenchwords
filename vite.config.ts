@@ -59,6 +59,9 @@ export default defineConfig({
     target: 'es2020',
     // Keep words.json and everything else as local files: no CDNs, no external assets.
     assetsInlineLimit: 0,
+    // Source maps for readable crash reports: made without a link in the code, uploaded to Sentry
+    // by scripts/deploy.sh, then deleted so they aren't published.
+    sourcemap: 'hidden',
     // The voice-answer worker bundles transformers.js (~600 kB), loaded only when it starts.
     chunkSizeWarningLimit: 700,
     // Two pages: the flashcard app, and French 1000 Speed (the voice game) in speed/.

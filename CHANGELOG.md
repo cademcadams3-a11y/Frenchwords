@@ -12,7 +12,11 @@ The owner chose crash reports and analytics as part of the backend (see `docs/BA
 - **Offline:** errors made offline wait in IndexedDB and are sent once the phone is back online.
 - **Release:** set to `french1000-speed@<git commit>`.
 - **Only from the live site:** nothing is sent from localhost builds or tests, so the offline tests still see no outside requests.
-- **Checked:** a test error from the built game reached Sentry (issue FRENCH1000-SPEED-1) with no IP stored. Its stack trace is minified until source maps are uploaded at deploy.
+- **Checked:** a test error from the built game reached Sentry (issue FRENCH1000-SPEED-1) with no IP stored.
+- **Readable stack traces:**
+  - The build makes hidden source maps (`build.sourcemap: 'hidden'`).
+  - `npm run deploy` uploads them to Sentry with the Sentry CLI, under release `french1000-speed@<commit>`, then deletes every `.map` file before publishing.
+  - If the CLI isn't installed or signed in, the deploy still runs and warns that traces will be minified.
 
 ## French 1000 Speed: a voice-only game (second app concept)
 
