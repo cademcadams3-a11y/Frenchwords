@@ -1,3 +1,4 @@
+import { execSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import type { Plugin } from 'vite';
@@ -41,7 +42,17 @@ function speedPage(): Plugin {
   };
 }
 
+function appVersion(): string {
+  try {
+    return execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+  } catch {
+    return 'dev';
+  }
+}
+
 export default defineConfig({
+  // The build's version (git commit), for crash reports.
+  define: { __APP_VERSION__: JSON.stringify(appVersion()) },
   // Relative base so the build works from any host path and inside a future Capacitor shell.
   base: './',
   build: {

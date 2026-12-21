@@ -1,5 +1,19 @@
 # Changelog
 
+## French 1000 Speed: crash reports with Sentry
+
+The owner chose crash reports and analytics as part of the backend (see `docs/BACKEND_PLAN.md`) and set up Sentry through its agent handoff. This is the first thing in the project that sends data off the device. It covers only the Speed game; the flashcard app still sends nothing.
+
+- **New library: `@sentry/browser`** (11.29.0). It's Sentry's official SDK, needed to capture and send crash reports.
+- **Project:** `french1000-speed` in the owner's Sentry organization. The DSN is in `.env` as `VITE_SENTRY_DSN`. A DSN is public by design: it can only send events.
+- **What's sent:** errors with stack traces and a few short app logs ("Voice failed to load", "Microphone unavailable").
+- **What isn't sent:** audio, transcripts (console lines are left out of reports), words, scores, IP addresses, cookies or URL details.
+- **Owner's choices:** no tracing, no Session Replay.
+- **Offline:** errors made offline wait in IndexedDB and are sent once the phone is back online.
+- **Release:** set to `french1000-speed@<git commit>`.
+- **Only from the live site:** nothing is sent from localhost builds or tests, so the offline tests still see no outside requests.
+- **Checked:** a test error from the built game reached Sentry (issue FRENCH1000-SPEED-1) with no IP stored. Its stack trace is minified until source maps are uploaded at deploy.
+
 ## French 1000 Speed: a voice-only game (second app concept)
 
 The owner asked for a much simpler, gamified second app to test: speed-round practice only, no normal study. It lives at `speed/` on the same site, beside the flashcard app, which is unchanged. The design was approved on the design canvas first.

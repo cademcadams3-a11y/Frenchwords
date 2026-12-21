@@ -4,6 +4,7 @@
  * the Whisper voice check (the same one the main app uses) hears it right.
  * No options: every word, every topic, English → French. Audio never leaves the phone.
  */
+import { logWarn, reportError } from './sentry'; // first, so it catches errors from the start
 import './game.css';
 import { createStore, get, set } from 'idb-keyval';
 import { WORDS, WORD_BY_ID, loadWords } from '../data';
@@ -106,7 +107,8 @@ async function prepareVoice(): Promise<Checker | null> {
   try {
     checker = await loadVoice();
     return checker;
-  } catch {
+  } catch (e) {
+    logWarn('Voice failed to load', { online: navigator.onLine, reason: e instanceof Error ? e.message.slice(0, 120) : 'unknown' });
     return null;
   }
 }
@@ -135,6 +137,7 @@ async function openMic(): Promise<boolean> {
     return true;
   } catch (e) {
     const name = (e as { name?: string }).name;
+    logWarn('Microphone unavailable', { reason: name ?? 'unknown' });
     micError =
       name === 'NotAllowedError' || name === 'SecurityError'
         ? 'The microphone is blocked. Allow it for this site in Settings, then tap to try again.'
@@ -306,6 +309,7 @@ async function checkUtterance(u: Utterance): Promise<void> {
     console.info('[voice]', JSON.stringify({ word: w.fr, heard: r.text, accepted: ok, ms: r.ms }));
   } catch (e) {
     console.error('[voice]', e);
+    reportError(e, 'voice-check');
   }
   // (Phase may have changed while the check ran.)
   const now = phase as Phase;
