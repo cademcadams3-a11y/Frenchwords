@@ -1,0 +1,8002 @@
+[
+ {
+  "id": 1,
+  "fr": "bonjour",
+  "en": "hello / good morning",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 2,
+  "fr": "bonsoir",
+  "en": "good evening",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 3,
+  "fr": "salut",
+  "en": "hi / bye (informal)",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 4,
+  "fr": "au revoir",
+  "en": "goodbye",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 5,
+  "fr": "à bientôt",
+  "en": "see you soon",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 6,
+  "fr": "à demain",
+  "en": "see you tomorrow",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 7,
+  "fr": "à tout à l'heure",
+  "en": "see you later",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 8,
+  "fr": "bonne nuit",
+  "en": "good night",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 9,
+  "fr": "merci",
+  "en": "thank you",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 10,
+  "fr": "merci beaucoup",
+  "en": "thank you very much",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 11,
+  "fr": "s'il vous plaît",
+  "en": "please (formal)",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 12,
+  "fr": "s'il te plaît",
+  "en": "please (informal)",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 13,
+  "fr": "de rien",
+  "en": "you're welcome",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 14,
+  "fr": "pardon",
+  "en": "sorry / excuse me",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 15,
+  "fr": "excusez-moi",
+  "en": "excuse me",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 16,
+  "fr": "désolé / désolée",
+  "en": "sorry",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 17,
+  "fr": "bienvenue",
+  "en": "welcome",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 18,
+  "fr": "ça va ?",
+  "en": "how are you? / it's OK",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 19,
+  "fr": "comment allez-vous ?",
+  "en": "how are you? (formal)",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 20,
+  "fr": "enchanté / enchantée",
+  "en": "pleased to meet you",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 21,
+  "fr": "bon appétit",
+  "en": "enjoy your meal",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 22,
+  "fr": "bonne chance",
+  "en": "good luck",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 23,
+  "fr": "oui",
+  "en": "yes",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 24,
+  "fr": "non",
+  "en": "no",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 25,
+  "fr": "si",
+  "en": "yes (contradicting a negative)",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 26,
+  "fr": "d'accord",
+  "en": "OK / agreed",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 27,
+  "fr": "voilà",
+  "en": "there it is / here you are",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 28,
+  "fr": "voici",
+  "en": "here is / here are",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 29,
+  "fr": "il y a",
+  "en": "there is / there are / ago",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 30,
+  "fr": "c'est",
+  "en": "it is / this is",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 31,
+  "fr": "n'est-ce pas ?",
+  "en": "isn't it? / right?",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 32,
+  "fr": "bien sûr",
+  "en": "of course",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 33,
+  "fr": "pas mal",
+  "en": "not bad",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 34,
+  "fr": "tant pis",
+  "en": "too bad / never mind",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 35,
+  "fr": "je ne sais pas",
+  "en": "I don't know",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 36,
+  "fr": "je voudrais",
+  "en": "I would like",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 37,
+  "fr": "qu'est-ce que c'est ?",
+  "en": "what is it?",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 38,
+  "fr": "tout le monde",
+  "en": "everybody",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 39,
+  "fr": "par exemple",
+  "en": "for example",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 40,
+  "fr": "c'est-à-dire",
+  "en": "that is to say",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 41,
+  "fr": "au contraire",
+  "en": "on the contrary",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 42,
+  "fr": "en retard",
+  "en": "late",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 43,
+  "fr": "à l'heure",
+  "en": "on time",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 44,
+  "fr": "en avance",
+  "en": "early",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 45,
+  "fr": "avoir besoin de",
+  "en": "to need",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 46,
+  "fr": "avoir envie de",
+  "en": "to feel like / to want",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 47,
+  "fr": "avoir faim",
+  "en": "to be hungry",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 48,
+  "fr": "avoir soif",
+  "en": "to be thirsty",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 49,
+  "fr": "avoir peur",
+  "en": "to be afraid",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 50,
+  "fr": "avoir raison",
+  "en": "to be right",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 51,
+  "fr": "avoir tort",
+  "en": "to be wrong",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 52,
+  "fr": "avoir chaud",
+  "en": "to be hot",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 53,
+  "fr": "avoir froid",
+  "en": "to be cold",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 54,
+  "fr": "avoir l'air",
+  "en": "to seem / to look",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 55,
+  "fr": "faire attention",
+  "en": "to be careful / pay attention",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 56,
+  "fr": "il fait beau",
+  "en": "the weather is nice",
+  "topic": "Essentials & Phrases",
+  "topicId": "essentials-phrases",
+  "gender": null
+ },
+ {
+  "id": 57,
+  "fr": "je",
+  "en": "I",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 58,
+  "fr": "tu",
+  "en": "you (informal)",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 59,
+  "fr": "il",
+  "en": "he / it",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 60,
+  "fr": "elle",
+  "en": "she / it",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 61,
+  "fr": "nous",
+  "en": "we",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 62,
+  "fr": "vous",
+  "en": "you (formal / plural)",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 63,
+  "fr": "ils",
+  "en": "they (masc. or mixed)",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 64,
+  "fr": "elles",
+  "en": "they (fem.)",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 65,
+  "fr": "on",
+  "en": "one / we (informal)",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 66,
+  "fr": "me",
+  "en": "me / myself",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 67,
+  "fr": "te",
+  "en": "you / yourself (informal)",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 68,
+  "fr": "se",
+  "en": "himself / herself / themselves",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 69,
+  "fr": "moi",
+  "en": "me",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 70,
+  "fr": "toi",
+  "en": "you (informal)",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 71,
+  "fr": "lui",
+  "en": "him / to him / to her",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 72,
+  "fr": "eux",
+  "en": "them (masc.)",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 73,
+  "fr": "y",
+  "en": "there",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 74,
+  "fr": "en",
+  "en": "some / of it / in",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 75,
+  "fr": "le",
+  "en": "the (masc.) / him / it",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 76,
+  "fr": "la",
+  "en": "the (fem.) / her / it",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 77,
+  "fr": "les",
+  "en": "the (plural) / them",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 78,
+  "fr": "un",
+  "en": "a / one (masc.)",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 79,
+  "fr": "une",
+  "en": "a / one (fem.)",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 80,
+  "fr": "des",
+  "en": "some (plural)",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 81,
+  "fr": "du",
+  "en": "some (masc.) / of the",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 82,
+  "fr": "qui",
+  "en": "who / which",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 83,
+  "fr": "que",
+  "en": "that / than / what",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 84,
+  "fr": "quoi",
+  "en": "what",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 85,
+  "fr": "où",
+  "en": "where",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 86,
+  "fr": "comment",
+  "en": "how",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 87,
+  "fr": "pourquoi",
+  "en": "why",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 88,
+  "fr": "combien",
+  "en": "how much / how many",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 89,
+  "fr": "quand",
+  "en": "when",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 90,
+  "fr": "quel / quelle",
+  "en": "which / what",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 91,
+  "fr": "lequel / laquelle",
+  "en": "which one",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 92,
+  "fr": "ce / cet / cette",
+  "en": "this / that",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 93,
+  "fr": "ces",
+  "en": "these / those",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 94,
+  "fr": "ceci",
+  "en": "this",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 95,
+  "fr": "cela / ça",
+  "en": "that",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 96,
+  "fr": "mon / ma / mes",
+  "en": "my",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 97,
+  "fr": "ton / ta / tes",
+  "en": "your (informal)",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 98,
+  "fr": "son / sa / ses",
+  "en": "his / her / its",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 99,
+  "fr": "notre / nos",
+  "en": "our",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 100,
+  "fr": "votre / vos",
+  "en": "your (formal / plural)",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 101,
+  "fr": "leur / leurs",
+  "en": "their",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 102,
+  "fr": "tout / toute / tous",
+  "en": "all / every / everything",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 103,
+  "fr": "rien",
+  "en": "nothing",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 104,
+  "fr": "personne",
+  "en": "nobody",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 105,
+  "fr": "quelque chose",
+  "en": "something",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 106,
+  "fr": "quelqu'un",
+  "en": "someone",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 107,
+  "fr": "chaque",
+  "en": "each",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 108,
+  "fr": "chacun / chacune",
+  "en": "each one",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 109,
+  "fr": "plusieurs",
+  "en": "several",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 110,
+  "fr": "autre",
+  "en": "other",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 111,
+  "fr": "même",
+  "en": "same / even",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 112,
+  "fr": "aucun / aucune",
+  "en": "none / not any",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 113,
+  "fr": "la plupart",
+  "en": "most",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": "f"
+ },
+ {
+  "id": 114,
+  "fr": "ne ... pas",
+  "en": "not",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 115,
+  "fr": "ne ... jamais",
+  "en": "never",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 116,
+  "fr": "ne ... plus",
+  "en": "no longer / no more",
+  "topic": "Pronouns & Little Words",
+  "topicId": "pronouns-little-words",
+  "gender": null
+ },
+ {
+  "id": 117,
+  "fr": "de",
+  "en": "of / from",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 118,
+  "fr": "à",
+  "en": "to / at / in",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 119,
+  "fr": "dans",
+  "en": "in / inside",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 120,
+  "fr": "sur",
+  "en": "on / about",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 121,
+  "fr": "sous",
+  "en": "under",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 122,
+  "fr": "avec",
+  "en": "with",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 123,
+  "fr": "sans",
+  "en": "without",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 124,
+  "fr": "pour",
+  "en": "for / in order to",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 125,
+  "fr": "par",
+  "en": "by / through",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 126,
+  "fr": "chez",
+  "en": "at the home of / at",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 127,
+  "fr": "entre",
+  "en": "between",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 128,
+  "fr": "vers",
+  "en": "towards / around (time)",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 129,
+  "fr": "devant",
+  "en": "in front of",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 130,
+  "fr": "derrière",
+  "en": "behind",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 131,
+  "fr": "avant",
+  "en": "before",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 132,
+  "fr": "après",
+  "en": "after",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 133,
+  "fr": "pendant",
+  "en": "during / for",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 134,
+  "fr": "depuis",
+  "en": "since / for",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 135,
+  "fr": "contre",
+  "en": "against",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 136,
+  "fr": "sauf",
+  "en": "except",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 137,
+  "fr": "près de",
+  "en": "near",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 138,
+  "fr": "loin de",
+  "en": "far from",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 139,
+  "fr": "à côté de",
+  "en": "next to",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 140,
+  "fr": "en face de",
+  "en": "opposite",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 141,
+  "fr": "au-dessus de",
+  "en": "above",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 142,
+  "fr": "autour de",
+  "en": "around",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 143,
+  "fr": "jusqu'à",
+  "en": "until / up to",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 144,
+  "fr": "à cause de",
+  "en": "because of",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 145,
+  "fr": "grâce à",
+  "en": "thanks to",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 146,
+  "fr": "au lieu de",
+  "en": "instead of",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 147,
+  "fr": "et",
+  "en": "and",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 148,
+  "fr": "ou",
+  "en": "or",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 149,
+  "fr": "mais",
+  "en": "but",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 150,
+  "fr": "donc",
+  "en": "so / therefore",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 151,
+  "fr": "car",
+  "en": "because / for",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 152,
+  "fr": "parce que",
+  "en": "because",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 153,
+  "fr": "comme",
+  "en": "like / as",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 154,
+  "fr": "pendant que",
+  "en": "while",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 155,
+  "fr": "bien que",
+  "en": "although",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 156,
+  "fr": "même si",
+  "en": "even if",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 157,
+  "fr": "sinon",
+  "en": "otherwise",
+  "topic": "Connectors & Prepositions",
+  "topicId": "connectors-prepositions",
+  "gender": null
+ },
+ {
+  "id": 158,
+  "fr": "très",
+  "en": "very",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 159,
+  "fr": "trop",
+  "en": "too / too much",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 160,
+  "fr": "beaucoup",
+  "en": "a lot / much / many",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 161,
+  "fr": "peu",
+  "en": "little / not much",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 162,
+  "fr": "un peu",
+  "en": "a little",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 163,
+  "fr": "assez",
+  "en": "enough / quite",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 164,
+  "fr": "plus",
+  "en": "more",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 165,
+  "fr": "moins",
+  "en": "less",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 166,
+  "fr": "bien",
+  "en": "well",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 167,
+  "fr": "mal",
+  "en": "badly",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 168,
+  "fr": "mieux",
+  "en": "better",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 169,
+  "fr": "aussi",
+  "en": "also / too",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 170,
+  "fr": "encore",
+  "en": "again / still / more",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 171,
+  "fr": "déjà",
+  "en": "already",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 172,
+  "fr": "toujours",
+  "en": "always / still",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 173,
+  "fr": "jamais",
+  "en": "never / ever",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 174,
+  "fr": "souvent",
+  "en": "often",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 175,
+  "fr": "parfois",
+  "en": "sometimes",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 176,
+  "fr": "d'habitude",
+  "en": "usually",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 177,
+  "fr": "maintenant",
+  "en": "now",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 178,
+  "fr": "aujourd'hui",
+  "en": "today",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 179,
+  "fr": "hier",
+  "en": "yesterday",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 180,
+  "fr": "demain",
+  "en": "tomorrow",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 181,
+  "fr": "tôt",
+  "en": "early",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 182,
+  "fr": "tard",
+  "en": "late",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 183,
+  "fr": "bientôt",
+  "en": "soon",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 184,
+  "fr": "longtemps",
+  "en": "a long time",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 185,
+  "fr": "tout de suite",
+  "en": "right away",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 186,
+  "fr": "ici",
+  "en": "here",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 187,
+  "fr": "là",
+  "en": "there",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 188,
+  "fr": "là-bas",
+  "en": "over there",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 189,
+  "fr": "partout",
+  "en": "everywhere",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 190,
+  "fr": "dehors",
+  "en": "outside",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 191,
+  "fr": "loin",
+  "en": "far",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 192,
+  "fr": "près",
+  "en": "near",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 193,
+  "fr": "ensemble",
+  "en": "together",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 194,
+  "fr": "seulement",
+  "en": "only",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 195,
+  "fr": "vraiment",
+  "en": "really",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 196,
+  "fr": "peut-être",
+  "en": "maybe / perhaps",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 197,
+  "fr": "surtout",
+  "en": "especially / above all",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 198,
+  "fr": "presque",
+  "en": "almost",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 199,
+  "fr": "environ",
+  "en": "about / approximately",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 200,
+  "fr": "vite",
+  "en": "quickly / fast",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 201,
+  "fr": "lentement",
+  "en": "slowly",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 202,
+  "fr": "d'abord",
+  "en": "first (of all)",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 203,
+  "fr": "ensuite",
+  "en": "then / next",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 204,
+  "fr": "puis",
+  "en": "then",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 205,
+  "fr": "enfin",
+  "en": "finally / at last",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 206,
+  "fr": "alors",
+  "en": "so / then",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 207,
+  "fr": "pourtant",
+  "en": "yet / however",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 208,
+  "fr": "quand même",
+  "en": "all the same / still",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 209,
+  "fr": "plutôt",
+  "en": "rather",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 210,
+  "fr": "tellement",
+  "en": "so / so much",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 211,
+  "fr": "certainement",
+  "en": "certainly",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 212,
+  "fr": "heureusement",
+  "en": "fortunately",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 213,
+  "fr": "malheureusement",
+  "en": "unfortunately",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 214,
+  "fr": "en fait",
+  "en": "in fact / actually",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 215,
+  "fr": "tout à fait",
+  "en": "absolutely / quite",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 216,
+  "fr": "au moins",
+  "en": "at least",
+  "topic": "Adverbs",
+  "topicId": "adverbs",
+  "gender": null
+ },
+ {
+  "id": 217,
+  "fr": "être",
+  "en": "to be",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 218,
+  "fr": "avoir",
+  "en": "to have",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 219,
+  "fr": "faire",
+  "en": "to do / to make",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 220,
+  "fr": "dire",
+  "en": "to say / to tell",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 221,
+  "fr": "aller",
+  "en": "to go",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 222,
+  "fr": "voir",
+  "en": "to see",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 223,
+  "fr": "savoir",
+  "en": "to know (a fact / how to)",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 224,
+  "fr": "pouvoir",
+  "en": "can / to be able to",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 225,
+  "fr": "vouloir",
+  "en": "to want",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 226,
+  "fr": "venir",
+  "en": "to come",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 227,
+  "fr": "devoir",
+  "en": "must / to have to / to owe",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 228,
+  "fr": "prendre",
+  "en": "to take",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 229,
+  "fr": "trouver",
+  "en": "to find",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 230,
+  "fr": "donner",
+  "en": "to give",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 231,
+  "fr": "parler",
+  "en": "to speak / to talk",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 232,
+  "fr": "mettre",
+  "en": "to put / to put on",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 233,
+  "fr": "passer",
+  "en": "to pass / to spend (time)",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 234,
+  "fr": "croire",
+  "en": "to believe",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 235,
+  "fr": "aimer",
+  "en": "to love / to like",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 236,
+  "fr": "penser",
+  "en": "to think",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 237,
+  "fr": "demander",
+  "en": "to ask",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 238,
+  "fr": "rester",
+  "en": "to stay / to remain",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 239,
+  "fr": "connaître",
+  "en": "to know (a person / place)",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 240,
+  "fr": "sembler",
+  "en": "to seem",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 241,
+  "fr": "tenir",
+  "en": "to hold",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 242,
+  "fr": "comprendre",
+  "en": "to understand",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 243,
+  "fr": "rendre",
+  "en": "to give back",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 244,
+  "fr": "attendre",
+  "en": "to wait (for)",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 245,
+  "fr": "sortir",
+  "en": "to go out",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 246,
+  "fr": "vivre",
+  "en": "to live",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 247,
+  "fr": "entendre",
+  "en": "to hear",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 248,
+  "fr": "partir",
+  "en": "to leave / to depart",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 249,
+  "fr": "arriver",
+  "en": "to arrive / to happen",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 250,
+  "fr": "porter",
+  "en": "to carry / to wear",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 251,
+  "fr": "chercher",
+  "en": "to look for",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 252,
+  "fr": "revenir",
+  "en": "to come back",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 253,
+  "fr": "appeler",
+  "en": "to call",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 254,
+  "fr": "mourir",
+  "en": "to die",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 255,
+  "fr": "regarder",
+  "en": "to watch / to look at",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 256,
+  "fr": "entrer",
+  "en": "to enter / to come in",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 257,
+  "fr": "devenir",
+  "en": "to become",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 258,
+  "fr": "laisser",
+  "en": "to leave / to let",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 259,
+  "fr": "écrire",
+  "en": "to write",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 260,
+  "fr": "lire",
+  "en": "to read",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 261,
+  "fr": "répondre",
+  "en": "to answer",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 262,
+  "fr": "suivre",
+  "en": "to follow",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 263,
+  "fr": "commencer",
+  "en": "to begin / to start",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 264,
+  "fr": "finir",
+  "en": "to finish",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 265,
+  "fr": "perdre",
+  "en": "to lose",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 266,
+  "fr": "jouer",
+  "en": "to play",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 267,
+  "fr": "manger",
+  "en": "to eat",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 268,
+  "fr": "boire",
+  "en": "to drink",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 269,
+  "fr": "dormir",
+  "en": "to sleep",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 270,
+  "fr": "travailler",
+  "en": "to work",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 271,
+  "fr": "habiter",
+  "en": "to live (reside)",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 272,
+  "fr": "acheter",
+  "en": "to buy",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 273,
+  "fr": "vendre",
+  "en": "to sell",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 274,
+  "fr": "payer",
+  "en": "to pay",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 275,
+  "fr": "ouvrir",
+  "en": "to open",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 276,
+  "fr": "fermer",
+  "en": "to close",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 277,
+  "fr": "monter",
+  "en": "to go up / to get in",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 278,
+  "fr": "descendre",
+  "en": "to go down / to get off",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 279,
+  "fr": "tomber",
+  "en": "to fall",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 280,
+  "fr": "courir",
+  "en": "to run",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 281,
+  "fr": "marcher",
+  "en": "to walk / to work (function)",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 282,
+  "fr": "s'asseoir",
+  "en": "to sit down",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 283,
+  "fr": "se lever",
+  "en": "to get up",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 284,
+  "fr": "se coucher",
+  "en": "to go to bed",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 285,
+  "fr": "se réveiller",
+  "en": "to wake up",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 286,
+  "fr": "s'appeler",
+  "en": "to be called (named)",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 287,
+  "fr": "sentir",
+  "en": "to feel / to smell",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 288,
+  "fr": "se sentir",
+  "en": "to feel (well / ill)",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 289,
+  "fr": "apprendre",
+  "en": "to learn",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 290,
+  "fr": "étudier",
+  "en": "to study",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 291,
+  "fr": "oublier",
+  "en": "to forget",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 292,
+  "fr": "se souvenir de",
+  "en": "to remember",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 293,
+  "fr": "essayer",
+  "en": "to try",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 294,
+  "fr": "aider",
+  "en": "to help",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 295,
+  "fr": "utiliser",
+  "en": "to use",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 296,
+  "fr": "changer",
+  "en": "to change",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 297,
+  "fr": "choisir",
+  "en": "to choose",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 298,
+  "fr": "décider",
+  "en": "to decide",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 299,
+  "fr": "montrer",
+  "en": "to show",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 300,
+  "fr": "expliquer",
+  "en": "to explain",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 301,
+  "fr": "raconter",
+  "en": "to tell (a story)",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 302,
+  "fr": "écouter",
+  "en": "to listen (to)",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 303,
+  "fr": "chanter",
+  "en": "to sing",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 304,
+  "fr": "danser",
+  "en": "to dance",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 305,
+  "fr": "rire",
+  "en": "to laugh",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 306,
+  "fr": "pleurer",
+  "en": "to cry",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 307,
+  "fr": "sourire",
+  "en": "to smile",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 308,
+  "fr": "gagner",
+  "en": "to win / to earn",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 309,
+  "fr": "recevoir",
+  "en": "to receive",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 310,
+  "fr": "envoyer",
+  "en": "to send",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 311,
+  "fr": "apporter",
+  "en": "to bring (a thing)",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 312,
+  "fr": "conduire",
+  "en": "to drive",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 313,
+  "fr": "voyager",
+  "en": "to travel",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 314,
+  "fr": "visiter",
+  "en": "to visit (a place)",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 315,
+  "fr": "rencontrer",
+  "en": "to meet",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 316,
+  "fr": "retrouver",
+  "en": "to find again / to meet up",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 317,
+  "fr": "quitter",
+  "en": "to leave (a place / person)",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 318,
+  "fr": "tourner",
+  "en": "to turn",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 319,
+  "fr": "arrêter",
+  "en": "to stop",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 320,
+  "fr": "continuer",
+  "en": "to continue",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 321,
+  "fr": "préparer",
+  "en": "to prepare",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 322,
+  "fr": "cuisiner",
+  "en": "to cook",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 323,
+  "fr": "laver",
+  "en": "to wash",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 324,
+  "fr": "nettoyer",
+  "en": "to clean",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 325,
+  "fr": "ranger",
+  "en": "to tidy up",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 326,
+  "fr": "construire",
+  "en": "to build",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 327,
+  "fr": "casser",
+  "en": "to break",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 328,
+  "fr": "réparer",
+  "en": "to repair",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 329,
+  "fr": "couper",
+  "en": "to cut",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 330,
+  "fr": "remplir",
+  "en": "to fill",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 331,
+  "fr": "vider",
+  "en": "to empty",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 332,
+  "fr": "préférer",
+  "en": "to prefer",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 333,
+  "fr": "détester",
+  "en": "to hate",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 334,
+  "fr": "espérer",
+  "en": "to hope",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 335,
+  "fr": "plaire",
+  "en": "to please",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 336,
+  "fr": "permettre",
+  "en": "to allow",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 337,
+  "fr": "promettre",
+  "en": "to promise",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 338,
+  "fr": "offrir",
+  "en": "to offer / to give (a gift)",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 339,
+  "fr": "partager",
+  "en": "to share",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 340,
+  "fr": "garder",
+  "en": "to keep",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 341,
+  "fr": "compter",
+  "en": "to count",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 342,
+  "fr": "coûter",
+  "en": "to cost",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 343,
+  "fr": "falloir (il faut)",
+  "en": "to be necessary (it is necessary)",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 344,
+  "fr": "pleuvoir",
+  "en": "to rain",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 345,
+  "fr": "neiger",
+  "en": "to snow",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 346,
+  "fr": "naître",
+  "en": "to be born",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 347,
+  "fr": "grandir",
+  "en": "to grow up",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 348,
+  "fr": "vieillir",
+  "en": "to grow old",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 349,
+  "fr": "tuer",
+  "en": "to kill",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 350,
+  "fr": "jeter",
+  "en": "to throw (away)",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 351,
+  "fr": "pousser",
+  "en": "to push / to grow",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 352,
+  "fr": "toucher",
+  "en": "to touch",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 353,
+  "fr": "lever",
+  "en": "to raise / to lift",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 354,
+  "fr": "poser",
+  "en": "to put down / to ask (a question)",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 355,
+  "fr": "servir",
+  "en": "to serve",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 356,
+  "fr": "réussir",
+  "en": "to succeed",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 357,
+  "fr": "accepter",
+  "en": "to accept",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 358,
+  "fr": "refuser",
+  "en": "to refuse",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 359,
+  "fr": "exister",
+  "en": "to exist",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 360,
+  "fr": "disparaître",
+  "en": "to disappear",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 361,
+  "fr": "reconnaître",
+  "en": "to recognize",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 362,
+  "fr": "remarquer",
+  "en": "to notice",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 363,
+  "fr": "imaginer",
+  "en": "to imagine",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 364,
+  "fr": "rêver",
+  "en": "to dream",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 365,
+  "fr": "souhaiter",
+  "en": "to wish",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 366,
+  "fr": "proposer",
+  "en": "to suggest / to offer",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 367,
+  "fr": "créer",
+  "en": "to create",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 368,
+  "fr": "présenter",
+  "en": "to present / to introduce",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 369,
+  "fr": "améliorer",
+  "en": "to improve",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 370,
+  "fr": "ajouter",
+  "en": "to add",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 371,
+  "fr": "enlever",
+  "en": "to remove / to take off",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 372,
+  "fr": "cacher",
+  "en": "to hide",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 373,
+  "fr": "découvrir",
+  "en": "to discover",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 374,
+  "fr": "mentir",
+  "en": "to lie (tell lies)",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 375,
+  "fr": "s'entraîner",
+  "en": "to train / to practise",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 376,
+  "fr": "nager",
+  "en": "to swim",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 377,
+  "fr": "voler",
+  "en": "to fly / to steal",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 378,
+  "fr": "sauter",
+  "en": "to jump",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 379,
+  "fr": "dépenser",
+  "en": "to spend (money)",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 380,
+  "fr": "louer",
+  "en": "to rent",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 381,
+  "fr": "réserver",
+  "en": "to book / to reserve",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 382,
+  "fr": "commander",
+  "en": "to order",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 383,
+  "fr": "inviter",
+  "en": "to invite",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 384,
+  "fr": "remercier",
+  "en": "to thank",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 385,
+  "fr": "s'excuser",
+  "en": "to apologize",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 386,
+  "fr": "s'inquiéter",
+  "en": "to worry",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 387,
+  "fr": "s'occuper de",
+  "en": "to take care of",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 388,
+  "fr": "s'intéresser à",
+  "en": "to be interested in",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 389,
+  "fr": "se marier",
+  "en": "to get married",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 390,
+  "fr": "s'habiller",
+  "en": "to get dressed",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 391,
+  "fr": "se reposer",
+  "en": "to rest",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 392,
+  "fr": "se promener",
+  "en": "to go for a walk",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 393,
+  "fr": "se dépêcher",
+  "en": "to hurry",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 394,
+  "fr": "s'amuser",
+  "en": "to have fun",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 395,
+  "fr": "s'ennuyer",
+  "en": "to be bored",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 396,
+  "fr": "se passer",
+  "en": "to happen",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 397,
+  "fr": "se trouver",
+  "en": "to be located",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 398,
+  "fr": "fumer",
+  "en": "to smoke",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 399,
+  "fr": "téléphoner",
+  "en": "to phone",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 400,
+  "fr": "signer",
+  "en": "to sign",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 401,
+  "fr": "vérifier",
+  "en": "to check",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 402,
+  "fr": "traduire",
+  "en": "to translate",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 403,
+  "fr": "répéter",
+  "en": "to repeat",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 404,
+  "fr": "discuter",
+  "en": "to discuss / to chat",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 405,
+  "fr": "sauver",
+  "en": "to save / to rescue",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 406,
+  "fr": "protéger",
+  "en": "to protect",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 407,
+  "fr": "défendre",
+  "en": "to defend",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 408,
+  "fr": "interdire",
+  "en": "to forbid",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 409,
+  "fr": "souffrir",
+  "en": "to suffer",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 410,
+  "fr": "soigner",
+  "en": "to treat / to look after",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 411,
+  "fr": "respirer",
+  "en": "to breathe",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 412,
+  "fr": "goûter",
+  "en": "to taste",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 413,
+  "fr": "manquer",
+  "en": "to miss / to lack",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 414,
+  "fr": "suffire",
+  "en": "to be enough",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 415,
+  "fr": "réfléchir",
+  "en": "to think / to reflect",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 416,
+  "fr": "retourner",
+  "en": "to return / to turn over",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 417,
+  "fr": "rentrer",
+  "en": "to go home / to return",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 418,
+  "fr": "traverser",
+  "en": "to cross",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 419,
+  "fr": "organiser",
+  "en": "to organize",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 420,
+  "fr": "installer",
+  "en": "to install / to set up",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 421,
+  "fr": "reprendre",
+  "en": "to take back / to resume",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 422,
+  "fr": "obtenir",
+  "en": "to obtain / to get",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 423,
+  "fr": "éviter",
+  "en": "to avoid",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 424,
+  "fr": "empêcher",
+  "en": "to prevent",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 425,
+  "fr": "crier",
+  "en": "to shout",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 426,
+  "fr": "embrasser",
+  "en": "to kiss / to hug",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 427,
+  "fr": "remplacer",
+  "en": "to replace",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 428,
+  "fr": "dessiner",
+  "en": "to draw",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 429,
+  "fr": "télécharger",
+  "en": "to download",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 430,
+  "fr": "allumer",
+  "en": "to switch on / to light",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 431,
+  "fr": "éteindre",
+  "en": "to switch off / to put out",
+  "topic": "Verbs",
+  "topicId": "verbs",
+  "gender": null
+ },
+ {
+  "id": 432,
+  "fr": "l'homme (m)",
+  "en": "man",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "m"
+ },
+ {
+  "id": 433,
+  "fr": "la femme",
+  "en": "woman / wife",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "f"
+ },
+ {
+  "id": 434,
+  "fr": "l'enfant (m/f)",
+  "en": "child",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": null
+ },
+ {
+  "id": 435,
+  "fr": "le garçon",
+  "en": "boy",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "m"
+ },
+ {
+  "id": 436,
+  "fr": "la fille",
+  "en": "girl / daughter",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "f"
+ },
+ {
+  "id": 437,
+  "fr": "le bébé",
+  "en": "baby",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "m"
+ },
+ {
+  "id": 438,
+  "fr": "la personne",
+  "en": "person",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "f"
+ },
+ {
+  "id": 439,
+  "fr": "les gens (m)",
+  "en": "people",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "m"
+ },
+ {
+  "id": 440,
+  "fr": "l'ami (m) / l'amie (f)",
+  "en": "friend",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": null
+ },
+ {
+  "id": 441,
+  "fr": "le copain / la copine",
+  "en": "friend / boyfriend / girlfriend",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": null
+ },
+ {
+  "id": 442,
+  "fr": "la famille",
+  "en": "family",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "f"
+ },
+ {
+  "id": 443,
+  "fr": "le père",
+  "en": "father",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "m"
+ },
+ {
+  "id": 444,
+  "fr": "la mère",
+  "en": "mother",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "f"
+ },
+ {
+  "id": 445,
+  "fr": "les parents (m)",
+  "en": "parents / relatives",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "m"
+ },
+ {
+  "id": 446,
+  "fr": "le fils",
+  "en": "son",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "m"
+ },
+ {
+  "id": 447,
+  "fr": "le frère",
+  "en": "brother",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "m"
+ },
+ {
+  "id": 448,
+  "fr": "la sœur",
+  "en": "sister",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "f"
+ },
+ {
+  "id": 449,
+  "fr": "le mari",
+  "en": "husband",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "m"
+ },
+ {
+  "id": 450,
+  "fr": "le grand-père",
+  "en": "grandfather",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "m"
+ },
+ {
+  "id": 451,
+  "fr": "la grand-mère",
+  "en": "grandmother",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "f"
+ },
+ {
+  "id": 452,
+  "fr": "l'oncle (m)",
+  "en": "uncle",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "m"
+ },
+ {
+  "id": 453,
+  "fr": "la tante",
+  "en": "aunt",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "f"
+ },
+ {
+  "id": 454,
+  "fr": "le cousin / la cousine",
+  "en": "cousin",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": null
+ },
+ {
+  "id": 455,
+  "fr": "le voisin / la voisine",
+  "en": "neighbour",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": null
+ },
+ {
+  "id": 456,
+  "fr": "monsieur",
+  "en": "Mr / sir",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": null
+ },
+ {
+  "id": 457,
+  "fr": "madame",
+  "en": "Mrs / madam",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": null
+ },
+ {
+  "id": 458,
+  "fr": "le chef",
+  "en": "boss / chef / leader",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "m"
+ },
+ {
+  "id": 459,
+  "fr": "l'employé (m)",
+  "en": "employee",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "m"
+ },
+ {
+  "id": 460,
+  "fr": "le / la collègue",
+  "en": "colleague",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": null
+ },
+ {
+  "id": 461,
+  "fr": "le médecin",
+  "en": "doctor",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "m"
+ },
+ {
+  "id": 462,
+  "fr": "l'infirmier (m) / l'infirmière (f)",
+  "en": "nurse",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": null
+ },
+ {
+  "id": 463,
+  "fr": "le professeur",
+  "en": "teacher / professor",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "m"
+ },
+ {
+  "id": 464,
+  "fr": "l'élève (m/f)",
+  "en": "pupil",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": null
+ },
+ {
+  "id": 465,
+  "fr": "l'étudiant (m) / l'étudiante (f)",
+  "en": "student",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": null
+ },
+ {
+  "id": 466,
+  "fr": "l'avocat (m)",
+  "en": "lawyer / avocado",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "m"
+ },
+ {
+  "id": 467,
+  "fr": "le policier",
+  "en": "police officer",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "m"
+ },
+ {
+  "id": 468,
+  "fr": "l'artiste (m/f)",
+  "en": "artist",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": null
+ },
+ {
+  "id": 469,
+  "fr": "le / la journaliste",
+  "en": "journalist",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": null
+ },
+ {
+  "id": 470,
+  "fr": "le vendeur / la vendeuse",
+  "en": "salesperson",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": null
+ },
+ {
+  "id": 471,
+  "fr": "le serveur / la serveuse",
+  "en": "waiter / waitress",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": null
+ },
+ {
+  "id": 472,
+  "fr": "le client / la cliente",
+  "en": "customer / client",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": null
+ },
+ {
+  "id": 473,
+  "fr": "le directeur / la directrice",
+  "en": "director / manager",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": null
+ },
+ {
+  "id": 474,
+  "fr": "le président",
+  "en": "president",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "m"
+ },
+ {
+  "id": 475,
+  "fr": "le joueur / la joueuse",
+  "en": "player",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": null
+ },
+ {
+  "id": 476,
+  "fr": "l'étranger (m)",
+  "en": "foreigner / abroad",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "m"
+ },
+ {
+  "id": 477,
+  "fr": "l'invité (m)",
+  "en": "guest",
+  "topic": "People & Family",
+  "topicId": "people-family",
+  "gender": "m"
+ },
+ {
+  "id": 478,
+  "fr": "le corps",
+  "en": "body",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "m"
+ },
+ {
+  "id": 479,
+  "fr": "la tête",
+  "en": "head",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "f"
+ },
+ {
+  "id": 480,
+  "fr": "le visage",
+  "en": "face",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "m"
+ },
+ {
+  "id": 481,
+  "fr": "l'œil (m) / les yeux",
+  "en": "eye / eyes",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": null
+ },
+ {
+  "id": 482,
+  "fr": "l'oreille (f)",
+  "en": "ear",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "f"
+ },
+ {
+  "id": 483,
+  "fr": "le nez",
+  "en": "nose",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "m"
+ },
+ {
+  "id": 484,
+  "fr": "la bouche",
+  "en": "mouth",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "f"
+ },
+ {
+  "id": 485,
+  "fr": "la dent",
+  "en": "tooth",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "f"
+ },
+ {
+  "id": 486,
+  "fr": "les cheveux (m)",
+  "en": "hair",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "m"
+ },
+ {
+  "id": 487,
+  "fr": "l'épaule (f)",
+  "en": "shoulder",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "f"
+ },
+ {
+  "id": 488,
+  "fr": "le bras",
+  "en": "arm",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "m"
+ },
+ {
+  "id": 489,
+  "fr": "la main",
+  "en": "hand",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "f"
+ },
+ {
+  "id": 490,
+  "fr": "le doigt",
+  "en": "finger",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "m"
+ },
+ {
+  "id": 491,
+  "fr": "la jambe",
+  "en": "leg",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "f"
+ },
+ {
+  "id": 492,
+  "fr": "le pied",
+  "en": "foot",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "m"
+ },
+ {
+  "id": 493,
+  "fr": "le genou",
+  "en": "knee",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "m"
+ },
+ {
+  "id": 494,
+  "fr": "le dos",
+  "en": "back",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "m"
+ },
+ {
+  "id": 495,
+  "fr": "le ventre",
+  "en": "belly / stomach",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "m"
+ },
+ {
+  "id": 496,
+  "fr": "le cœur",
+  "en": "heart",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "m"
+ },
+ {
+  "id": 497,
+  "fr": "le sang",
+  "en": "blood",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "m"
+ },
+ {
+  "id": 498,
+  "fr": "la peau",
+  "en": "skin",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "f"
+ },
+ {
+  "id": 499,
+  "fr": "la voix",
+  "en": "voice",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "f"
+ },
+ {
+  "id": 500,
+  "fr": "la santé",
+  "en": "health",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "f"
+ },
+ {
+  "id": 501,
+  "fr": "la maladie",
+  "en": "illness / disease",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "f"
+ },
+ {
+  "id": 502,
+  "fr": "la douleur",
+  "en": "pain",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "f"
+ },
+ {
+  "id": 503,
+  "fr": "la fièvre",
+  "en": "fever",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "f"
+ },
+ {
+  "id": 504,
+  "fr": "le médicament",
+  "en": "medicine",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "m"
+ },
+ {
+  "id": 505,
+  "fr": "l'hôpital (m)",
+  "en": "hospital",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "m"
+ },
+ {
+  "id": 506,
+  "fr": "la pharmacie",
+  "en": "pharmacy",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "f"
+ },
+ {
+  "id": 507,
+  "fr": "la vie",
+  "en": "life",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "f"
+ },
+ {
+  "id": 508,
+  "fr": "la mort",
+  "en": "death",
+  "topic": "Body & Health",
+  "topicId": "body-health",
+  "gender": "f"
+ },
+ {
+  "id": 509,
+  "fr": "le temps",
+  "en": "time / weather",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 510,
+  "fr": "l'heure (f)",
+  "en": "hour / time (o'clock)",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "f"
+ },
+ {
+  "id": 511,
+  "fr": "la minute",
+  "en": "minute",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "f"
+ },
+ {
+  "id": 512,
+  "fr": "la seconde",
+  "en": "second",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "f"
+ },
+ {
+  "id": 513,
+  "fr": "le moment",
+  "en": "moment",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 514,
+  "fr": "le jour",
+  "en": "day",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 515,
+  "fr": "la journée",
+  "en": "day (duration)",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "f"
+ },
+ {
+  "id": 516,
+  "fr": "la nuit",
+  "en": "night",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "f"
+ },
+ {
+  "id": 517,
+  "fr": "le matin",
+  "en": "morning",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 518,
+  "fr": "le midi",
+  "en": "noon / midday",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 519,
+  "fr": "l'après-midi (m)",
+  "en": "afternoon",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 520,
+  "fr": "le soir",
+  "en": "evening",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 521,
+  "fr": "la soirée",
+  "en": "evening / party",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "f"
+ },
+ {
+  "id": 522,
+  "fr": "la semaine",
+  "en": "week",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "f"
+ },
+ {
+  "id": 523,
+  "fr": "le week-end",
+  "en": "weekend",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 524,
+  "fr": "le mois",
+  "en": "month",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 525,
+  "fr": "l'an (m)",
+  "en": "year",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 526,
+  "fr": "l'année (f)",
+  "en": "year (duration)",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "f"
+ },
+ {
+  "id": 527,
+  "fr": "le siècle",
+  "en": "century",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 528,
+  "fr": "la saison",
+  "en": "season",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "f"
+ },
+ {
+  "id": 529,
+  "fr": "le printemps",
+  "en": "spring",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 530,
+  "fr": "l'été (m)",
+  "en": "summer",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 531,
+  "fr": "l'automne (m)",
+  "en": "autumn",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 532,
+  "fr": "l'hiver (m)",
+  "en": "winter",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 533,
+  "fr": "lundi",
+  "en": "Monday",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": null
+ },
+ {
+  "id": 534,
+  "fr": "mardi",
+  "en": "Tuesday",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": null
+ },
+ {
+  "id": 535,
+  "fr": "mercredi",
+  "en": "Wednesday",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": null
+ },
+ {
+  "id": 536,
+  "fr": "jeudi",
+  "en": "Thursday",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": null
+ },
+ {
+  "id": 537,
+  "fr": "vendredi",
+  "en": "Friday",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": null
+ },
+ {
+  "id": 538,
+  "fr": "samedi",
+  "en": "Saturday",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": null
+ },
+ {
+  "id": 539,
+  "fr": "dimanche",
+  "en": "Sunday",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": null
+ },
+ {
+  "id": 540,
+  "fr": "janvier",
+  "en": "January",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": null
+ },
+ {
+  "id": 541,
+  "fr": "février",
+  "en": "February",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": null
+ },
+ {
+  "id": 542,
+  "fr": "mars",
+  "en": "March",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": null
+ },
+ {
+  "id": 543,
+  "fr": "avril",
+  "en": "April",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": null
+ },
+ {
+  "id": 544,
+  "fr": "mai",
+  "en": "May",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": null
+ },
+ {
+  "id": 545,
+  "fr": "juin",
+  "en": "June",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": null
+ },
+ {
+  "id": 546,
+  "fr": "juillet",
+  "en": "July",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": null
+ },
+ {
+  "id": 547,
+  "fr": "août",
+  "en": "August",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": null
+ },
+ {
+  "id": 548,
+  "fr": "septembre",
+  "en": "September",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": null
+ },
+ {
+  "id": 549,
+  "fr": "octobre",
+  "en": "October",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": null
+ },
+ {
+  "id": 550,
+  "fr": "novembre",
+  "en": "November",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": null
+ },
+ {
+  "id": 551,
+  "fr": "décembre",
+  "en": "December",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": null
+ },
+ {
+  "id": 552,
+  "fr": "la date",
+  "en": "date",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "f"
+ },
+ {
+  "id": 553,
+  "fr": "l'anniversaire (m)",
+  "en": "birthday / anniversary",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 554,
+  "fr": "la fête",
+  "en": "party / celebration",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "f"
+ },
+ {
+  "id": 555,
+  "fr": "les vacances (f)",
+  "en": "holidays / vacation",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "f"
+ },
+ {
+  "id": 556,
+  "fr": "le rendez-vous",
+  "en": "appointment / date",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 557,
+  "fr": "le passé",
+  "en": "past",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 558,
+  "fr": "le présent",
+  "en": "present",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 559,
+  "fr": "l'avenir (m)",
+  "en": "future",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 560,
+  "fr": "la fois",
+  "en": "time (occurrence)",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "f"
+ },
+ {
+  "id": 561,
+  "fr": "le début",
+  "en": "beginning",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 562,
+  "fr": "la fin",
+  "en": "end",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "f"
+ },
+ {
+  "id": 563,
+  "fr": "le retard",
+  "en": "delay / lateness",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "m"
+ },
+ {
+  "id": 564,
+  "fr": "la montre",
+  "en": "watch",
+  "topic": "Time",
+  "topicId": "time",
+  "gender": "f"
+ },
+ {
+  "id": 565,
+  "fr": "zéro",
+  "en": "zero",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 566,
+  "fr": "un / une",
+  "en": "one",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 567,
+  "fr": "deux",
+  "en": "two",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 568,
+  "fr": "trois",
+  "en": "three",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 569,
+  "fr": "quatre",
+  "en": "four",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 570,
+  "fr": "cinq",
+  "en": "five",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 571,
+  "fr": "six",
+  "en": "six",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 572,
+  "fr": "sept",
+  "en": "seven",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 573,
+  "fr": "huit",
+  "en": "eight",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 574,
+  "fr": "neuf",
+  "en": "nine",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 575,
+  "fr": "dix",
+  "en": "ten",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 576,
+  "fr": "onze",
+  "en": "eleven",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 577,
+  "fr": "douze",
+  "en": "twelve",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 578,
+  "fr": "treize",
+  "en": "thirteen",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 579,
+  "fr": "quatorze",
+  "en": "fourteen",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 580,
+  "fr": "quinze",
+  "en": "fifteen",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 581,
+  "fr": "seize",
+  "en": "sixteen",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 582,
+  "fr": "dix-sept",
+  "en": "seventeen",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 583,
+  "fr": "dix-huit",
+  "en": "eighteen",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 584,
+  "fr": "dix-neuf",
+  "en": "nineteen",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 585,
+  "fr": "vingt",
+  "en": "twenty",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 586,
+  "fr": "trente",
+  "en": "thirty",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 587,
+  "fr": "quarante",
+  "en": "forty",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 588,
+  "fr": "cinquante",
+  "en": "fifty",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 589,
+  "fr": "soixante",
+  "en": "sixty",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 590,
+  "fr": "soixante-dix",
+  "en": "seventy",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 591,
+  "fr": "quatre-vingts",
+  "en": "eighty",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 592,
+  "fr": "quatre-vingt-dix",
+  "en": "ninety",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 593,
+  "fr": "cent",
+  "en": "hundred",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 594,
+  "fr": "mille",
+  "en": "thousand",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": null
+ },
+ {
+  "id": 595,
+  "fr": "le million",
+  "en": "million",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": "m"
+ },
+ {
+  "id": 596,
+  "fr": "la moitié",
+  "en": "half",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": "f"
+ },
+ {
+  "id": 597,
+  "fr": "le quart",
+  "en": "quarter",
+  "topic": "Numbers",
+  "topicId": "numbers",
+  "gender": "m"
+ },
+ {
+  "id": 598,
+  "fr": "la maison",
+  "en": "house / home",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 599,
+  "fr": "l'appartement (m)",
+  "en": "flat / apartment",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 600,
+  "fr": "la chambre",
+  "en": "bedroom / room",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 601,
+  "fr": "la pièce",
+  "en": "room / coin / play",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 602,
+  "fr": "la cuisine",
+  "en": "kitchen / cooking",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 603,
+  "fr": "la salle de bains",
+  "en": "bathroom",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 604,
+  "fr": "le salon",
+  "en": "living room",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 605,
+  "fr": "les toilettes (f)",
+  "en": "toilet",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 606,
+  "fr": "le jardin",
+  "en": "garden",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 607,
+  "fr": "la porte",
+  "en": "door",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 608,
+  "fr": "la fenêtre",
+  "en": "window",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 609,
+  "fr": "le mur",
+  "en": "wall",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 610,
+  "fr": "l'escalier (m)",
+  "en": "stairs",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 611,
+  "fr": "l'étage (m)",
+  "en": "floor / storey",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 612,
+  "fr": "le lit",
+  "en": "bed",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 613,
+  "fr": "la table",
+  "en": "table",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 614,
+  "fr": "la chaise",
+  "en": "chair",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 615,
+  "fr": "le canapé",
+  "en": "sofa",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 616,
+  "fr": "la lampe",
+  "en": "lamp",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 617,
+  "fr": "la clé",
+  "en": "key",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 618,
+  "fr": "la douche",
+  "en": "shower",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 619,
+  "fr": "le frigo",
+  "en": "fridge",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 620,
+  "fr": "l'assiette (f)",
+  "en": "plate",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 621,
+  "fr": "le verre",
+  "en": "glass",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 622,
+  "fr": "la tasse",
+  "en": "cup",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 623,
+  "fr": "la fourchette",
+  "en": "fork",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 624,
+  "fr": "le couteau",
+  "en": "knife",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 625,
+  "fr": "la cuillère",
+  "en": "spoon",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 626,
+  "fr": "la bouteille",
+  "en": "bottle",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 627,
+  "fr": "la boîte",
+  "en": "box / can",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 628,
+  "fr": "le sac",
+  "en": "bag",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 629,
+  "fr": "la lettre",
+  "en": "letter",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 630,
+  "fr": "le papier",
+  "en": "paper",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 631,
+  "fr": "le livre",
+  "en": "book",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 632,
+  "fr": "le stylo",
+  "en": "pen",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 633,
+  "fr": "la photo",
+  "en": "photo",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 634,
+  "fr": "l'ordinateur (m)",
+  "en": "computer",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 635,
+  "fr": "le téléphone",
+  "en": "phone",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 636,
+  "fr": "le portable",
+  "en": "mobile phone",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 637,
+  "fr": "la télé",
+  "en": "TV",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 638,
+  "fr": "l'écran (m)",
+  "en": "screen",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 639,
+  "fr": "la machine",
+  "en": "machine",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 640,
+  "fr": "l'objet (m)",
+  "en": "object",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 641,
+  "fr": "la chose",
+  "en": "thing",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "f"
+ },
+ {
+  "id": 642,
+  "fr": "le truc",
+  "en": "thing / thingy (informal)",
+  "topic": "Home & Objects",
+  "topicId": "home-objects",
+  "gender": "m"
+ },
+ {
+  "id": 643,
+  "fr": "les vêtements (m)",
+  "en": "clothes",
+  "topic": "Clothing",
+  "topicId": "clothing",
+  "gender": "m"
+ },
+ {
+  "id": 644,
+  "fr": "la chemise",
+  "en": "shirt",
+  "topic": "Clothing",
+  "topicId": "clothing",
+  "gender": "f"
+ },
+ {
+  "id": 645,
+  "fr": "le pantalon",
+  "en": "trousers",
+  "topic": "Clothing",
+  "topicId": "clothing",
+  "gender": "m"
+ },
+ {
+  "id": 646,
+  "fr": "la robe",
+  "en": "dress",
+  "topic": "Clothing",
+  "topicId": "clothing",
+  "gender": "f"
+ },
+ {
+  "id": 647,
+  "fr": "la jupe",
+  "en": "skirt",
+  "topic": "Clothing",
+  "topicId": "clothing",
+  "gender": "f"
+ },
+ {
+  "id": 648,
+  "fr": "la veste",
+  "en": "jacket",
+  "topic": "Clothing",
+  "topicId": "clothing",
+  "gender": "f"
+ },
+ {
+  "id": 649,
+  "fr": "le manteau",
+  "en": "coat",
+  "topic": "Clothing",
+  "topicId": "clothing",
+  "gender": "m"
+ },
+ {
+  "id": 650,
+  "fr": "le pull",
+  "en": "jumper / sweater",
+  "topic": "Clothing",
+  "topicId": "clothing",
+  "gender": "m"
+ },
+ {
+  "id": 651,
+  "fr": "le t-shirt",
+  "en": "T-shirt",
+  "topic": "Clothing",
+  "topicId": "clothing",
+  "gender": "m"
+ },
+ {
+  "id": 652,
+  "fr": "la chaussure",
+  "en": "shoe",
+  "topic": "Clothing",
+  "topicId": "clothing",
+  "gender": "f"
+ },
+ {
+  "id": 653,
+  "fr": "la chaussette",
+  "en": "sock",
+  "topic": "Clothing",
+  "topicId": "clothing",
+  "gender": "f"
+ },
+ {
+  "id": 654,
+  "fr": "le chapeau",
+  "en": "hat",
+  "topic": "Clothing",
+  "topicId": "clothing",
+  "gender": "m"
+ },
+ {
+  "id": 655,
+  "fr": "les lunettes (f)",
+  "en": "glasses",
+  "topic": "Clothing",
+  "topicId": "clothing",
+  "gender": "f"
+ },
+ {
+  "id": 656,
+  "fr": "la poche",
+  "en": "pocket",
+  "topic": "Clothing",
+  "topicId": "clothing",
+  "gender": "f"
+ },
+ {
+  "id": 657,
+  "fr": "le parapluie",
+  "en": "umbrella",
+  "topic": "Clothing",
+  "topicId": "clothing",
+  "gender": "m"
+ },
+ {
+  "id": 658,
+  "fr": "la nourriture",
+  "en": "food",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 659,
+  "fr": "le repas",
+  "en": "meal",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 660,
+  "fr": "le petit-déjeuner",
+  "en": "breakfast",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 661,
+  "fr": "le déjeuner",
+  "en": "lunch",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 662,
+  "fr": "le dîner",
+  "en": "dinner",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 663,
+  "fr": "le pain",
+  "en": "bread",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 664,
+  "fr": "le beurre",
+  "en": "butter",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 665,
+  "fr": "le fromage",
+  "en": "cheese",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 666,
+  "fr": "le lait",
+  "en": "milk",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 667,
+  "fr": "l'œuf (m)",
+  "en": "egg",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 668,
+  "fr": "la viande",
+  "en": "meat",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 669,
+  "fr": "le poulet",
+  "en": "chicken",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 670,
+  "fr": "le bœuf",
+  "en": "beef",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 671,
+  "fr": "le porc",
+  "en": "pork",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 672,
+  "fr": "le poisson",
+  "en": "fish",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 673,
+  "fr": "le jambon",
+  "en": "ham",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 674,
+  "fr": "les légumes (m)",
+  "en": "vegetables",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 675,
+  "fr": "le fruit",
+  "en": "fruit",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 676,
+  "fr": "la pomme",
+  "en": "apple",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 677,
+  "fr": "la pomme de terre",
+  "en": "potato",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 678,
+  "fr": "les frites (f)",
+  "en": "chips / fries",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 679,
+  "fr": "la banane",
+  "en": "banana",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 680,
+  "fr": "l'orange (f)",
+  "en": "orange (fruit)",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 681,
+  "fr": "la fraise",
+  "en": "strawberry",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 682,
+  "fr": "la tomate",
+  "en": "tomato",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 683,
+  "fr": "la salade",
+  "en": "salad / lettuce",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 684,
+  "fr": "la carotte",
+  "en": "carrot",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 685,
+  "fr": "l'oignon (m)",
+  "en": "onion",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 686,
+  "fr": "le riz",
+  "en": "rice",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 687,
+  "fr": "les pâtes (f)",
+  "en": "pasta",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 688,
+  "fr": "la soupe",
+  "en": "soup",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 689,
+  "fr": "le sucre",
+  "en": "sugar",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 690,
+  "fr": "le sel",
+  "en": "salt",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 691,
+  "fr": "le poivre",
+  "en": "pepper",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 692,
+  "fr": "l'huile (f)",
+  "en": "oil",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 693,
+  "fr": "le gâteau",
+  "en": "cake",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 694,
+  "fr": "le chocolat",
+  "en": "chocolate",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 695,
+  "fr": "la glace",
+  "en": "ice cream / ice",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 696,
+  "fr": "le dessert",
+  "en": "dessert",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 697,
+  "fr": "l'eau (f)",
+  "en": "water",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 698,
+  "fr": "le café",
+  "en": "coffee / café",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 699,
+  "fr": "le thé",
+  "en": "tea",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 700,
+  "fr": "le vin",
+  "en": "wine",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 701,
+  "fr": "la bière",
+  "en": "beer",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 702,
+  "fr": "le jus",
+  "en": "juice",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 703,
+  "fr": "la boisson",
+  "en": "drink",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 704,
+  "fr": "le restaurant",
+  "en": "restaurant",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 705,
+  "fr": "le menu",
+  "en": "menu / set meal",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "m"
+ },
+ {
+  "id": 706,
+  "fr": "l'addition (f)",
+  "en": "bill (restaurant)",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 707,
+  "fr": "la faim",
+  "en": "hunger",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 708,
+  "fr": "la soif",
+  "en": "thirst",
+  "topic": "Food & Drink",
+  "topicId": "food-drink",
+  "gender": "f"
+ },
+ {
+  "id": 709,
+  "fr": "la ville",
+  "en": "town / city",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "f"
+ },
+ {
+  "id": 710,
+  "fr": "le village",
+  "en": "village",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 711,
+  "fr": "le pays",
+  "en": "country",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 712,
+  "fr": "la campagne",
+  "en": "countryside / campaign",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "f"
+ },
+ {
+  "id": 713,
+  "fr": "la rue",
+  "en": "street",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "f"
+ },
+ {
+  "id": 714,
+  "fr": "la route",
+  "en": "road",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "f"
+ },
+ {
+  "id": 715,
+  "fr": "le chemin",
+  "en": "path / way",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 716,
+  "fr": "la place",
+  "en": "square / seat / space",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "f"
+ },
+ {
+  "id": 717,
+  "fr": "le quartier",
+  "en": "neighbourhood",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 718,
+  "fr": "le pont",
+  "en": "bridge",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 719,
+  "fr": "le magasin",
+  "en": "shop",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 720,
+  "fr": "le marché",
+  "en": "market",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 721,
+  "fr": "le supermarché",
+  "en": "supermarket",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 722,
+  "fr": "la boulangerie",
+  "en": "bakery",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "f"
+ },
+ {
+  "id": 723,
+  "fr": "la banque",
+  "en": "bank",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "f"
+ },
+ {
+  "id": 724,
+  "fr": "la poste",
+  "en": "post office",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "f"
+ },
+ {
+  "id": 725,
+  "fr": "l'église (f)",
+  "en": "church",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "f"
+ },
+ {
+  "id": 726,
+  "fr": "le musée",
+  "en": "museum",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 727,
+  "fr": "le cinéma",
+  "en": "cinema",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 728,
+  "fr": "le parc",
+  "en": "park",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 729,
+  "fr": "l'école (f)",
+  "en": "school",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "f"
+ },
+ {
+  "id": 730,
+  "fr": "l'université (f)",
+  "en": "university",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "f"
+ },
+ {
+  "id": 731,
+  "fr": "le bureau",
+  "en": "office / desk",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 732,
+  "fr": "l'hôtel (m)",
+  "en": "hotel",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 733,
+  "fr": "la gare",
+  "en": "train station",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "f"
+ },
+ {
+  "id": 734,
+  "fr": "l'aéroport (m)",
+  "en": "airport",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 735,
+  "fr": "le train",
+  "en": "train",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 736,
+  "fr": "la voiture",
+  "en": "car",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "f"
+ },
+ {
+  "id": 737,
+  "fr": "le bus",
+  "en": "bus",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 738,
+  "fr": "le métro",
+  "en": "underground / subway",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 739,
+  "fr": "l'avion (m)",
+  "en": "plane",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 740,
+  "fr": "le bateau",
+  "en": "boat",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 741,
+  "fr": "le vélo",
+  "en": "bike",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 742,
+  "fr": "le billet",
+  "en": "ticket / banknote",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 743,
+  "fr": "le voyage",
+  "en": "journey / trip",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 744,
+  "fr": "la valise",
+  "en": "suitcase",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "f"
+ },
+ {
+  "id": 745,
+  "fr": "la carte",
+  "en": "map / card",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "f"
+ },
+ {
+  "id": 746,
+  "fr": "l'adresse (f)",
+  "en": "address",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "f"
+ },
+ {
+  "id": 747,
+  "fr": "le centre",
+  "en": "centre",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 748,
+  "fr": "le côté",
+  "en": "side",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 749,
+  "fr": "le coin",
+  "en": "corner",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 750,
+  "fr": "le bout",
+  "en": "end / bit",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 751,
+  "fr": "le nord",
+  "en": "north",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 752,
+  "fr": "le sud",
+  "en": "south",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 753,
+  "fr": "l'est (m)",
+  "en": "east",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 754,
+  "fr": "l'ouest (m)",
+  "en": "west",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 755,
+  "fr": "la gauche",
+  "en": "left",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "f"
+ },
+ {
+  "id": 756,
+  "fr": "la droite",
+  "en": "right",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "f"
+ },
+ {
+  "id": 757,
+  "fr": "le feu",
+  "en": "fire / traffic light",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 758,
+  "fr": "l'endroit (m)",
+  "en": "place / spot",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 759,
+  "fr": "le monde",
+  "en": "world / people (crowd)",
+  "topic": "Places & Travel",
+  "topicId": "places-travel",
+  "gender": "m"
+ },
+ {
+  "id": 760,
+  "fr": "la nature",
+  "en": "nature",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "f"
+ },
+ {
+  "id": 761,
+  "fr": "le soleil",
+  "en": "sun",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "m"
+ },
+ {
+  "id": 762,
+  "fr": "la lune",
+  "en": "moon",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "f"
+ },
+ {
+  "id": 763,
+  "fr": "l'étoile (f)",
+  "en": "star",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "f"
+ },
+ {
+  "id": 764,
+  "fr": "le ciel",
+  "en": "sky",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "m"
+ },
+ {
+  "id": 765,
+  "fr": "la terre",
+  "en": "earth / ground / land",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "f"
+ },
+ {
+  "id": 766,
+  "fr": "la mer",
+  "en": "sea",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "f"
+ },
+ {
+  "id": 767,
+  "fr": "l'océan (m)",
+  "en": "ocean",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "m"
+ },
+ {
+  "id": 768,
+  "fr": "la plage",
+  "en": "beach",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "f"
+ },
+ {
+  "id": 769,
+  "fr": "la montagne",
+  "en": "mountain",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "f"
+ },
+ {
+  "id": 770,
+  "fr": "la rivière",
+  "en": "river",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "f"
+ },
+ {
+  "id": 771,
+  "fr": "le lac",
+  "en": "lake",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "m"
+ },
+ {
+  "id": 772,
+  "fr": "la forêt",
+  "en": "forest",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "f"
+ },
+ {
+  "id": 773,
+  "fr": "le bois",
+  "en": "wood / woods",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "m"
+ },
+ {
+  "id": 774,
+  "fr": "l'arbre (m)",
+  "en": "tree",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "m"
+ },
+ {
+  "id": 775,
+  "fr": "la fleur",
+  "en": "flower",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "f"
+ },
+ {
+  "id": 776,
+  "fr": "l'herbe (f)",
+  "en": "grass",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "f"
+ },
+ {
+  "id": 777,
+  "fr": "la feuille",
+  "en": "leaf / sheet (of paper)",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "f"
+ },
+ {
+  "id": 778,
+  "fr": "la pierre",
+  "en": "stone",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "f"
+ },
+ {
+  "id": 779,
+  "fr": "l'île (f)",
+  "en": "island",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "f"
+ },
+ {
+  "id": 780,
+  "fr": "l'air (m)",
+  "en": "air",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "m"
+ },
+ {
+  "id": 781,
+  "fr": "le vent",
+  "en": "wind",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "m"
+ },
+ {
+  "id": 782,
+  "fr": "la pluie",
+  "en": "rain",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "f"
+ },
+ {
+  "id": 783,
+  "fr": "la neige",
+  "en": "snow",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "f"
+ },
+ {
+  "id": 784,
+  "fr": "le nuage",
+  "en": "cloud",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "m"
+ },
+ {
+  "id": 785,
+  "fr": "le froid",
+  "en": "cold",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "m"
+ },
+ {
+  "id": 786,
+  "fr": "la chaleur",
+  "en": "heat",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "f"
+ },
+ {
+  "id": 787,
+  "fr": "la lumière",
+  "en": "light",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "f"
+ },
+ {
+  "id": 788,
+  "fr": "l'animal (m)",
+  "en": "animal",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "m"
+ },
+ {
+  "id": 789,
+  "fr": "le chien",
+  "en": "dog",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "m"
+ },
+ {
+  "id": 790,
+  "fr": "le chat",
+  "en": "cat",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "m"
+ },
+ {
+  "id": 791,
+  "fr": "le cheval",
+  "en": "horse",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "m"
+ },
+ {
+  "id": 792,
+  "fr": "l'oiseau (m)",
+  "en": "bird",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "m"
+ },
+ {
+  "id": 793,
+  "fr": "la vache",
+  "en": "cow",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "f"
+ },
+ {
+  "id": 794,
+  "fr": "le cochon",
+  "en": "pig",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "m"
+ },
+ {
+  "id": 795,
+  "fr": "le mouton",
+  "en": "sheep",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "m"
+ },
+ {
+  "id": 796,
+  "fr": "la souris",
+  "en": "mouse",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "f"
+ },
+ {
+  "id": 797,
+  "fr": "l'insecte (m)",
+  "en": "insect",
+  "topic": "Nature & Animals",
+  "topicId": "nature-animals",
+  "gender": "m"
+ },
+ {
+  "id": 798,
+  "fr": "le travail",
+  "en": "work / job",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 799,
+  "fr": "l'entreprise (f)",
+  "en": "company / business",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "f"
+ },
+ {
+  "id": 800,
+  "fr": "le projet",
+  "en": "project",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 801,
+  "fr": "la réunion",
+  "en": "meeting",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "f"
+ },
+ {
+  "id": 802,
+  "fr": "l'argent (m)",
+  "en": "money / silver",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 803,
+  "fr": "le prix",
+  "en": "price / prize",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 804,
+  "fr": "le cours",
+  "en": "class / lesson / course",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 805,
+  "fr": "l'examen (m)",
+  "en": "exam",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 806,
+  "fr": "le devoir",
+  "en": "duty / homework",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 807,
+  "fr": "la question",
+  "en": "question",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "f"
+ },
+ {
+  "id": 808,
+  "fr": "la réponse",
+  "en": "answer",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "f"
+ },
+ {
+  "id": 809,
+  "fr": "l'exemple (m)",
+  "en": "example",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 810,
+  "fr": "la langue",
+  "en": "language / tongue",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "f"
+ },
+ {
+  "id": 811,
+  "fr": "le mot",
+  "en": "word",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 812,
+  "fr": "la phrase",
+  "en": "sentence",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "f"
+ },
+ {
+  "id": 813,
+  "fr": "la page",
+  "en": "page",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "f"
+ },
+ {
+  "id": 814,
+  "fr": "l'histoire (f)",
+  "en": "story / history",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "f"
+ },
+ {
+  "id": 815,
+  "fr": "le nom",
+  "en": "name / noun",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 816,
+  "fr": "le prénom",
+  "en": "first name",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 817,
+  "fr": "le numéro",
+  "en": "number (phone, room...)",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 818,
+  "fr": "le nombre",
+  "en": "number (quantity)",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 819,
+  "fr": "la guerre",
+  "en": "war",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "f"
+ },
+ {
+  "id": 820,
+  "fr": "la paix",
+  "en": "peace",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "f"
+ },
+ {
+  "id": 821,
+  "fr": "la police",
+  "en": "police",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "f"
+ },
+ {
+  "id": 822,
+  "fr": "l'accident (m)",
+  "en": "accident",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 823,
+  "fr": "le problème",
+  "en": "problem",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 824,
+  "fr": "la solution",
+  "en": "solution",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "f"
+ },
+ {
+  "id": 825,
+  "fr": "le groupe",
+  "en": "group",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 826,
+  "fr": "l'équipe (f)",
+  "en": "team",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "f"
+ },
+ {
+  "id": 827,
+  "fr": "le jeu",
+  "en": "game",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 828,
+  "fr": "le sport",
+  "en": "sport",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 829,
+  "fr": "le foot",
+  "en": "football",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 830,
+  "fr": "la musique",
+  "en": "music",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "f"
+ },
+ {
+  "id": 831,
+  "fr": "la chanson",
+  "en": "song",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "f"
+ },
+ {
+  "id": 832,
+  "fr": "le film",
+  "en": "film / movie",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 833,
+  "fr": "le journal",
+  "en": "newspaper / diary",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 834,
+  "fr": "les infos (f)",
+  "en": "the news",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "f"
+ },
+ {
+  "id": 835,
+  "fr": "la nouvelle",
+  "en": "piece of news / short story",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "f"
+ },
+ {
+  "id": 836,
+  "fr": "le message",
+  "en": "message",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 837,
+  "fr": "le mail",
+  "en": "email",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 838,
+  "fr": "internet (m)",
+  "en": "internet",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 839,
+  "fr": "le site",
+  "en": "website / site",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 840,
+  "fr": "l'application (f)",
+  "en": "app / application",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "f"
+ },
+ {
+  "id": 841,
+  "fr": "le service",
+  "en": "service / favour",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 842,
+  "fr": "les courses (f)",
+  "en": "shopping (groceries)",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "f"
+ },
+ {
+  "id": 843,
+  "fr": "le cadeau",
+  "en": "gift / present",
+  "topic": "Work, School & Society",
+  "topicId": "work-school-society",
+  "gender": "m"
+ },
+ {
+  "id": 844,
+  "fr": "l'idée (f)",
+  "en": "idea",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "f"
+ },
+ {
+  "id": 845,
+  "fr": "le souvenir",
+  "en": "memory / souvenir",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "m"
+ },
+ {
+  "id": 846,
+  "fr": "le rêve",
+  "en": "dream",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "m"
+ },
+ {
+  "id": 847,
+  "fr": "l'amour (m)",
+  "en": "love",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "m"
+ },
+ {
+  "id": 848,
+  "fr": "l'amitié (f)",
+  "en": "friendship",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "f"
+ },
+ {
+  "id": 849,
+  "fr": "la joie",
+  "en": "joy",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "f"
+ },
+ {
+  "id": 850,
+  "fr": "le bonheur",
+  "en": "happiness",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "m"
+ },
+ {
+  "id": 851,
+  "fr": "la peur",
+  "en": "fear",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "f"
+ },
+ {
+  "id": 852,
+  "fr": "le plaisir",
+  "en": "pleasure",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "m"
+ },
+ {
+  "id": 853,
+  "fr": "la chance",
+  "en": "luck / chance",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "f"
+ },
+ {
+  "id": 854,
+  "fr": "l'espoir (m)",
+  "en": "hope",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "m"
+ },
+ {
+  "id": 855,
+  "fr": "la vérité",
+  "en": "truth",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "f"
+ },
+ {
+  "id": 856,
+  "fr": "le mensonge",
+  "en": "lie",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "m"
+ },
+ {
+  "id": 857,
+  "fr": "la liberté",
+  "en": "freedom",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "f"
+ },
+ {
+  "id": 858,
+  "fr": "le besoin",
+  "en": "need",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "m"
+ },
+ {
+  "id": 859,
+  "fr": "l'envie (f)",
+  "en": "desire / urge",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "f"
+ },
+ {
+  "id": 860,
+  "fr": "le choix",
+  "en": "choice",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "m"
+ },
+ {
+  "id": 861,
+  "fr": "la décision",
+  "en": "decision",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "f"
+ },
+ {
+  "id": 862,
+  "fr": "l'avis (m)",
+  "en": "opinion",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "m"
+ },
+ {
+  "id": 863,
+  "fr": "le conseil",
+  "en": "advice / council",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "m"
+ },
+ {
+  "id": 864,
+  "fr": "l'erreur (f)",
+  "en": "mistake",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "f"
+ },
+ {
+  "id": 865,
+  "fr": "la raison",
+  "en": "reason",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "f"
+ },
+ {
+  "id": 866,
+  "fr": "le résultat",
+  "en": "result",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "m"
+ },
+ {
+  "id": 867,
+  "fr": "le but",
+  "en": "goal / aim",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "m"
+ },
+ {
+  "id": 868,
+  "fr": "la façon",
+  "en": "way / manner",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "f"
+ },
+ {
+  "id": 869,
+  "fr": "la partie",
+  "en": "part / game (round)",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "f"
+ },
+ {
+  "id": 870,
+  "fr": "le sens",
+  "en": "sense / meaning / direction",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "m"
+ },
+ {
+  "id": 871,
+  "fr": "le bruit",
+  "en": "noise",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "m"
+ },
+ {
+  "id": 872,
+  "fr": "le silence",
+  "en": "silence",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "m"
+ },
+ {
+  "id": 873,
+  "fr": "la couleur",
+  "en": "colour",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "f"
+ },
+ {
+  "id": 874,
+  "fr": "la taille",
+  "en": "size / height / waist",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "f"
+ },
+ {
+  "id": 875,
+  "fr": "le poids",
+  "en": "weight",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "m"
+ },
+ {
+  "id": 876,
+  "fr": "la différence",
+  "en": "difference",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "f"
+ },
+ {
+  "id": 877,
+  "fr": "le changement",
+  "en": "change",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "m"
+ },
+ {
+  "id": 878,
+  "fr": "l'aide (f)",
+  "en": "help",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "f"
+ },
+ {
+  "id": 879,
+  "fr": "l'occasion (f)",
+  "en": "opportunity / occasion",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "f"
+ },
+ {
+  "id": 880,
+  "fr": "la surprise",
+  "en": "surprise",
+  "topic": "Ideas & Feelings",
+  "topicId": "ideas-feelings",
+  "gender": "f"
+ },
+ {
+  "id": 881,
+  "fr": "bon / bonne",
+  "en": "good",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 882,
+  "fr": "mauvais / mauvaise",
+  "en": "bad",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 883,
+  "fr": "grand / grande",
+  "en": "big / tall / great",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 884,
+  "fr": "petit / petite",
+  "en": "small / little",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 885,
+  "fr": "beau / belle",
+  "en": "beautiful / handsome",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 886,
+  "fr": "joli / jolie",
+  "en": "pretty",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 887,
+  "fr": "laid / laide",
+  "en": "ugly",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 888,
+  "fr": "nouveau / nouvelle",
+  "en": "new",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 889,
+  "fr": "neuf / neuve",
+  "en": "brand new",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 890,
+  "fr": "vieux / vieille",
+  "en": "old",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 891,
+  "fr": "jeune",
+  "en": "young",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 892,
+  "fr": "ancien / ancienne",
+  "en": "old / former",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 893,
+  "fr": "long / longue",
+  "en": "long",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 894,
+  "fr": "court / courte",
+  "en": "short",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 895,
+  "fr": "haut / haute",
+  "en": "high / tall",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 896,
+  "fr": "bas / basse",
+  "en": "low",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 897,
+  "fr": "gros / grosse",
+  "en": "big / fat",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 898,
+  "fr": "mince",
+  "en": "thin / slim",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 899,
+  "fr": "large",
+  "en": "wide",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 900,
+  "fr": "lourd / lourde",
+  "en": "heavy",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 901,
+  "fr": "léger / légère",
+  "en": "light (weight)",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 902,
+  "fr": "fort / forte",
+  "en": "strong / loud",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 903,
+  "fr": "faible",
+  "en": "weak",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 904,
+  "fr": "rapide",
+  "en": "fast",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 905,
+  "fr": "lent / lente",
+  "en": "slow",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 906,
+  "fr": "chaud / chaude",
+  "en": "hot / warm",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 907,
+  "fr": "froid / froide",
+  "en": "cold",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 908,
+  "fr": "frais / fraîche",
+  "en": "fresh / cool",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 909,
+  "fr": "doux / douce",
+  "en": "soft / sweet / mild",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 910,
+  "fr": "dur / dure",
+  "en": "hard",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 911,
+  "fr": "facile",
+  "en": "easy",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 912,
+  "fr": "difficile",
+  "en": "difficult",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 913,
+  "fr": "simple",
+  "en": "simple",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 914,
+  "fr": "compliqué / compliquée",
+  "en": "complicated",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 915,
+  "fr": "possible",
+  "en": "possible",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 916,
+  "fr": "impossible",
+  "en": "impossible",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 917,
+  "fr": "important / importante",
+  "en": "important",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 918,
+  "fr": "nécessaire",
+  "en": "necessary",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 919,
+  "fr": "utile",
+  "en": "useful",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 920,
+  "fr": "inutile",
+  "en": "useless",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 921,
+  "fr": "vrai / vraie",
+  "en": "true / real",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 922,
+  "fr": "faux / fausse",
+  "en": "false / wrong",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 923,
+  "fr": "juste",
+  "en": "fair / right / just",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 924,
+  "fr": "clair / claire",
+  "en": "clear / light (colour)",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 925,
+  "fr": "propre",
+  "en": "clean / own",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 926,
+  "fr": "sale",
+  "en": "dirty",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 927,
+  "fr": "plein / pleine",
+  "en": "full",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 928,
+  "fr": "vide",
+  "en": "empty",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 929,
+  "fr": "riche",
+  "en": "rich",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 930,
+  "fr": "pauvre",
+  "en": "poor",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 931,
+  "fr": "cher / chère",
+  "en": "expensive / dear",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 932,
+  "fr": "gratuit / gratuite",
+  "en": "free (of charge)",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 933,
+  "fr": "libre",
+  "en": "free / available",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 934,
+  "fr": "occupé / occupée",
+  "en": "busy / occupied",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 935,
+  "fr": "prêt / prête",
+  "en": "ready",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 936,
+  "fr": "fatigué / fatiguée",
+  "en": "tired",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 937,
+  "fr": "malade",
+  "en": "ill / sick",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 938,
+  "fr": "content / contente",
+  "en": "happy / pleased",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 939,
+  "fr": "heureux / heureuse",
+  "en": "happy",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 940,
+  "fr": "triste",
+  "en": "sad",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 941,
+  "fr": "fâché / fâchée",
+  "en": "angry",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 942,
+  "fr": "calme",
+  "en": "calm / quiet",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 943,
+  "fr": "tranquille",
+  "en": "quiet / peaceful",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 944,
+  "fr": "gentil / gentille",
+  "en": "kind / nice",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 945,
+  "fr": "méchant / méchante",
+  "en": "nasty / mean",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 946,
+  "fr": "sympa",
+  "en": "nice / friendly (informal)",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 947,
+  "fr": "drôle",
+  "en": "funny",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 948,
+  "fr": "sérieux / sérieuse",
+  "en": "serious",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 949,
+  "fr": "intelligent / intelligente",
+  "en": "intelligent",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 950,
+  "fr": "bête",
+  "en": "stupid",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 951,
+  "fr": "fou / folle",
+  "en": "mad / crazy",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 952,
+  "fr": "poli / polie",
+  "en": "polite",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 953,
+  "fr": "seul / seule",
+  "en": "alone / only",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 954,
+  "fr": "premier / première",
+  "en": "first",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 955,
+  "fr": "dernier / dernière",
+  "en": "last",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 956,
+  "fr": "prochain / prochaine",
+  "en": "next",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 957,
+  "fr": "suivant / suivante",
+  "en": "following",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 958,
+  "fr": "sûr / sûre",
+  "en": "sure / safe",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 959,
+  "fr": "normal / normale",
+  "en": "normal",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 960,
+  "fr": "bizarre",
+  "en": "weird / odd",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 961,
+  "fr": "différent / différente",
+  "en": "different",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 962,
+  "fr": "pareil / pareille",
+  "en": "the same / similar",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 963,
+  "fr": "moderne",
+  "en": "modern",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 964,
+  "fr": "célèbre",
+  "en": "famous",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 965,
+  "fr": "connu / connue",
+  "en": "known / well-known",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 966,
+  "fr": "français / française",
+  "en": "French",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 967,
+  "fr": "anglais / anglaise",
+  "en": "English",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 968,
+  "fr": "étranger / étrangère",
+  "en": "foreign",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 969,
+  "fr": "blanc / blanche",
+  "en": "white",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 970,
+  "fr": "noir / noire",
+  "en": "black",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 971,
+  "fr": "rouge",
+  "en": "red",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 972,
+  "fr": "bleu / bleue",
+  "en": "blue",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 973,
+  "fr": "vert / verte",
+  "en": "green",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 974,
+  "fr": "jaune",
+  "en": "yellow",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 975,
+  "fr": "orange",
+  "en": "orange (colour)",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 976,
+  "fr": "rose",
+  "en": "pink",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 977,
+  "fr": "violet / violette",
+  "en": "purple",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 978,
+  "fr": "gris / grise",
+  "en": "grey",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 979,
+  "fr": "marron",
+  "en": "brown",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 980,
+  "fr": "meilleur / meilleure",
+  "en": "better / best",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 981,
+  "fr": "excellent / excellente",
+  "en": "excellent",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 982,
+  "fr": "parfait / parfaite",
+  "en": "perfect",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 983,
+  "fr": "magnifique",
+  "en": "magnificent / wonderful",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 984,
+  "fr": "terrible",
+  "en": "terrible",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 985,
+  "fr": "agréable",
+  "en": "pleasant",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 986,
+  "fr": "intéressant / intéressante",
+  "en": "interesting",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 987,
+  "fr": "ennuyeux / ennuyeuse",
+  "en": "boring",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 988,
+  "fr": "amusant / amusante",
+  "en": "fun / amusing",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 989,
+  "fr": "dangereux / dangereuse",
+  "en": "dangerous",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 990,
+  "fr": "proche",
+  "en": "near / close",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 991,
+  "fr": "mort / morte",
+  "en": "dead",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 992,
+  "fr": "marié / mariée",
+  "en": "married",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 993,
+  "fr": "ouvert / ouverte",
+  "en": "open",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 994,
+  "fr": "fermé / fermée",
+  "en": "closed",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 995,
+  "fr": "sec / sèche",
+  "en": "dry",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 996,
+  "fr": "capable",
+  "en": "capable / able",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 997,
+  "fr": "surpris / surprise",
+  "en": "surprised",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 998,
+  "fr": "inquiet / inquiète",
+  "en": "worried",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 999,
+  "fr": "amoureux / amoureuse",
+  "en": "in love",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ },
+ {
+  "id": 1000,
+  "fr": "déçu / déçue",
+  "en": "disappointed",
+  "topic": "Adjectives",
+  "topicId": "adjectives",
+  "gender": null
+ }
+]
