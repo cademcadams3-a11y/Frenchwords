@@ -17,7 +17,8 @@ test.skip(!existsSync(join(DIST, 'speed')) || !SUPABASE, 'needs the build and VI
 const b64 = (o: object) => Buffer.from(JSON.stringify(o)).toString('base64url');
 const USER = { id: '11111111-2222-4333-8444-555555555555', email: 'player@example.com', aud: 'authenticated', role: 'authenticated' };
 
-test('sign in with a code, then saved games are backed up and a tap on the sheet never starts a game', async () => {
+for (const how of ['code', 'link'] as const)
+test(`sign in with a ${how}, then saved games are backed up and a tap on the sheet never starts a game`, async () => {
   const server = await serveDist(DIST);
   const dir = mkdtempSync(join(tmpdir(), 'fr1000-acct-'));
   const context = await chromium.launchPersistentContext(join(dir, 'profile'), {
@@ -83,11 +84,19 @@ test('sign in with a code, then saved games are backed up and a tap on the sheet
   await expect(page.locator('#codeNote')).toContainText('player@example.com');
   expect(calls.find((c) => c.path === '/auth/v1/otp')?.body).toMatchObject({ email: 'player@example.com', create_user: true });
 
-  await page.locator('#acctCode').fill('123 456');
+  if (how === 'code') await page.locator('#acctCode').fill('123 456');
+  else {
+    await page.locator('#acctCode').fill('https://evil.example/auth/v1/verify?token=0123456789abcdef&type=magiclink');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#acctErr')).toHaveText("That isn't the sign-in link from our email.");
+    await page.locator('#acctCode').fill(`${SUPABASE}/auth/v1/verify?token=pasted0123456789abcdef&type=magiclink&redirect_to=https://example.github.io/Frenchwords/speed/`);
+  }
   await page.keyboard.press('Enter');
   await expect(page.locator('#acctWho')).toHaveText('player@example.com');
   await expect(page.locator('#acctState')).toContainText('Synced just now');
-  expect(calls.find((c) => c.path === '/auth/v1/verify')?.body).toMatchObject({ email: 'player@example.com', token: '123456', type: 'email' });
+  expect(calls.find((c) => c.path === '/auth/v1/verify')?.body).toMatchObject(
+    how === 'code' ? { email: 'player@example.com', token: '123456', type: 'email' } : { token_hash: 'pasted0123456789abcdef', type: 'magiclink' },
+  );
 
   // The saved game went to the server, then the missed words.
   const sent = calls.find((c) => c.path === '/rest/v1/game_results' && c.method === 'POST')?.body as { id: string; score: number }[];

@@ -67,3 +67,25 @@ export function cleanEmail(text: string): string | null {
   const e = text.trim().toLowerCase();
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : null;
 }
+
+export type LinkType = 'magiclink' | 'signup' | 'email';
+/**
+ * The sign-in link from Supabase's standard email, pasted into the game (copied, not tapped:
+ * tapping uses it up in Safari). Only links to this game's Supabase project are accepted.
+ * The link looks like https://<project>.supabase.co/auth/v1/verify?token=…&type=magiclink&redirect_to=…
+ */
+export function parseSignInLink(text: string, projectUrl: string): { tokenHash: string; type: LinkType } | null {
+  const raw = text.trim().match(/https?:\/\/\S+/)?.[0];
+  if (!raw) return null;
+  let u: URL;
+  try {
+    u = new URL(raw.replace(/&amp;/g, '&'));
+  } catch {
+    return null;
+  }
+  if (u.origin !== new URL(projectUrl).origin || !u.pathname.endsWith('/auth/v1/verify')) return null;
+  const tokenHash = u.searchParams.get('token') ?? u.searchParams.get('token_hash');
+  if (!tokenHash || !/^[\w-]{10,}$/.test(tokenHash)) return null;
+  const t = u.searchParams.get('type');
+  return { tokenHash, type: t === 'signup' ? 'signup' : t === 'magiclink' ? 'magiclink' : 'email' };
+}

@@ -4,7 +4,7 @@
  * Row-level security on the server limits every call to the signed-in player's own rows.
  */
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import type { GameRecord } from './merge';
+import type { GameRecord, LinkType } from './merge';
 import { AUTH_KEY } from './sync';
 
 const url = import.meta.env.VITE_SUPABASE_URL as string;
@@ -28,6 +28,14 @@ export async function verifyCode(email: string, token: string): Promise<{ id: st
   if (error) throw error;
   if (!data.user) throw new Error('No account came back');
   return { id: data.user.id, email: data.user.email ?? email };
+}
+
+/** Signs in with the link from the email (its token), pasted into the game. */
+export async function verifyLink(tokenHash: string, type: LinkType): Promise<{ id: string; email: string }> {
+  const { data, error } = await client().auth.verifyOtp({ token_hash: tokenHash, type });
+  if (error) throw error;
+  if (!data.user) throw new Error('No account came back');
+  return { id: data.user.id, email: data.user.email ?? '' };
 }
 
 /** The signed-in player, from the saved session (refreshed when needed), or null. */

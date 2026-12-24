@@ -4,7 +4,7 @@
  * outbox until the phone is online and signed in. Playing never waits for the network.
  */
 import { createStore, get, set, update } from 'idb-keyval';
-import { mergeMissed, nextCursor, unionGames, type GameRecord } from './merge';
+import { mergeMissed, nextCursor, unionGames, type GameRecord, type LinkType } from './merge';
 
 /** Where the Supabase library keeps the sign-in session (localStorage). */
 export const AUTH_KEY = 'fr1000-speed-auth';
@@ -87,10 +87,13 @@ export async function sendCode(email: string): Promise<void> {
   await (await cloud()).sendCode(email);
 }
 
-export async function verifyCode(email: string, code: string): Promise<void> {
-  const user = await (await cloud()).verifyCode(email, code);
-  await set(K.email, user.email, store);
-  setStatus({ email: user.email, state: 'idle' });
+/** Signs in with the code from the email, or with the link from it (pasted). */
+export async function verifyCode(email: string, proof: { code: string } | { tokenHash: string; type: LinkType }): Promise<void> {
+  const c = await cloud();
+  const user = 'code' in proof ? await c.verifyCode(email, proof.code) : await c.verifyLink(proof.tokenHash, proof.type);
+  const who = user.email || email;
+  await set(K.email, who, store);
+  setStatus({ email: who, state: 'idle' });
   await syncNow();
 }
 

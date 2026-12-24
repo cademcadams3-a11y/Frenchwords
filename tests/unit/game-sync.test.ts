@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SyncStatus } from '../../src/game/sync';
-import { bestScore, cleanCode, cleanEmail, mergeMissed, nextCursor, unionGames, type GameRecord } from '../../src/game/merge';
+import { bestScore, cleanCode, cleanEmail, mergeMissed, nextCursor, parseSignInLink, unionGames, type GameRecord } from '../../src/game/merge';
 
 /* ---------- Fakes: IndexedDB (idb-keyval), the Supabase calls, the browser ---------- */
 const db = new Map<string, unknown>();
@@ -87,6 +87,21 @@ describe('combining games from two devices (pure)', () => {
     expect(cleanCode('12345678')).toBe('12345678');
     expect(cleanEmail('  Me@Example.COM ')).toBe('me@example.com');
     expect(cleanEmail('me@example')).toBeNull();
+  });
+});
+
+describe('the sign-in link from the email, pasted', () => {
+  const P = 'https://abcd.supabase.co';
+  const link = `${P}/auth/v1/verify?token=0123456789abcdef0123456789abcdef&type=magiclink&redirect_to=https://x.github.io/Frenchwords/speed/`;
+  it('gives the token and type', () => {
+    expect(parseSignInLink(link, P)).toEqual({ tokenHash: '0123456789abcdef0123456789abcdef', type: 'magiclink' });
+    expect(parseSignInLink(`  Log in: ${link.replace('magiclink', 'signup').replace(/&/g, '&amp;')} `, P)).toEqual({ tokenHash: '0123456789abcdef0123456789abcdef', type: 'signup' });
+  });
+  it('refuses other sites, other pages, and links without a token', () => {
+    expect(parseSignInLink(link.replace(P, 'https://evil.example'), P)).toBeNull();
+    expect(parseSignInLink(link.replace('/verify', '/other'), P)).toBeNull();
+    expect(parseSignInLink(`${P}/auth/v1/verify?type=magiclink`, P)).toBeNull();
+    expect(parseSignInLink('123456', P)).toBeNull();
   });
 });
 

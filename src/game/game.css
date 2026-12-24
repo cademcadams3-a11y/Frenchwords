@@ -332,7 +332,6 @@ b, h1, .display { font-family: var(--display); }
 .sheet-status { color: var(--muted); font-size: 14px; }
 .sheet-form { display: flex; flex-direction: column; gap: 10px; }
 .sheet input { min-height: 48px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--panel-line); background: var(--bg); color: var(--ink); font: 17px system-ui, -apple-system, sans-serif; }
-#acctCode { font: 700 24px var(--display); letter-spacing: 0.3em; text-align: center; }
 .btn { width: 100%; min-height: 48px; border: 0; border-radius: 14px; background: var(--card); color: var(--ink); font: 700 16px var(--display); cursor: pointer; }
 .btn:disabled { opacity: 0.6; cursor: default; }
 .link { min-height: 44px; border: 0; background: none; color: var(--blue); font: 600 14px system-ui, -apple-system, sans-serif; cursor: pointer; }

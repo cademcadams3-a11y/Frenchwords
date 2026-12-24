@@ -14,7 +14,7 @@ import { Mic, type Utterance } from '../voice/mic';
 import { matchesLoose, rivalsFor, spokenForms } from '../voice/match';
 import { cleanTranscript, loadVoice, MODEL_MB, onVoiceStatus, setVoiceBase, voiceLoadPct, voiceStatus, voiceSupported, type Checker } from '../voice/whisper';
 import { AVATAR_SVG, ICON, popShield, setEffect, setPose } from './avatar';
-import { bestScore, cleanCode, cleanEmail, type GameRecord } from './merge';
+import { bestScore, cleanCode, cleanEmail, parseSignInLink, type GameRecord } from './merge';
 import { cloudConfigured, initSync, localGames, onSyncError, onSyncStatus, onSyncedData, recordGame, sendCode, signOut, syncNow, verifyCode, type SyncStatus } from './sync';
 import {
   CLOCK_MS,
@@ -618,7 +618,7 @@ function signInError(e: unknown): string {
   const code = (e as { status?: number })?.status;
   if (!navigator.onLine) return "You're offline. Connect to the internet to sign in.";
   if (code === 429 || /rate limit|too many|seconds/i.test(msg)) return 'Too many tries. Wait a minute, then try again.';
-  if (/expired|invalid|token/i.test(msg)) return "That code didn't work. Check it, or ask for a new one.";
+  if (/expired|invalid|token|otp/i.test(msg)) return "That didn't work. It may be used up or expired: tap Use a different email to get a new one.";
   return "Something went wrong. Check your connection and try again.";
 }
 
@@ -661,7 +661,7 @@ if (cloudConfigured) {
       try {
         await sendCode(email);
         acctEmail = email;
-        $('codeNote').textContent = `We sent a code to ${email}. Type it here.`;
+        $('codeNote').textContent = `We emailed ${email}. Press and hold the sign-in link in the email, tap Copy Link, and paste it here. (Don't tap the link itself.) If the email has a code, type that instead.`;
         $('emailForm').hidden = true;
         $('codeForm').hidden = false;
         ($('acctCode') as HTMLInputElement).value = '';
@@ -674,15 +674,17 @@ if (cloudConfigured) {
 
   $('codeForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    const code = cleanCode(($('acctCode') as HTMLInputElement).value);
-    if (!code) {
-      $('acctErr').textContent = 'Type the code from the email.';
+    const typed = ($('acctCode') as HTMLInputElement).value;
+    const link = parseSignInLink(typed, import.meta.env.VITE_SUPABASE_URL!);
+    const code = link ? null : cleanCode(typed);
+    if (!link && !code) {
+      $('acctErr').textContent = /https?:/.test(typed) ? "That isn't the sign-in link from our email." : 'Paste the link from the email, or type its code.';
       return;
     }
     $('acctErr').textContent = '';
     void busy($('codeForm').querySelector('button')!, 'Signing in…', async () => {
       try {
-        await verifyCode(acctEmail, code);
+        await verifyCode(acctEmail, link ?? { code: code! });
         $('emailForm').hidden = false;
         $('codeForm').hidden = true;
         $('acctClose').focus();
