@@ -1,5 +1,9 @@
 # Changelog
 
+## Flashcard app: topic chips have full-size tap areas
+
+- Rows of topic chips (Home, Quick Sort and Speed Round) are 2px further apart (8 → 10px). Before, each chip's invisible 44px tap area overlapped the next row's by under a pixel, so a tap at the very bottom edge of a chip could pick the chip below. This fixes the last failing end-to-end test ("touch targets are at least 44×44px").
+
 ## French 1000 Speed: sign in, back up and sync (Supabase)
 
 Step 2 of `docs/BACKEND_PLAN.md`. Optional: the game works exactly as before for a player who never signs in, and then nothing is sent anywhere.
