@@ -122,6 +122,18 @@ export async function signOut(): Promise<void> {
   setStatus({ state: 'off', email: '', pending: games.length, at: 0 });
 }
 
+/**
+ * Deletes the account and everything in it on the server, then signs this phone out.
+ * Games on this phone stay, and aren't sent again unless the player signs in later.
+ */
+export async function deleteAccount(): Promise<void> {
+  if (!navigator.onLine) throw Object.assign(new Error('offline'), { code: 'offline' });
+  await (await cloud()).deleteAccount();
+  await signOut();
+  await set(K.outbox, [], store).catch(() => {});
+  setStatus({ pending: 0 });
+}
+
 /* ---------- Sync ---------- */
 let running: Promise<void> | null = null;
 

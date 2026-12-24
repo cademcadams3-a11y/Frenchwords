@@ -342,7 +342,10 @@ b, h1, .display { font-family: var(--display); }
 .btn { width: 100%; min-height: 48px; border: 0; border-radius: 14px; background: var(--card); color: var(--ink); font: 700 16px var(--display); cursor: pointer; }
 .btn:disabled { opacity: 0.6; cursor: default; }
 .link { min-height: 44px; border: 0; background: none; color: var(--blue); font: 600 14px system-ui, -apple-system, sans-serif; cursor: pointer; }
-#acctIn { display: flex; flex-direction: column; }
+#acctIn, #acctDel { display: flex; flex-direction: column; }
+#acctDel[hidden] { display: none; }
+.link.danger { color: var(--red); }
+.btn.danger { background: var(--red-deep); }
 #acctIn[hidden], .sheet-form[hidden] { display: none; }
 .sheet-err { margin: 10px 0 0; min-height: 18px; color: var(--red); font-size: 14px; }
 .sheet-err:empty { min-height: 0; margin: 0; }

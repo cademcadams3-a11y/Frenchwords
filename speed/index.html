@@ -133,7 +133,15 @@
       <p class="sheet-p sheet-status" id="acctState"></p>
       <button type="button" class="btn" id="syncNow">Sync now</button>
       <button type="button" class="link" id="signOut">Sign out on this phone</button>
+      <button type="button" class="link danger" id="delAsk">Delete my account</button>
     </div>
+    <div id="acctDel" hidden>
+      <p class="sheet-p"><b>Delete your account?</b> This removes your account and every game saved in it, from every device. It can't be undone.</p>
+      <p class="sheet-p sheet-status">Games already on this phone stay here.</p>
+      <button type="button" class="btn danger" id="delYes">Delete my account</button>
+      <button type="button" class="link" id="delNo">Cancel</button>
+    </div>
+    <p class="sheet-p sheet-note" id="acctDone" aria-live="polite"></p>
     <p class="sheet-err" id="acctErr" role="alert"></p>
     <p class="sheet-small">Only game results are saved: scores, streaks and missed words. Never your voice.</p>
   </div>

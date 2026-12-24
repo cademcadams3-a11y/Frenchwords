@@ -18,6 +18,7 @@ Step 2 of `docs/BACKEND_PLAN.md`. Optional: the game works exactly as before for
 - The project's URL and publishable key are in `.env`. Both are public by design.
 - Signing out works offline and keeps the games on the phone. Games then go to the next account that signs in on that phone.
 - A best score from before this version stays on the phone but doesn't sync, because it wasn't saved as a game.
+- **Delete my account:** in the account sheet, with a confirm step. It deletes the account, every game saved in it and its sessions on every device (database function `delete_my_account`, migration `20261224000000_delete_my_account.sql`; only the signed-in player can call it). Games already on the phone stay there and aren't sent again. Needs a connection.
 - Tests: 11 unit tests for merging and sync (outbox, two phones, offline, failures, sign-out), and a browser test of the sign-in sheet against a fake Supabase.
 
 ## French 1000 Speed: crash reports with Sentry

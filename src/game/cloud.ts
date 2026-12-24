@@ -63,6 +63,12 @@ export async function currentUser(): Promise<{ id: string; email: string } | nul
   return u ? { id: u.id, email: u.email ?? '' } : null;
 }
 
+/** Deletes the signed-in player's account and everything saved in it, on the server. */
+export async function deleteAccount(): Promise<void> {
+  const { error } = await client().rpc('delete_my_account');
+  if (error) throw error;
+}
+
 export async function signOut(): Promise<void> {
   // 'local' signs out this device only, and works offline.
   await client().auth.signOut({ scope: 'local' });

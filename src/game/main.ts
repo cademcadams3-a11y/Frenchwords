@@ -15,7 +15,7 @@ import { matchesLoose, rivalsFor, spokenForms } from '../voice/match';
 import { cleanTranscript, loadVoice, MODEL_MB, onVoiceStatus, setVoiceBase, voiceLoadPct, voiceStatus, voiceSupported, type Checker } from '../voice/whisper';
 import { AVATAR_SVG, ICON, popShield, setEffect, setPose } from './avatar';
 import { KEY_PREFIX, bestScore, cleanCode, cleanEmail, parseSignInKey, parseSignInLink, readLanding, type GameRecord } from './merge';
-import { cloudConfigured, initSync, localGames, onSyncError, onSyncStatus, onSyncedData, recordGame, sendCode, signOut, syncNow, verifyCode, type SyncStatus } from './sync';
+import { cloudConfigured, deleteAccount, initSync, localGames, onSyncError, onSyncStatus, onSyncedData, recordGame, sendCode, signOut, syncNow, verifyCode, type SyncStatus } from './sync';
 import {
   CLOCK_MS,
   FLAME_WORDS,
@@ -589,8 +589,10 @@ function renderAccount(st: SyncStatus): void {
   btn.classList.toggle('bad', on && st.state === 'error');
   $('acctBtnTxt').textContent = !on ? 'Back up' : st.state === 'syncing' ? 'Syncing…' : st.state === 'ok' ? 'Synced' : 'Account';
   btn.setAttribute('aria-label', on ? `Account: ${statusText(st)}` : 'Back up and sync your games');
+  const deleting = on && !$('acctDel').hidden;
   $('acctOut').hidden = on;
-  $('acctIn').hidden = !on;
+  $('acctIn').hidden = !on || deleting;
+  if (!on) $('acctDel').hidden = true;
   $('acctWho').textContent = st.email || 'your account';
   $('acctState').textContent = statusText(st);
   ($('syncNow') as HTMLButtonElement).disabled = st.state === 'syncing';
@@ -706,6 +708,34 @@ if (cloudConfigured) {
       $('acctEmail').focus();
     });
   });
+
+  $('delAsk').addEventListener('click', () => {
+    $('acctErr').textContent = '';
+    $('acctIn').hidden = true;
+    $('acctDel').hidden = false;
+    $('delNo').focus();
+  });
+  $('delNo').addEventListener('click', () => {
+    $('acctDel').hidden = true;
+    $('acctIn').hidden = false;
+    $('delAsk').focus();
+  });
+  $('delYes').addEventListener('click', () => {
+    void busy($('delYes') as HTMLButtonElement, 'Deleting…', async () => {
+      try {
+        await deleteAccount();
+        $('acctDel').hidden = true;
+        $('acctDone').textContent = 'Your account and its saved games were deleted.';
+        $('acctEmail').focus();
+      } catch (err) {
+        $('acctErr').textContent = (err as { code?: string }).code === 'offline'
+          ? "You're offline. Connect to the internet to delete your account."
+          : `Couldn't delete your account (${(err as { code?: string; message?: string }).code || 'error'}). Try again.`;
+        if (navigator.onLine) logWarn('Account delete failed', { code: (err as { code?: string }).code ?? '' });
+      }
+    });
+  });
+  $('emailForm').addEventListener('submit', () => ($('acctDone').textContent = ''));
 
   onSyncStatus(renderAccount);
   onSyncedData((games, missed) => {

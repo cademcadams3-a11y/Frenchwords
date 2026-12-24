@@ -113,6 +113,28 @@ test(`sign in with a ${how}, then saved games are backed up and a tap on the she
   await expect(page.locator('#welcome')).toBeVisible();
   await expect(btn).toHaveText('Synced');
 
+  // Delete my account: asks first, Cancel keeps it, then it calls the server and signs out.
+  if (how === 'key') {
+    await btn.click();
+    await page.locator('#delAsk').click();
+    await expect(page.locator('#acctDel')).toBeVisible();
+    await page.locator('#delNo').click();
+    await expect(page.locator('#acctWho')).toBeVisible();
+    expect(calls.some((c) => c.path.includes('delete_my_account'))).toBe(false);
+    await page.locator('#delAsk').click();
+    await page.locator('#delYes').click();
+    await expect(page.locator('#acctDone')).toHaveText('Your account and its saved games were deleted.');
+    expect(calls.filter((c) => c.path === '/rest/v1/rpc/delete_my_account' && c.method === 'POST')).toHaveLength(1);
+    await expect(page.locator('#acctEmail')).toBeVisible();
+    await expect(btn).toHaveText('Back up');
+    await page.keyboard.press('Escape');
+    expect(otherHosts).toEqual([]);
+    await context.close();
+    await server.stop();
+    rmSync(dir, { recursive: true, force: true });
+    return;
+  }
+
   // Still signed in after a reload; signing out works offline.
   await page.reload();
   await expect(btn).toHaveText('Synced');

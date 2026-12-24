@@ -25,6 +25,10 @@ vi.mock('../../src/game/cloud', () => ({
   pullMissed: async () => server.missed && [...server.missed],
   pushMissed: async (_: string, m: number[]) => void (server.missed = [...m]),
   signOut: async () => {},
+  deleteAccount: async () => {
+    server.games = server.games.filter((r) => r.user_id !== server.user!.id);
+    server.missed = null;
+  },
 }));
 
 const ls = new Map<string, string>();
@@ -198,5 +202,21 @@ describe('sync', () => {
     await sync.syncNow();
     expect(server.games).toHaveLength(0);
     expect(db.get('outbox')).toHaveLength(2);
+  });
+
+  it('delete my account: server data gone, phone signed out, games kept here and not re-sent', async () => {
+    await sync.recordGame(game(300));
+    await sync.syncNow();
+    await sync.deleteAccount();
+    expect(server.games).toHaveLength(0);
+    expect(ls.has(sync.AUTH_KEY)).toBe(false);
+    expect(db.get('games') as GameRecord[]).toHaveLength(1);
+    expect(db.get('outbox')).toEqual([]);
+  });
+
+  it('delete my account needs a connection', async () => {
+    (navigator as { onLine: boolean }).onLine = false;
+    await expect(sync.deleteAccount()).rejects.toMatchObject({ code: 'offline' });
+    expect(ls.has(sync.AUTH_KEY)).toBe(true);
   });
 });
