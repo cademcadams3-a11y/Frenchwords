@@ -14,7 +14,7 @@ import { Mic, type Utterance } from '../voice/mic';
 import { matchesLoose, rivalsFor, spokenForms } from '../voice/match';
 import { cleanTranscript, loadVoice, MODEL_MB, onVoiceStatus, setVoiceBase, voiceLoadPct, voiceStatus, voiceSupported, type Checker } from '../voice/whisper';
 import { AVATAR_SVG, ICON, popShield, setEffect, setPose } from './avatar';
-import { bestScore, cleanCode, cleanEmail, parseSignInLink, type GameRecord } from './merge';
+import { KEY_PREFIX, bestScore, cleanCode, cleanEmail, parseSignInKey, parseSignInLink, readLanding, type GameRecord } from './merge';
 import { cloudConfigured, initSync, localGames, onSyncError, onSyncStatus, onSyncedData, recordGame, sendCode, signOut, syncNow, verifyCode, type SyncStatus } from './sync';
 import {
   CLOCK_MS,
@@ -605,7 +605,7 @@ function openAccount(e: Event): void {
   acctOpener = e.currentTarget as HTMLElement;
   $('acctErr').textContent = '';
   acct.hidden = false;
-  const first = lastStatus?.state === 'off' ? ($('codeForm').hidden ? $('acctEmail') : $('acctCode')) : $('acctClose');
+  const first = lastStatus?.state === 'off' ? ($('codeNote').textContent ? $('acctCode') : $('acctEmail')) : $('acctClose');
   first.focus();
 }
 function closeAccount(): void {
@@ -613,13 +613,17 @@ function closeAccount(): void {
   acctOpener?.focus();
 }
 
-function signInError(e: unknown): string {
-  const msg = (e as { message?: string; status?: number })?.message ?? '';
-  const code = (e as { status?: number })?.status;
+function signInError(e: unknown, step: string): string {
+  const err = e as { message?: string; status?: number; code?: string; name?: string };
+  const msg = err?.message ?? '';
+  const code = err?.code ?? '';
+  // For crash reports: the kind of failure only, never the email or the key.
+  if (navigator.onLine) logWarn('Sign-in failed', { step, status: err?.status ?? 0, code, name: err?.name ?? '', message: msg.slice(0, 120) });
   if (!navigator.onLine) return "You're offline. Connect to the internet to sign in.";
-  if (code === 429 || /rate limit|too many|seconds/i.test(msg)) return 'Too many tries. Wait a minute, then try again.';
-  if (/expired|invalid|token|otp/i.test(msg)) return "That didn't work. It may be used up or expired: tap Use a different email to get a new one.";
-  return "Something went wrong. Check your connection and try again.";
+  if (err?.status === 429 || /rate.?limit|too many|seconds/i.test(msg + code)) return 'Too many tries. Wait a few minutes, then try again.';
+  if (/refresh_token|session_not_found|already used|not found/i.test(msg + code)) return 'That key was already used or has expired. Ask for a new email.';
+  if (/expired|invalid|otp/i.test(msg + code)) return "That didn't work: it may be used up or expired. Ask for a new email.";
+  return `Something went wrong (${code || err?.status || err?.name || 'unknown'}). Check your connection and try again.`;
 }
 
 async function busy(btn: HTMLButtonElement, label: string, work: () => Promise<void>): Promise<void> {
@@ -661,13 +665,10 @@ if (cloudConfigured) {
       try {
         await sendCode(email);
         acctEmail = email;
-        $('codeNote').textContent = `We emailed ${email}. Press and hold the sign-in link in the email, tap Copy Link, and paste it here. (Don't tap the link itself.) If the email has a code, type that instead.`;
-        $('emailForm').hidden = true;
-        $('codeForm').hidden = false;
+        $('codeNote').textContent = `Sent to ${email}. Tap the link in that email.`;
         ($('acctCode') as HTMLInputElement).value = '';
-        $('acctCode').focus();
       } catch (err) {
-        $('acctErr').textContent = signInError(err);
+        $('acctErr').textContent = signInError(err, 'send');
       }
     });
   });
@@ -675,31 +676,29 @@ if (cloudConfigured) {
   $('codeForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const typed = ($('acctCode') as HTMLInputElement).value;
-    const link = parseSignInLink(typed, import.meta.env.VITE_SUPABASE_URL!);
-    const code = link ? null : cleanCode(typed);
-    if (!link && !code) {
-      $('acctErr').textContent = /https?:/.test(typed) ? "That isn't the sign-in link from our email." : 'Paste the link from the email, or type its code.';
+    const key = parseSignInKey(typed);
+    const link = key ? null : parseSignInLink(typed, import.meta.env.VITE_SUPABASE_URL!);
+    const code = key || link ? null : cleanCode(typed);
+    const proof = key ? { key } : (link ?? (code ? { code } : null));
+    if (!proof) {
+      $('acctErr').textContent = /https?:/.test(typed)
+        ? "That's a link. Tap it in the email instead: it opens a page with the sign-in key to paste here."
+        : 'Paste the sign-in key (it starts with F1000-).';
       return;
     }
     $('acctErr').textContent = '';
     void busy($('codeForm').querySelector('button')!, 'Signing in…', async () => {
       try {
-        await verifyCode(acctEmail, link ?? { code: code! });
-        $('emailForm').hidden = false;
-        $('codeForm').hidden = true;
+        await verifyCode(acctEmail || cleanEmail(($('acctEmail') as HTMLInputElement).value) || '', proof);
+        $('codeNote').textContent = '';
+        ($('acctCode') as HTMLInputElement).value = '';
         $('acctClose').focus();
       } catch (err) {
-        $('acctErr').textContent = signInError(err);
+        $('acctErr').textContent = signInError(err, key ? 'key' : link ? 'link' : 'code');
       }
     });
   });
 
-  $('acctBack').addEventListener('click', () => {
-    $('codeForm').hidden = true;
-    $('emailForm').hidden = false;
-    $('acctErr').textContent = '';
-    $('acctEmail').focus();
-  });
   $('syncNow').addEventListener('click', () => void syncNow());
   $('signOut').addEventListener('click', () => {
     void signOut().then(() => {
@@ -718,6 +717,57 @@ if (cloudConfigured) {
   onSyncError((e) => {
     if (navigator.onLine) logWarn('Sync failed', { reason: String((e as { message?: string })?.message ?? e).slice(0, 120) });
   });
+
+  // Opened from the email's link: Safari has the sign-in after "#". On iPhone the Home Screen app
+  // is separate from Safari, so show a key to copy into it (or sign in right here).
+  const landing = readLanding(location.hash);
+  if (landing) {
+    history.replaceState(null, '', location.pathname + location.search); // don't leave it in the address
+    const handoff = $('handoff');
+    handoff.addEventListener('click', (e) => e.stopPropagation());
+    handoff.addEventListener('keydown', (e) => e.stopPropagation());
+    const close = () => {
+      handoff.hidden = true;
+      $('welcome').focus();
+    };
+    const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
+    if (landing.ok && standalone) {
+      // Already in the app (e.g. Android opened it here): just sign in.
+      void verifyCode('', { accessToken: landing.accessToken, refreshToken: landing.refreshToken }).catch((err) => {
+        $('acctErr').textContent = signInError(err, 'landing');
+        acct.hidden = false;
+      });
+    } else if (landing.ok) {
+      const key = KEY_PREFIX + landing.refreshToken;
+      $('handoffKey').textContent = key;
+      $('handoffCopy').addEventListener('click', () => {
+        void navigator.clipboard?.writeText(key).then(
+          () => ($('handoffCopy').textContent = 'Copied. Now open the app from your Home Screen'),
+          () => ($('handoffCopy').textContent = 'Press and hold the key above to copy it'),
+        );
+      });
+      $('handoffHere').addEventListener('click', () => {
+        void busy($('handoffHere') as HTMLButtonElement, 'Signing in…', async () => {
+          try {
+            await verifyCode('', { accessToken: landing.accessToken, refreshToken: landing.refreshToken });
+            close();
+          } catch (err) {
+            $('handoffKey').textContent = signInError(err, 'landing');
+          }
+        });
+      });
+      handoff.hidden = false;
+      $('handoffCopy').focus();
+    } else {
+      logWarn('Sign-in link failed', { code: landing.code });
+      $('handoffOk').hidden = true;
+      $('handoffBad').hidden = false;
+      if (landing.code !== 'otp_expired' && landing.message) $('handoffWhy').textContent = landing.message.replace(/\+/g, ' ');
+      $('handoffClose').addEventListener('click', close);
+      handoff.hidden = false;
+      $('handoffClose').focus();
+    }
+  }
 }
 
 /* ---------- Pause when the app is in the background ---------- */

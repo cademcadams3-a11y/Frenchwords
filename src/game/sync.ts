@@ -87,10 +87,20 @@ export async function sendCode(email: string): Promise<void> {
   await (await cloud()).sendCode(email);
 }
 
-/** Signs in with the code from the email, or with the link from it (pasted). */
-export async function verifyCode(email: string, proof: { code: string } | { tokenHash: string; type: LinkType }): Promise<void> {
+export type SignInProof =
+  | { code: string }
+  | { tokenHash: string; type: LinkType }
+  | { key: string }
+  | { accessToken: string; refreshToken: string };
+
+/** Signs in with the emailed code, a pasted link, the sign-in key, or the link's own landing. */
+export async function verifyCode(email: string, proof: SignInProof): Promise<void> {
   const c = await cloud();
-  const user = 'code' in proof ? await c.verifyCode(email, proof.code) : await c.verifyLink(proof.tokenHash, proof.type);
+  const user =
+    'code' in proof ? await c.verifyCode(email, proof.code)
+    : 'key' in proof ? await c.useKey(proof.key)
+    : 'accessToken' in proof ? await c.useLanding(proof.accessToken, proof.refreshToken)
+    : await c.verifyLink(proof.tokenHash, proof.type);
   const who = user.email || email;
   await set(K.email, who, store);
   setStatus({ email: who, state: 'idle' });

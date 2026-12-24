@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SyncStatus } from '../../src/game/sync';
-import { bestScore, cleanCode, cleanEmail, mergeMissed, nextCursor, parseSignInLink, unionGames, type GameRecord } from '../../src/game/merge';
+import { bestScore, cleanCode, cleanEmail, mergeMissed, nextCursor, parseSignInKey, parseSignInLink, readLanding, unionGames, type GameRecord } from '../../src/game/merge';
 
 /* ---------- Fakes: IndexedDB (idb-keyval), the Supabase calls, the browser ---------- */
 const db = new Map<string, unknown>();
@@ -102,6 +102,21 @@ describe('the sign-in link from the email, pasted', () => {
     expect(parseSignInLink(link.replace('/verify', '/other'), P)).toBeNull();
     expect(parseSignInLink(`${P}/auth/v1/verify?type=magiclink`, P)).toBeNull();
     expect(parseSignInLink('123456', P)).toBeNull();
+  });
+});
+
+describe('the sign-in key and the page the link opens', () => {
+  it('finds the key in pasted text', () => {
+    expect(parseSignInKey(' F1000-ab12CD34ef ')).toBe('ab12CD34ef');
+    expect(parseSignInKey('Key: F1000-ab12_cd-34\n')).toBe('ab12_cd-34');
+    expect(parseSignInKey('ab12CD34ef')).toBeNull();
+    expect(parseSignInKey('F1000-short')).toBeNull();
+  });
+  it('reads a sign-in or an error after "#"', () => {
+    expect(readLanding('#access_token=a.b.c&expires_in=3600&refresh_token=r123&token_type=bearer&type=magiclink')).toEqual({ ok: true, accessToken: 'a.b.c', refreshToken: 'r123' });
+    expect(readLanding('#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired')).toEqual({ ok: false, code: 'otp_expired', message: 'Email link is invalid or has expired' });
+    expect(readLanding('')).toBeNull();
+    expect(readLanding('#top')).toBeNull();
   });
 });
 

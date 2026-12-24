@@ -19,7 +19,9 @@ function client(): SupabaseClient {
 
 /** Emails a sign-in code. Makes the account the first time. */
 export async function sendCode(email: string): Promise<void> {
-  const { error } = await client().auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+  // The email's link opens the game page in Safari, which shows a sign-in key to paste here.
+  const emailRedirectTo = new URL('./', document.baseURI).href;
+  const { error } = await client().auth.signInWithOtp({ email, options: { shouldCreateUser: true, emailRedirectTo } });
   if (error) throw error;
 }
 
@@ -33,6 +35,22 @@ export async function verifyCode(email: string, token: string): Promise<{ id: st
 /** Signs in with the link from the email (its token), pasted into the game. */
 export async function verifyLink(tokenHash: string, type: LinkType): Promise<{ id: string; email: string }> {
   const { data, error } = await client().auth.verifyOtp({ token_hash: tokenHash, type });
+  if (error) throw error;
+  if (!data.user) throw new Error('No account came back');
+  return { id: data.user.id, email: data.user.email ?? '' };
+}
+
+/** Signs in with the key from the page the email's link opened (a refresh token). */
+export async function useKey(refreshToken: string): Promise<{ id: string; email: string }> {
+  const { data, error } = await client().auth.refreshSession({ refresh_token: refreshToken });
+  if (error) throw error;
+  if (!data.user) throw new Error('No account came back');
+  return { id: data.user.id, email: data.user.email ?? '' };
+}
+
+/** Signs this page in with what the email's link brought (when it was opened in the app itself). */
+export async function useLanding(accessToken: string, refreshToken: string): Promise<{ id: string; email: string }> {
+  const { data, error } = await client().auth.setSession({ access_token: accessToken, refresh_token: refreshToken });
   if (error) throw error;
   if (!data.user) throw new Error('No account came back');
   return { id: data.user.id, email: data.user.email ?? '' };

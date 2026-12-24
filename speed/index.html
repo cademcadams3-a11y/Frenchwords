@@ -115,18 +115,17 @@
     <button type="button" class="sheet-x" id="acctClose" aria-label="Close">&#x2715;</button>
     <h2 id="acctTitle">Back up &amp; sync</h2>
     <div id="acctOut">
-      <p class="sheet-p">Keep your scores and missed words safe, and play on any device. We'll email you a code to sign in. No password.</p>
+      <p class="sheet-p">Keep your scores and missed words safe, and play on any device. No password.</p>
       <form id="emailForm" class="sheet-form" novalidate>
-        <label for="acctEmail" class="sr">Email</label>
+        <label for="acctEmail" class="sheet-label">1. Your email</label>
         <input id="acctEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com">
-        <button type="submit" class="btn">Email me a code</button>
+        <button type="submit" class="btn">Email me a sign-in link</button>
       </form>
-      <form id="codeForm" class="sheet-form" novalidate hidden>
-        <p class="sheet-p" id="codeNote"></p>
-        <label for="acctCode" class="sr">Sign-in link or code from the email</label>
-        <input id="acctCode" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" placeholder="Paste the link here">
+      <p class="sheet-p sheet-note" id="codeNote" aria-live="polite"></p>
+      <form id="codeForm" class="sheet-form" novalidate>
+        <label for="acctCode" class="sheet-label">2. Tap the link in the email. It opens a page with a sign-in key: copy it and paste it here.</label>
+        <input id="acctCode" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" placeholder="Paste the sign-in key">
         <button type="submit" class="btn">Sign in</button>
-        <button type="button" class="link" id="acctBack">Use a different email</button>
       </form>
     </div>
     <div id="acctIn" hidden>
@@ -137,6 +136,26 @@
     </div>
     <p class="sheet-err" id="acctErr" role="alert"></p>
     <p class="sheet-small">Only game results are saved: scores, streaks and missed words. Never your voice.</p>
+  </div>
+</div>
+
+<!-- OPENED FROM THE EMAIL'S LINK (in Safari): hands the sign-in over to the Home Screen app -->
+<div id="handoff" class="sheet-wrap" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="handoffTitle">
+    <div id="handoffOk">
+      <h2 id="handoffTitle">Almost signed in</h2>
+      <p class="sheet-p">Copy this sign-in key, open French 1000 Speed from your Home Screen, tap <b>Back up</b> and paste it.</p>
+      <p class="key" id="handoffKey"></p>
+      <button type="button" class="btn" id="handoffCopy">Copy sign-in key</button>
+      <button type="button" class="link" id="handoffHere">Or sign in here in this browser</button>
+      <p class="sheet-small">Keep this key to yourself: it signs in to your account. It works once.</p>
+    </div>
+    <div id="handoffBad" hidden>
+      <h2>That link didn't work</h2>
+      <p class="sheet-p" id="handoffWhy">It was already used or has expired.</p>
+      <p class="sheet-p">In the game, tap <b>Back up</b> and ask for a new email. Then <b>tap</b> the link; don't press and hold it, because the preview uses it up.</p>
+      <button type="button" class="btn" id="handoffClose">OK</button>
+    </div>
   </div>
 </div>
 

@@ -89,3 +89,21 @@ export function parseSignInLink(text: string, projectUrl: string): { tokenHash: 
   const t = u.searchParams.get('type');
   return { tokenHash, type: t === 'signup' ? 'signup' : t === 'magiclink' ? 'magiclink' : 'email' };
 }
+
+/** The sign-in key the Safari page shows after the email's link is tapped: "F1000-" + a refresh token. */
+export const KEY_PREFIX = 'F1000-';
+export function parseSignInKey(text: string): string | null {
+  const m = /F1000-([A-Za-z0-9_-]{8,})/.exec(text.trim());
+  return m ? m[1] : null;
+}
+
+/** What a page opened from the email's link carries after "#": a sign-in, or why it failed. */
+export type LinkLanding = { ok: true; accessToken: string; refreshToken: string } | { ok: false; code: string; message: string } | null;
+export function readLanding(hash: string): LinkLanding {
+  const p = new URLSearchParams(hash.replace(/^#/, ''));
+  const refreshToken = p.get('refresh_token');
+  const accessToken = p.get('access_token');
+  if (refreshToken && accessToken) return { ok: true, accessToken, refreshToken };
+  if (p.get('error') || p.get('error_code')) return { ok: false, code: p.get('error_code') ?? p.get('error') ?? '', message: p.get('error_description') ?? '' };
+  return null;
+}

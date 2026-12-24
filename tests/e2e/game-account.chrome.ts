@@ -17,7 +17,7 @@ test.skip(!existsSync(join(DIST, 'speed')) || !SUPABASE, 'needs the build and VI
 const b64 = (o: object) => Buffer.from(JSON.stringify(o)).toString('base64url');
 const USER = { id: '11111111-2222-4333-8444-555555555555', email: 'player@example.com', aud: 'authenticated', role: 'authenticated' };
 
-for (const how of ['code', 'link'] as const)
+for (const how of ['code', 'key'] as const)
 test(`sign in with a ${how}, then saved games are backed up and a tap on the sheet never starts a game`, async () => {
   const server = await serveDist(DIST);
   const dir = mkdtempSync(join(tmpdir(), 'fr1000-acct-'));
@@ -30,6 +30,7 @@ test(`sign in with a ${how}, then saved games are backed up and a tap on the she
   const page = context.pages()[0] ?? (await context.newPage());
   const calls: { method: string; path: string; body: unknown }[] = [];
   const otherHosts: string[] = [];
+  const otpUrls: string[] = [];
   page.on('request', (r) => {
     const u = r.url();
     if (!u.startsWith(server.url) && !u.startsWith(SUPABASE!) && !/^(blob|data):/.test(u)) otherHosts.push(u);
@@ -39,8 +40,9 @@ test(`sign in with a ${how}, then saved games are backed up and a tap on the she
     const req = route.request();
     const path = new URL(req.url()).pathname;
     calls.push({ method: req.method(), path, body: req.postDataJSON?.() ?? null });
+    otpUrls.push(req.url());
     if (path === '/auth/v1/otp') return route.fulfill({ json: {} });
-    if (path === '/auth/v1/verify') {
+    if (path === '/auth/v1/verify' || path === '/auth/v1/token') {
       const token = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: USER.id, email: USER.email, role: 'authenticated', aud: 'authenticated', exp })}.sig`;
       return route.fulfill({ json: { access_token: token, token_type: 'bearer', expires_in: 3600, expires_at: exp, refresh_token: 'r1', user: USER } });
     }
@@ -83,20 +85,23 @@ test(`sign in with a ${how}, then saved games are backed up and a tap on the she
   await page.keyboard.press('Enter');
   await expect(page.locator('#codeNote')).toContainText('player@example.com');
   expect(calls.find((c) => c.path === '/auth/v1/otp')?.body).toMatchObject({ email: 'player@example.com', create_user: true });
+  // The email's link comes back to this page.
+  expect(decodeURIComponent(otpUrls.find((u) => u.includes('/auth/v1/otp'))!)).toContain(`redirect_to=${server.url}speed/`);
 
   if (how === 'code') await page.locator('#acctCode').fill('123 456');
   else {
-    await page.locator('#acctCode').fill('https://evil.example/auth/v1/verify?token=0123456789abcdef&type=magiclink');
+    await page.locator('#acctCode').fill('https://example.com/some-link');
     await page.keyboard.press('Enter');
-    await expect(page.locator('#acctErr')).toHaveText("That isn't the sign-in link from our email.");
-    await page.locator('#acctCode').fill(`${SUPABASE}/auth/v1/verify?token=pasted0123456789abcdef&type=magiclink&redirect_to=https://example.github.io/Frenchwords/speed/`);
+    await expect(page.locator('#acctErr')).toContainText("That's a link. Tap it in the email instead");
+    await page.locator('#acctCode').fill('F1000-pastedKey123456');
   }
   await page.keyboard.press('Enter');
   await expect(page.locator('#acctWho')).toHaveText('player@example.com');
   await expect(page.locator('#acctState')).toContainText('Synced just now');
-  expect(calls.find((c) => c.path === '/auth/v1/verify')?.body).toMatchObject(
-    how === 'code' ? { email: 'player@example.com', token: '123456', type: 'email' } : { token_hash: 'pasted0123456789abcdef', type: 'magiclink' },
+  expect(calls.find((c) => c.path === (how === 'code' ? '/auth/v1/verify' : '/auth/v1/token'))?.body).toMatchObject(
+    how === 'code' ? { email: 'player@example.com', token: '123456', type: 'email' } : {},
   );
+  if (how === 'key') expect(calls.find((c) => c.path === '/auth/v1/token')?.body).toMatchObject({ refresh_token: 'pastedKey123456' });
 
   // The saved game went to the server, then the missed words.
   const sent = calls.find((c) => c.path === '/rest/v1/game_results' && c.method === 'POST')?.body as { id: string; score: number }[];
@@ -118,6 +123,44 @@ test(`sign in with a ${how}, then saved games are backed up and a tap on the she
   await expect(btn).toHaveText('Back up');
 
   expect(otherHosts).toEqual([]);
+  await context.close();
+  await server.stop();
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test('the page the email link opens shows a key to copy, or says why the link failed', async () => {
+  const server = await serveDist(DIST);
+  const dir = mkdtempSync(join(tmpdir(), 'fr1000-land-'));
+  const context = await chromium.launchPersistentContext(join(dir, 'profile'), {
+    executablePath: process.env.CHROMIUM_PATH,
+    headless: true,
+    viewport: { width: 390, height: 844 },
+    serviceWorkers: 'block',
+  });
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const page = context.pages()[0] ?? (await context.newPage());
+  const supa: string[] = [];
+  await page.route(`${SUPABASE}/**`, (r) => {
+    supa.push(r.request().url());
+    return r.fulfill({ status: 500, json: {} });
+  });
+  await page.goto(`${server.url}speed/#access_token=a.b.c&expires_in=3600&refresh_token=handoffKey987&token_type=bearer&type=magiclink`);
+  await expect(page.locator('#handoff')).toBeVisible();
+  await expect(page.locator('#handoffKey')).toHaveText('F1000-handoffKey987');
+  expect(new URL(page.url()).hash).toBe(''); // not left in the address bar
+  await page.locator('#handoffCopy').click();
+  await expect(page.locator('#handoffCopy')).toContainText('Copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('F1000-handoffKey987');
+  await expect(page.locator('#welcome')).toBeVisible(); // no game started underneath
+  expect(supa).toEqual([]); // copying doesn't use the key up
+
+  await page.goto('about:blank'); // a fresh load, as when the email's link opens
+  await page.goto(`${server.url}speed/#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired`);
+  await expect(page.locator('#handoffBad')).toBeVisible();
+  await expect(page.locator('#handoffWhy')).toHaveText('It was already used or has expired.');
+  await page.locator('#handoffClose').click();
+  await expect(page.locator('#handoff')).toBeHidden();
+
   await context.close();
   await server.stop();
   rmSync(dir, { recursive: true, force: true });

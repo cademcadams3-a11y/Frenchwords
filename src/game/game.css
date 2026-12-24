@@ -329,6 +329,13 @@ b, h1, .display { font-family: var(--display); }
 .sheet-x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: var(--muted); font-size: 18px; cursor: pointer; }
 .sheet-p { margin: 0 0 12px; color: var(--soft); }
 .sheet-p b { color: var(--ink); word-break: break-all; }
+.sheet-label { color: var(--soft); font-size: 14px; margin-top: 4px; }
+.sheet-note { margin: 10px 0 2px; color: var(--teal); font-size: 14px; }
+.sheet-note:empty { display: none; }
+#codeForm { margin-top: 14px; }
+.key { margin: 0 0 12px; padding: 12px; border-radius: 14px; background: var(--bg); border: 1px dashed var(--panel-line); font: 700 18px ui-monospace, Menlo, monospace; text-align: center; word-break: break-all; user-select: all; -webkit-user-select: all; }
+#handoffOk, #handoffBad { display: flex; flex-direction: column; }
+#handoffOk[hidden], #handoffBad[hidden] { display: none; }
 .sheet-status { color: var(--muted); font-size: 14px; }
 .sheet-form { display: flex; flex-direction: column; gap: 10px; }
 .sheet input { min-height: 48px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--panel-line); background: var(--bg); color: var(--ink); font: 17px system-ui, -apple-system, sans-serif; }
